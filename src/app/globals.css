@@ -110,8 +110,11 @@
     color: var(--num);
     font-variant-numeric: tabular-nums;
   }
+  /* Persian digits: tabular figures give the narrow "۰" a full-width box,
+     which left a wide gap in indexes like "۰۲". Use proportional figures. */
   :lang(fa) .type-num {
     letter-spacing: 0;
+    font-variant-numeric: proportional-nums;
   }
   [data-theme="dark"] .type-num {
     color: var(--num-dark);
