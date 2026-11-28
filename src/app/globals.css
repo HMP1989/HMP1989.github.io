@@ -50,6 +50,8 @@
 @layer base {
   html {
     background: var(--lilac);
+    /* Keeps layout from shifting when a modal hides the scrollbar. */
+    scrollbar-gutter: stable;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -151,7 +153,7 @@
     color: var(--muted);
   }
   [data-theme="dark"] .type-eyebrow {
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(255, 255, 255, 0.82);
   }
   :lang(fa) .type-eyebrow {
     letter-spacing: 0;

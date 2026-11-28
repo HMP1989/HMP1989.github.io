@@ -27,6 +27,9 @@ type AllProjectsDialogProps = { projects: Project[]; locale: Locale; labels: Lab
 export function AllProjectsDialog({ projects, locale, labels }: AllProjectsDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  // True only when the pointer went down on the backdrop itself, so a text
+  // selection that ends outside the panel does not close the modal.
+  const pressedBackdrop = useRef(false);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -60,13 +63,19 @@ export function AllProjectsDialog({ projects, locale, labels }: AllProjectsDialo
         ref={dialogRef}
         aria-labelledby="all-projects-title"
         className="all-projects"
-        // A click on the backdrop lands on the <dialog> itself.
-        onClick={(event) => event.target === event.currentTarget && close()}
+        // Clicks on the backdrop land on the <dialog> itself.
+        onPointerDown={(event) => {
+          pressedBackdrop.current = event.target === event.currentTarget;
+        }}
+        onClick={(event) => {
+          if (pressedBackdrop.current && event.target === event.currentTarget) close();
+          pressedBackdrop.current = false;
+        }}
       >
         <header className="flex items-center justify-between gap-4 border-b border-ink/8 px-6 py-5 md:px-8">
           <h2 id="all-projects-title" className="flex items-baseline gap-3 text-[clamp(20px,2vw,26px)] font-bold">
             {labels.title}
-            <span className="text-[14px] font-medium text-brand/70">
+            <span className="text-[14px] font-medium text-brand">
               {localizeDigits(projects.length, locale)}
             </span>
           </h2>

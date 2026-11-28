@@ -93,8 +93,8 @@ function StackCard({ project, index, total, locale, labels, progress, animate }:
         style={{ backgroundColor: theme.bg }}
       >
         <span className="opacity-55">{number}</span>
-        {/* Between md and lg six tabs are too narrow for names: number only. */}
-        <span className="truncate md:max-lg:hidden">{project.name}</span>
+        {/* Between md and xl six tabs are too narrow for names: number only. */}
+        <span className="truncate md:max-xl:hidden">{project.name}</span>
       </span>
 
       <motion.article

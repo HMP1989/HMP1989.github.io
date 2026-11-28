@@ -24,8 +24,10 @@ export function ProjectVisual({ project, dark }: ProjectVisualProps) {
   if (images.length > 0) {
     const [main, ...rest] = images;
     return (
-      <div className="relative h-full min-h-[320px]">
-        <figure className="absolute inset-x-0 top-0 overflow-hidden rounded-2xl border border-current/10 shadow-[0_30px_60px_-30px_rgba(13,11,26,0.45)]">
+      // The main image stays in flow so it sets the height; the extra ones
+      // overlap its lower edge (with room reserved by the bottom padding).
+      <div className="relative pb-10">
+        <figure className="overflow-hidden rounded-2xl border border-current/10 shadow-[0_30px_60px_-30px_rgba(13,11,26,0.45)]">
           <Image
             src={main.src}
             alt={main.alt}
@@ -39,7 +41,7 @@ export function ProjectVisual({ project, dark }: ProjectVisualProps) {
           <figure
             key={image.src}
             className={`absolute w-[46%] overflow-hidden rounded-2xl border border-current/10 shadow-[0_24px_48px_-24px_rgba(13,11,26,0.5)] ${
-              i === 0 ? "-bottom-2 end-[-4%]" : "-bottom-8 end-[38%]"
+              i === 0 ? "bottom-0 end-[-4%]" : "bottom-0 end-[38%]"
             }`}
           >
             <Image

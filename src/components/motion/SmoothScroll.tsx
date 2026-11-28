@@ -5,12 +5,14 @@ import "lenis/dist/lenis.css";
 import { useEffect } from "react";
 
 let instance: Lenis | null = null;
+let locked = false;
 
 /**
  * Pauses page scrolling (used while a modal is open). Works with and without
  * Lenis: the overflow lock covers native scrolling, stop() covers Lenis.
  */
-export function setPageScrollLocked(locked: boolean) {
+export function setPageScrollLocked(value: boolean) {
+  locked = value;
   document.documentElement.style.overflow = locked ? "hidden" : "";
   if (locked) instance?.stop();
   else instance?.start();
@@ -39,6 +41,8 @@ export function SmoothScroll() {
           autoRaf: true,
         });
         instance = lenis;
+        // Created while a modal is open (reduced-motion turned off meanwhile).
+        if (locked) lenis.stop();
       }
     };
 
