@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Haniye Mirzaei — Personal Resume Site
 
-## Getting Started
+A bilingual (English / Persian) personal resume site. Minimal, calm and soft: a lavender scrolling landing page with large numbered sections, gentle fade-up reveals, light parallax and a dark violet skills section.
 
-First, run the development server:
+- `/en` — English, left-to-right
+- `/fa` — Persian, right-to-left, Persian digits and Solar Hijri dates
+- `/` — redirects to `/fa` when the browser prefers Persian, otherwise `/en`
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Stack
+
+- [Next.js 16](https://nextjs.org) (App Router, statically generated)
+- TypeScript (strict)
+- Tailwind CSS v4
+- Framer Motion: reveals, hero line masks, parallax, timeline fill
+- Lenis: smooth scrolling (turned off for `prefers-reduced-motion`)
+- `next/font`: Poppins for Latin text, Vazirmatn for Persian
+
+There are no external images, CDNs or 3D/WebGL. Decorations are plain SVG/CSS.
+
+## Project structure
+
+```
+src/
+├─ proxy.ts                 # “/” → /en or /fa based on Accept-Language
+├─ app/
+│  ├─ [locale]/
+│  │  ├─ layout.tsx         # <html lang dir>, fonts, metadata, hreflang, Open Graph
+│  │  ├─ page.tsx           # composes the sections
+│  │  ├─ opengraph-image.tsx
+│  │  └─ not-found.tsx
+│  ├─ globals.css           # design tokens, typography, reduced-motion rules
+│  ├─ sitemap.ts
+│  └─ robots.ts
+├─ components/
+│  ├─ layout/               # Nav, LangSwitch, Loader, Badge
+│  ├─ sections/             # Hero, About, Skills, Experience (+Timeline), Projects, Contact
+│  ├─ ui/                   # Logo, Button, CvButton, EmailButton, Chip, ProjectCard, …
+│  ├─ motion/               # Reveal, MaskLines, Parallax, SmoothScroll, motion tokens
+│  └─ decor/                # Orbs, GlassBrowser, GlassCode (aria-hidden)
+├─ data/
+│  ├─ resume.types.ts       # shared Resume type
+│  ├─ resume.en.ts / resume.fa.ts
+│  ├─ ui.types.ts
+│  └─ ui.en.ts / ui.fa.ts   # interface copy
+├─ hooks/                   # useNavTheme, useScrolled, useBottomOnDark
+└─ lib/                     # i18n, digits, CV lookup, site URL
+public/
+├─ logo/hmp-logo.svg        # source logo (also the favicon)
+└─ cv/                      # resume-en.pdf / resume-fa.pdf go here
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+All copy lives in `src/data/`. Components never hard-code text.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Running locally
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Requires Node.js 20.9 or newer.
 
-## Learn More
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run lint
+npm run build && npm start
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Editing content
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Resume content:** `src/data/resume.en.ts` and `src/data/resume.fa.ts`. Both must satisfy the `Resume` type. Search for `TODO` to find missing details.
+- **CV files:** add `public/cv/resume-en.pdf` and `public/cv/resume-fa.pdf`. Until they exist, the CV buttons show a disabled “coming soon” state, and the build still passes.
+- **Site URL:** canonical, hreflang and OG URLs use `NEXT_PUBLIC_SITE_URL`. On Vercel they fall back to the production domain automatically.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Privacy notes
 
-## Deploy on Vercel
+- The site contains no phone number, date of birth or marital status.
+- The email address is stored in separate pieces and never appears as plain text in the HTML. The `mailto:` link is assembled only when the visitor clicks.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Accessibility & motion
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Semantic landmarks, a single `h1`, a skip link and visible keyboard focus.
+- All decorative elements are `aria-hidden` and `pointer-events: none`.
+- Only `transform` and `opacity` are animated, with a light blur on reveals.
+- With `prefers-reduced-motion`, the loader, reveals, parallax and Lenis are disabled and content appears immediately.
+
+## Built with AI
+
+This site was designed and directed by Haniye Mirzaei and implemented with [Claude Code](https://claude.com/claude-code), Anthropic’s AI coding agent. Haniye then reviewed, refined and tested every part of it. The planning, design decisions and final review were human; much of the implementation was AI-assisted.
