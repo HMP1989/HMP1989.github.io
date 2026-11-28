@@ -1,0 +1,50 @@
+import type { UiText } from "./ui.types";
+
+export const uiEn: UiText = {
+  meta: {
+    title: "Haniye Mirzaei — Front-End Developer",
+    description:
+      "Front-End Developer with 5+ years of experience building modern, responsive, user-focused websites with React, Next.js and WordPress.",
+    ogAlt: "Haniye Mirzaei — Front-End Developer",
+  },
+  a11y: {
+    skipToContent: "Skip to content",
+    homeLink: "Back to top",
+    primaryNav: "Primary",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    loading: "Loading",
+    opensInNewTab: "(opens in a new tab)",
+  },
+  nav: {
+    about: "About",
+    skills: "Skills",
+    experience: "Experience",
+    projects: "Projects",
+    contact: "Contact",
+  },
+  langSwitch: { label: "فا", ariaLabel: "نسخه‌ی فارسی" },
+  actions: {
+    getInTouch: "Get in touch",
+    downloadCv: "Download CV",
+    cvSoon: "CV coming soon",
+    emailMe: "Email me",
+    visit: "Visit site",
+  },
+  hero: { scroll: "Scroll" },
+  sections: {
+    about: "A little about me",
+    education: "Education",
+    skills: "Tools I work with",
+    experience: "Where I’ve worked",
+    projects: "Selected projects",
+  },
+  contact: {
+    title: "Let’s build something calm and beautiful together.",
+    text: "Open to new roles and freelance collaborations. The easiest way to reach me is by email.",
+    elsewhere: "Elsewhere",
+  },
+  builtWith: { title: "How this site was built", stackLabel: "Stack" },
+  badge: "Built with AI · Claude Code",
+  footer: { rights: "All rights reserved." },
+};
