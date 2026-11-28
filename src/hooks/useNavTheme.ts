@@ -2,16 +2,22 @@
 
 import { useEffect } from "react";
 
+const DARK_THEME_COLOR = "#3a1f8c";
+
 /**
  * Watches sections marked `data-theme="dark"` and flags <html> with
  * `data-nav-theme="dark"` while one sits under the middle of the fixed nav
- * bar. CSS then fades the nav background, text, logo and badge.
+ * bar. CSS then fades the nav background, text, logo and badge, and the
+ * browser's theme-color (Safari's top bar) follows along.
  */
 export function useNavTheme(navSelector = "header") {
   useEffect(() => {
     const root = document.documentElement;
     const dark = Array.from(document.querySelectorAll<HTMLElement>('[data-theme="dark"]'));
     if (dark.length === 0) return;
+
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    const lightThemeColor = meta?.content;
 
     let frame = 0;
     const update = () => {
@@ -26,6 +32,7 @@ export function useNavTheme(navSelector = "header") {
       });
       if (onDark) root.dataset.navTheme = "dark";
       else delete root.dataset.navTheme;
+      if (meta && lightThemeColor) meta.content = onDark ? DARK_THEME_COLOR : lightThemeColor;
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -39,6 +46,7 @@ export function useNavTheme(navSelector = "header") {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       delete root.dataset.navTheme;
+      if (meta && lightThemeColor) meta.content = lightThemeColor;
     };
   }, [navSelector]);
 }
