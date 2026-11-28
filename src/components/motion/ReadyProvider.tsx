@@ -9,38 +9,47 @@ const ReadyContext = createContext<ReadyState>({ ready: true, setReady: () => {}
 /** Hero animations start even if the loader never reports back. */
 const FALLBACK_MS = 1500;
 
+const isVisible = () => typeof document === "undefined" || document.visibilityState === "visible";
+
 /**
  * Signals when the loader has finished so hero animations can start.
- * The loader is the normal trigger, but the hero must never stay hidden:
- * a timer releases it after FALLBACK_MS, and a page opened in a background
- * tab (where timers are throttled) is released as soon as it becomes visible.
+ *
+ * - The loader is the normal trigger; a timer releases the hero after
+ *   FALLBACK_MS in case it never reports back.
+ * - Animations never start in a hidden tab: a page opened in the background
+ *   waits until it is shown. Motion values started while hidden can stall
+ *   (rAF is paused), which left the hero title stuck at translateY(100%).
  */
 export function ReadyProvider({ children }: { children: ReactNode }) {
-  const [ready, setReady] = useState(false);
+  const [requested, setRequested] = useState(false);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (ready) return;
-    const release = () => setReady(true);
-    const onVisible = () => {
-      if (document.visibilityState === "visible") release();
-    };
+    const onVisibility = () => setVisible(isVisible());
     // Restored from the back/forward cache: the loader will not run again.
     const onPageShow = (event: PageTransitionEvent) => {
-      if (event.persisted) release();
+      if (event.persisted) setRequested(true);
     };
 
-    const timer = window.setTimeout(release, FALLBACK_MS);
-    document.addEventListener("visibilitychange", onVisible);
+    onVisibility();
+    const timer = window.setTimeout(() => setRequested(true), FALLBACK_MS);
+    document.addEventListener("visibilitychange", onVisibility);
     window.addEventListener("pageshow", onPageShow);
     return () => {
       window.clearTimeout(timer);
-      document.removeEventListener("visibilitychange", onVisible);
+      document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("pageshow", onPageShow);
     };
-  }, [ready]);
+  }, []);
+
+  // Once released, stay released even if the tab is hidden again later.
+  const [released, setReleased] = useState(false);
+  if (requested && visible && !released) setReleased(true);
 
   return (
-    <ReadyContext.Provider value={{ ready, setReady }}>{children}</ReadyContext.Provider>
+    <ReadyContext.Provider value={{ ready: released, setReady: setRequested }}>
+      {children}
+    </ReadyContext.Provider>
   );
 }
 
