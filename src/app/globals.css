@@ -36,10 +36,11 @@
   --breakpoint-md: 768px;
 }
 
-/* Persian: Poppins only covers Latin glyphs (unicode-range), so Latin words
-   render in Poppins and everything else falls through to Vazirmatn. */
+/* Persian: Vazirmatn must come first. Poppins' generated "Poppins Fallback"
+   face covers every glyph, so listing Poppins first means Vazirmatn is never
+   requested and Persian text renders in a metric-adjusted Arial. */
 :lang(fa) {
-  --font-body: var(--font-poppins), var(--font-vazirmatn), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-vazirmatn), var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
   font-family: var(--font-body);
 }
 

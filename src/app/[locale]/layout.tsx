@@ -21,7 +21,7 @@ const poppins = Poppins({
 });
 
 const vazirmatn = Vazirmatn({
-  subsets: ["arabic"],
+  subsets: ["arabic", "latin"],
   variable: "--font-vazirmatn",
   display: "swap",
 });
