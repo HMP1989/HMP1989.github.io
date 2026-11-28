@@ -8,6 +8,7 @@ import { Logo } from "@/components/ui/Logo";
 import type { Resume } from "@/data/resume.types";
 import type { UiText } from "@/data/ui.types";
 import type { CvLink } from "@/lib/cv";
+import { encodeEmail } from "@/lib/email";
 
 type ContactProps = { resume: Resume; ui: UiText; cv: CvLink; year: string };
 
@@ -43,7 +44,7 @@ export function Contact({ resume, ui, cv, year }: ContactProps) {
         </Reveal>
 
         <Reveal index={2} className="mt-10 flex flex-wrap items-center gap-3">
-          <EmailButton email={resume.email} label={ui.actions.emailMe} />
+          <EmailButton encoded={encodeEmail(resume.email)} label={ui.actions.emailMe} />
           <CvButton cv={cv} label={ui.actions.downloadCv} soonLabel={ui.actions.cvSoon} />
         </Reveal>
 

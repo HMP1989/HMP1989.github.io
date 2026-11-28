@@ -1,23 +1,23 @@
 "use client";
 
-import type { ObfuscatedEmail } from "@/data/resume.types";
 import { Button } from "./Button";
 import { MailIcon } from "./icons";
 
 type EmailButtonProps = {
-  email: ObfuscatedEmail;
+  /** Address from `encodeEmail` (reversed, base64). */
+  encoded: string;
   label: string;
   variant?: "solid" | "ghost";
   className?: string;
 };
 
 /**
- * The address is never written to the HTML. The mailto link is assembled
- * from separate pieces only when the visitor clicks.
+ * The address is never written to the HTML, not even in pieces. The mailto
+ * link is decoded only when the visitor clicks.
  */
-export function EmailButton({ email, label, variant = "solid", className }: EmailButtonProps) {
+export function EmailButton({ encoded, label, variant = "solid", className }: EmailButtonProps) {
   const open = () => {
-    const address = [email.user, [email.domain, email.tld].join(".")].join("@");
+    const address = [...atob(encoded)].reverse().join("");
     window.location.href = `mailto:${address}`;
   };
 

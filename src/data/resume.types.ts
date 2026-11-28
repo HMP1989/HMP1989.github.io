@@ -6,8 +6,8 @@ export type Link = {
 };
 
 /**
- * Email is stored in pieces so the full address never appears as plain
- * text in the HTML. It is assembled only when the visitor clicks.
+ * Email pieces. Never pass this to a client component: run it through
+ * `encodeEmail` (src/lib/email.ts) so only an encoded string reaches the HTML.
  */
 export type ObfuscatedEmail = {
   user: string;

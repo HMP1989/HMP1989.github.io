@@ -71,7 +71,7 @@ npm run build && npm start
 ## Privacy notes
 
 - The site contains no phone number, date of birth or marital status.
-- The email address is stored in separate pieces and never appears as plain text in the HTML. The `mailto:` link is assembled only when the visitor clicks.
+- The email address never appears in the HTML, not even in pieces: the server sends only a reversed, base64-encoded string, and the `mailto:` link is decoded when the visitor clicks. This deters simple scrapers, not determined ones.
 
 ## Accessibility & motion
 
