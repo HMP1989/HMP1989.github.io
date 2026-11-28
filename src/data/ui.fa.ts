@@ -32,7 +32,7 @@ export const uiFa: UiText = {
   },
   hero: { scroll: "اسکرول" },
   sections: {
-    about: "کمی درباره‌ی من",
+    about: "درباره‌ی من",
     education: "تحصیلات",
     skills: "ابزارهایی که با آن‌ها کار می‌کنم",
     experience: "سوابق کاری",

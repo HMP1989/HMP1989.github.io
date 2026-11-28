@@ -7,7 +7,7 @@ export const resumeEn: Resume = {
   intro:
     "I design and build calm, responsive, user-focused websites — from Figma to production.",
   summary:
-    "Front-End Developer with 5+ years of experience designing and building modern, responsive, user-focused websites. Contributed to 25+ corporate and international projects for clients in the US, Canada, Italy, Oman and Turkey. I enjoy working in teams, keep learning, and use AI tools to ship faster without compromising quality.",
+    "Front-End Developer with 5+ years of experience designing and building modern, responsive, user-focused websites. Contributed to 25+ corporate and international projects for clients in the US, Canada, Italy and Turkey. I enjoy working in teams, keep learning, and use AI tools to ship faster without compromising quality.",
   email: { user: "", domain: "", tld: "" },
   socials: {
     github: { label: "GitHub", href: "https://github.com/HMP1989" },
@@ -75,8 +75,7 @@ export const resumeEn: Resume = {
   education: [
     {
       degree: "B.Sc. in Biology",
-      // TODO: confirm the exact university name.
-      school: "Arak",
+      school: "Arak State University",
       period: "2009 – 2012",
     },
   ],
@@ -150,15 +149,6 @@ export const resumeEn: Resume = {
       tech: ["WordPress"],
       description: "Set up the site and built responsive pages based on the content structure.",
       url: "https://limancare.com/",
-    },
-    {
-      id: "eftekhari",
-      name: "Eftekhari International Law Office",
-      country: "Oman",
-      tech: ["WordPress"],
-      description:
-        "Customized a legal theme and built services and about pages with a responsive layout.",
-      url: "https://vakiloman.com/",
     },
   ],
   builtWith: {

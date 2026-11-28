@@ -32,7 +32,7 @@ export const uiEn: UiText = {
   },
   hero: { scroll: "Scroll" },
   sections: {
-    about: "A little about me",
+    about: "About me",
     education: "Education",
     skills: "Tools I work with",
     experience: "Where I’ve worked",
