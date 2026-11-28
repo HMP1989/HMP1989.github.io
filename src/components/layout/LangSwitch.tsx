@@ -35,7 +35,8 @@ export function LangSwitch({ target, label, ariaLabel, className, onNavigate }: 
       href={`/${target}`}
       hrefLang={target}
       lang={target}
-      aria-label={ariaLabel}
+      // The accessible name starts with the visible label (WCAG 2.5.3).
+      aria-label={`${label} — ${ariaLabel}`}
       onClick={handleClick}
       className={`lang-switch inline-grid size-9 place-items-center rounded-full border border-current/20 p-0 text-[13px] leading-none font-medium transition-colors duration-500 ease-soft hover:border-current/50 ${className ?? ""}`}
     >
