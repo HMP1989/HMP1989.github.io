@@ -1,6 +1,7 @@
+import { AllProjectsDialog } from "@/components/projects/AllProjectsDialog";
+import { ProjectStack } from "@/components/projects/ProjectStack";
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
-import { ProjectCard } from "@/components/ui/ProjectCard";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import type { Resume } from "@/data/resume.types";
 import type { UiText } from "@/data/ui.types";
@@ -9,23 +10,37 @@ import type { Locale } from "@/lib/i18n";
 
 type ProjectsProps = { resume: Resume; ui: UiText; locale: Locale };
 
+/** Up to six featured projects with a working link go into the stack. */
+const MAX_FEATURED = 6;
+
 export function Projects({ resume, ui, locale }: ProjectsProps) {
+  const featured = resume.projects.filter((p) => p.featured && p.url).slice(0, MAX_FEATURED);
+  const linkLabels = { visit: ui.actions.visit, newTab: ui.a11y.opensInNewTab };
+
   return (
     <section
       id="projects"
       aria-labelledby="projects-title"
-      className="relative flex min-h-svh items-center py-28 md:py-36"
+      className="relative py-[clamp(96px,14vh,160px)]"
     >
       <Container>
         <SectionHeader id="projects" index={sectionIndex(4, locale)} title={ui.sections.projects} />
 
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {resume.projects.map((project, i) => (
-            <Reveal as="li" key={project.id} index={i % 3} className="h-full">
-              <ProjectCard project={project} visitLabel={ui.actions.visit} newTabLabel={ui.a11y.opensInNewTab} />
-            </Reveal>
-          ))}
-        </ul>
+        <ProjectStack projects={featured} locale={locale} labels={linkLabels} />
+
+        <Reveal className="mt-14 flex justify-center md:mt-20">
+          <AllProjectsDialog
+            projects={resume.projects}
+            locale={locale}
+            labels={{
+              ...linkLabels,
+              viewAll: ui.projects.viewAll,
+              title: ui.projects.allTitle,
+              close: ui.projects.close,
+              noLink: ui.projects.noLink,
+            }}
+          />
+        </Reveal>
       </Container>
     </section>
   );

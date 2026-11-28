@@ -46,5 +46,11 @@ export const uiFa: UiText = {
   builtWith: { title: "این سایت چطور ساخته شد", stackLabel: "تکنولوژی‌ها" },
   badge: "ساخته‌شده با هوش مصنوعی · Claude Code",
   footer: { rights: "همه‌ی حقوق محفوظ است." },
+  projects: {
+    viewAll: "مشاهده‌ی تمام پروژه‌ها",
+    allTitle: "همه‌ی پروژه‌ها",
+    close: "بستن",
+    noLink: "لینک در دسترس نیست",
+  },
   notFound: { title: "صفحه پیدا نشد", home: "خانه" },
 };

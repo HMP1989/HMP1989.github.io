@@ -82,6 +82,7 @@ export const resumeEn: Resume = {
   projects: [
     {
       id: "qinvest",
+      featured: true,
       name: "qinvest",
       country: "Canada",
       tech: ["WordPress", "React"],
@@ -91,6 +92,7 @@ export const resumeEn: Resume = {
     },
     {
       id: "upperly",
+      featured: true,
       name: "upperly",
       country: "Canada",
       tech: ["WordPress", "React"],
@@ -100,6 +102,7 @@ export const resumeEn: Resume = {
     },
     {
       id: "euexpress",
+      featured: true,
       name: "euexpress",
       country: "Italy",
       tech: ["WordPress", "React"],
@@ -108,6 +111,7 @@ export const resumeEn: Resume = {
     },
     {
       id: "derakht-danesh",
+      featured: true,
       name: "Derakht Danesh",
       country: "Iran",
       tech: ["WordPress", "React"],
@@ -136,6 +140,7 @@ export const resumeEn: Resume = {
     },
     {
       id: "dadgar",
+      featured: true,
       name: "Dadgar",
       country: "Iran",
       tech: ["WordPress"],
@@ -144,6 +149,7 @@ export const resumeEn: Resume = {
     },
     {
       id: "limancare",
+      featured: true,
       name: "LimanCare",
       country: "Turkey",
       tech: ["WordPress"],

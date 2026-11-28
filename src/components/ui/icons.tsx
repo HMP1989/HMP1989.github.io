@@ -63,3 +63,18 @@ export const LinkedInIcon = ({ className }: IconProps) => (
     <path d="M5.2 3.5a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8ZM3.6 9h3.2v11.5H3.6V9Zm5.4 0h3.1v1.6h.05c.43-.82 1.48-1.68 3.05-1.68 3.26 0 3.86 2.15 3.86 4.94v6.64h-3.2v-5.9c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1v6H9V9Z" />
   </svg>
 );
+
+export const GridIcon = ({ className }: IconProps) => (
+  <svg {...base} className={className}>
+    <rect x="4" y="4" width="6.5" height="6.5" rx="1.6" />
+    <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" />
+    <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6" />
+    <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6" />
+  </svg>
+);
+
+export const CloseIcon = ({ className }: IconProps) => (
+  <svg {...base} className={className}>
+    <path d="M6 6l12 12M18 6 6 18" />
+  </svg>
+);

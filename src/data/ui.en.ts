@@ -46,5 +46,11 @@ export const uiEn: UiText = {
   builtWith: { title: "How this site was built", stackLabel: "Stack" },
   badge: "Built with AI · Claude Code",
   footer: { rights: "All rights reserved." },
+  projects: {
+    viewAll: "View all projects",
+    allTitle: "All projects",
+    close: "Close",
+    noLink: "Link unavailable",
+  },
   notFound: { title: "Page not found", home: "Home" },
 };

@@ -150,6 +150,9 @@
     text-transform: uppercase;
     color: var(--muted);
   }
+  [data-theme="dark"] .type-eyebrow {
+    color: rgba(255, 255, 255, 0.7);
+  }
   :lang(fa) .type-eyebrow {
     letter-spacing: 0;
     font-size: 13px;
@@ -368,4 +371,125 @@ html[data-nav-theme="dark"] .nav-shell[data-scrolled] {
 /* If scripts never run, the splash still fades away on its own. */
 .loader-failsafe {
   animation: loader-failsafe 0.6s ease 3s forwards;
+}
+
+/* ------------------------------------------------------------------ */
+/* Projects: stacked folder cards                                      */
+/* ------------------------------------------------------------------ */
+.project-stack {
+  --stack-top: 96px;
+  --tab-h: 46px;
+  --tab-gap: 8px;
+  --tab-w: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.project-stack-item {
+  position: relative;
+  padding-top: calc(var(--tab-h) - 1px);
+}
+
+.project-stack-tab {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 48px);
+  height: var(--tab-h);
+  padding-inline: 18px;
+  border: 1px solid rgba(72, 41, 170, 0.1);
+  border-bottom: 0;
+  border-radius: 16px 16px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.project-stack-card {
+  position: relative;
+  display: grid;
+  gap: clamp(32px, 4vw, 64px);
+  padding: clamp(28px, 4vw, 56px);
+  border: 1px solid rgba(72, 41, 170, 0.1);
+  border-radius: 28px;
+  box-shadow: 0 -18px 40px -32px rgba(13, 11, 26, 0.35);
+  transform-origin: 50% 0;
+}
+
+@media (min-width: 1024px) {
+  .project-stack-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+  }
+}
+
+/* Sticky stacking only where a whole card fits on screen; otherwise the
+   cards stay a plain list so nothing is hidden under the next card. */
+@media (min-width: 768px) and (min-height: 680px) {
+  .project-stack {
+    --tab-w: min(184px, calc((100% - 56px - (var(--count) - 1) * var(--tab-gap)) / var(--count)));
+    gap: 0;
+  }
+  .project-stack-item {
+    position: sticky;
+    top: var(--stack-top);
+  }
+  .project-stack-item + .project-stack-item {
+    margin-top: 16vh;
+  }
+  .project-stack-tab {
+    inset-inline-start: calc(28px + var(--i) * (var(--tab-w) + var(--tab-gap)));
+    width: var(--tab-w);
+    max-width: none;
+  }
+  .project-stack-card {
+    min-height: min(420px, calc(100svh - var(--stack-top) - var(--tab-h) - 40px));
+  }
+}
+@media (min-width: 1024px) and (min-height: 680px) {
+  .project-stack-card {
+    min-height: min(560px, calc(100svh - var(--stack-top) - var(--tab-h) - 40px));
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* All-projects modal                                                  */
+/* ------------------------------------------------------------------ */
+.all-projects {
+  margin: auto;
+  width: min(760px, calc(100% - 32px));
+  max-height: min(82svh, 760px);
+  padding: 0;
+  border: 1px solid rgba(72, 41, 170, 0.12);
+  border-radius: 28px;
+  background: rgba(247, 245, 254, 0.94);
+  color: var(--ink);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 40px 90px -40px rgba(13, 11, 26, 0.5);
+}
+.all-projects[open] {
+  display: flex;
+  flex-direction: column;
+  animation: dialog-in 0.6s var(--ease-soft) both;
+}
+.all-projects::backdrop {
+  background: rgba(13, 11, 26, 0.35);
+  backdrop-filter: blur(6px);
+  animation: backdrop-in 0.6s var(--ease-soft) both;
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
 }

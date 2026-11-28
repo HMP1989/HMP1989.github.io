@@ -4,6 +4,18 @@ import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { useEffect } from "react";
 
+let instance: Lenis | null = null;
+
+/**
+ * Pauses page scrolling (used while a modal is open). Works with and without
+ * Lenis: the overflow lock covers native scrolling, stop() covers Lenis.
+ */
+export function setPageScrollLocked(locked: boolean) {
+  document.documentElement.style.overflow = locked ? "hidden" : "";
+  if (locked) instance?.stop();
+  else instance?.start();
+}
+
 /**
  * Lenis smooth scrolling; turned off (and back on) as the visitor's
  * reduced-motion preference changes. Anchor offsets come from each target's
@@ -18,6 +30,7 @@ export function SmoothScroll() {
       if (media.matches) {
         lenis?.destroy();
         lenis = null;
+        instance = null;
       } else if (!lenis) {
         lenis = new Lenis({
           duration: 1.2,
@@ -25,6 +38,7 @@ export function SmoothScroll() {
           anchors: true,
           autoRaf: true,
         });
+        instance = lenis;
       }
     };
 
@@ -33,6 +47,7 @@ export function SmoothScroll() {
     return () => {
       media.removeEventListener("change", sync);
       lenis?.destroy();
+      instance = null;
     };
   }, []);
 

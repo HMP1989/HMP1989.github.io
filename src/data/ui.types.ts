@@ -56,6 +56,15 @@ export type UiText = {
   footer: {
     rights: string;
   };
+  projects: {
+    /** Button under the stacked cards. */
+    viewAll: string;
+    /** Modal title. */
+    allTitle: string;
+    close: string;
+    /** Shown in place of the link when a project has no working url. */
+    noLink: string;
+  };
   notFound: {
     title: string;
     home: string;

@@ -39,13 +39,26 @@ export type Education = {
   period: string;
 };
 
+/** A screenshot shown on a featured project card (files live in /public/projects). */
+export type ProjectImage = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
 export type Project = {
   id: string;
   name: string;
   country: string;
   tech: string[];
   description: string;
-  url: string;
+  /** Omit when the site is no longer online; the project then shows only in the full list. */
+  url?: string;
+  /** Shown as a stacked card in the Projects section (max. 6, needs a working url). */
+  featured?: boolean;
+  /** Two or three screenshots for the featured card. Without them a glass mockup is shown. */
+  images?: ProjectImage[];
 };
 
 export type Resume = {

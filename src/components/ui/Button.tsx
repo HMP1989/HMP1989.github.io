@@ -1,4 +1,4 @@
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
+import type { AnchorHTMLAttributes, ComponentPropsWithRef, ReactNode } from "react";
 import { ChevronIcon } from "./icons";
 
 type Variant = "solid" | "ghost";
@@ -63,7 +63,7 @@ export function Button({
   className,
   type = "button",
   ...rest
-}: CommonProps & ButtonHTMLAttributes<HTMLButtonElement>) {
+}: CommonProps & ComponentPropsWithRef<"button">) {
   return (
     <button type={type} className={rootClass(variant, className)} {...rest}>
       <Inner variant={variant} icon={icon}>

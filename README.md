@@ -34,7 +34,8 @@ src/
 ├─ components/
 │  ├─ layout/               # Nav, LangSwitch, Loader, Badge
 │  ├─ sections/             # Hero, About, Skills, Experience (+Timeline), Projects, Contact
-│  ├─ ui/                   # Logo, Button, CvButton, EmailButton, Chip, ProjectCard, …
+│  ├─ ui/                   # Logo, Button, CvButton, EmailButton, Chip, …
+│  ├─ projects/             # ProjectStack (sticky cards), ProjectVisual, AllProjectsDialog
 │  ├─ motion/               # Reveal, MaskLines, Parallax, SmoothScroll, motion tokens
 │  └─ decor/                # Orbs, GlassBrowser, GlassCode (aria-hidden)
 ├─ data/
