@@ -306,13 +306,13 @@ html[data-nav-theme="dark"] {
     border-color 0.6s var(--ease-soft);
 }
 .nav-shell[data-scrolled] {
-  background-color: rgba(231, 227, 251, 0.55);
-  border-bottom-color: rgba(72, 41, 170, 0.06);
-  backdrop-filter: blur(14px) saturate(1.2);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  background-color: rgba(231, 227, 251, 0.8);
+  border-bottom-color: rgba(72, 41, 170, 0.08);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
 }
 html[data-nav-theme="dark"] .nav-shell[data-scrolled] {
-  background-color: rgba(58, 31, 140, 0.35);
+  background-color: rgba(58, 31, 140, 0.75);
   border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
