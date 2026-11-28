@@ -155,8 +155,9 @@
   .glass {
     background: rgba(255, 255, 255, 0.42);
     border: 1px solid rgba(72, 41, 170, 0.12);
+    /* Unprefixed only: the build adds -webkit- itself. Writing both made the
+       minifier keep just the prefixed one, which Chrome ignores. */
     backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
   }
   [data-theme="dark"] .glass {
     background: rgba(255, 255, 255, 0.07);
@@ -309,7 +310,6 @@ html[data-nav-theme="dark"] {
   background-color: rgba(231, 227, 251, 0.8);
   border-bottom-color: rgba(72, 41, 170, 0.08);
   backdrop-filter: blur(16px) saturate(1.2);
-  -webkit-backdrop-filter: blur(16px) saturate(1.2);
 }
 html[data-nav-theme="dark"] .nav-shell[data-scrolled] {
   background-color: rgba(58, 31, 140, 0.75);
