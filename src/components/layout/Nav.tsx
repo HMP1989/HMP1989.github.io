@@ -1,0 +1,157 @@
+"use client";
+
+import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { Logo } from "@/components/ui/Logo";
+import { DownloadIcon } from "@/components/ui/icons";
+import { EASE } from "@/components/motion/tokens";
+import { useNavTheme } from "@/hooks/useNavTheme";
+import { useScrolled } from "@/hooks/useScrolled";
+import type { CvLink } from "@/lib/cv";
+import type { Locale } from "@/lib/i18n";
+import { LangSwitch } from "./LangSwitch";
+import type { NavItem } from "./nav-items";
+
+type NavProps = {
+  items: NavItem[];
+  otherLocale: Locale;
+  cv: CvLink;
+  labels: {
+    home: string;
+    primaryNav: string;
+    openMenu: string;
+    closeMenu: string;
+    langLabel: string;
+    langAria: string;
+    downloadCv: string;
+    cvSoon: string;
+  };
+};
+
+export function Nav({ items, otherLocale, cv, labels }: NavProps) {
+  useNavTheme();
+  const scrolled = useScrolled();
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onResize = () => window.innerWidth >= 768 && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [open]);
+
+  const cvLink = cv.available ? (
+    <a
+      href={cv.href}
+      download
+      className="inline-flex h-9 items-center gap-2 rounded-full bg-[var(--nav-fg)] px-4 text-[13px] font-medium text-[var(--nav-bg-contrast)] transition-[background-color,color,opacity] duration-600 ease-soft hover:opacity-85"
+    >
+      <DownloadIcon className="size-4" />
+      {labels.downloadCv}
+    </a>
+  ) : (
+    <span
+      aria-disabled="true"
+      className="inline-flex h-9 cursor-not-allowed items-center gap-2 rounded-full border border-current/20 px-4 text-[13px] font-medium opacity-60"
+    >
+      <DownloadIcon className="size-4" />
+      {labels.cvSoon}
+    </span>
+  );
+
+  return (
+    <header
+      data-scrolled={scrolled || undefined}
+      className="nav-themed nav-shell fixed inset-x-0 top-0 z-50"
+    >
+      <div className="flex h-[72px] items-center justify-between gap-6 px-pad">
+        <a
+          href="#top"
+          aria-label={labels.home}
+          className="block transition-transform duration-600 ease-soft hover:-translate-y-0.5 hover:scale-[1.04]"
+        >
+          <Logo className="h-9 w-auto md:h-10" />
+        </a>
+
+        <nav aria-label={labels.primaryNav} className="hidden md:block">
+          <ul className="flex items-center gap-7 text-[14px] font-medium lg:gap-9">
+            {items.map((item) => (
+              <li key={item.id}>
+                <a href={`#${item.id}`} className="link-underline py-1">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="hidden items-center gap-3 md:flex">
+          <LangSwitch target={otherLocale} label={labels.langLabel} ariaLabel={labels.langAria} />
+          {cvLink}
+        </div>
+
+        <button
+          type="button"
+          className="relative grid size-10 place-items-center rounded-full md:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? labels.closeMenu : labels.openMenu}
+          onClick={() => setOpen((v) => !v)}
+        >
+          <span aria-hidden="true" className="relative block h-3 w-5">
+            <span
+              className={`absolute inset-x-0 top-0 h-px bg-current transition-transform duration-500 ease-soft ${open ? "translate-y-1.5 rotate-45" : ""}`}
+            />
+            <span
+              className={`absolute inset-x-0 bottom-0 h-px bg-current transition-transform duration-500 ease-soft ${open ? "-translate-y-1.5 -rotate-45" : ""}`}
+            />
+          </span>
+        </button>
+      </div>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="mobile-menu"
+            key="mobile-menu"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.5, ease: EASE }}
+            className="mx-pad mb-4 rounded-3xl border border-ink/8 bg-lilac/95 p-6 text-ink backdrop-blur-xl md:hidden"
+          >
+            <nav aria-label={labels.primaryNav}>
+              <ul className="flex flex-col gap-1 text-lg font-medium">
+                {items.map((item) => (
+                  <li key={item.id}>
+                    <a
+                      href={`#${item.id}`}
+                      className="block rounded-xl py-2.5"
+                      onClick={() => setOpen(false)}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div className="mt-5 flex items-center gap-3 border-t border-ink/10 pt-5">
+              <LangSwitch
+                target={otherLocale}
+                label={labels.langLabel}
+                ariaLabel={labels.langAria}
+                onNavigate={() => setOpen(false)}
+              />
+              {cvLink}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}
