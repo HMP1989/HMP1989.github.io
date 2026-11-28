@@ -3,7 +3,6 @@ export type UiText = {
   meta: {
     title: string;
     description: string;
-    ogAlt: string;
   };
   a11y: {
     skipToContent: string;
@@ -56,5 +55,9 @@ export type UiText = {
   badge: string;
   footer: {
     rights: string;
+  };
+  notFound: {
+    title: string;
+    home: string;
   };
 };

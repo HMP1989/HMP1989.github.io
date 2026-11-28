@@ -5,7 +5,6 @@ export const uiFa: UiText = {
     title: "هانیه میرزایی — توسعه‌دهنده فرانت‌اند",
     description:
       "توسعه‌دهنده فرانت‌اند با بیش از ۵ سال تجربه در ساخت وب‌سایت‌های مدرن، واکنش‌گرا و کاربرمحور با React، Next.js و WordPress.",
-    ogAlt: "هانیه میرزایی — توسعه‌دهنده فرانت‌اند",
   },
   a11y: {
     skipToContent: "رفتن به محتوا",
@@ -47,4 +46,5 @@ export const uiFa: UiText = {
   builtWith: { title: "این سایت چطور ساخته شد", stackLabel: "تکنولوژی‌ها" },
   badge: "ساخته‌شده با هوش مصنوعی · Claude Code",
   footer: { rights: "همه‌ی حقوق محفوظ است." },
+  notFound: { title: "صفحه پیدا نشد", home: "خانه" },
 };
