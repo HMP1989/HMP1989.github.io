@@ -22,7 +22,9 @@ export function Loader({ label }: { label: string }) {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // Skipped visits are already hidden by CSS; just release the hero at once.
-    const skip = root.dataset.loader === "skip" || reduce;
+    // A page opened in a background tab skips the splash too: nobody sees it,
+    // and throttled timers would otherwise keep the hero hidden.
+    const skip = root.dataset.loader === "skip" || reduce || document.visibilityState === "hidden";
 
     const timer = window.setTimeout(
       () => {
