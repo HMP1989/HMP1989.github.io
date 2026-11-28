@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/ui/Logo";
 import { DownloadIcon } from "@/components/ui/icons";
 import { EASE } from "@/components/motion/tokens";
@@ -32,11 +32,18 @@ export function Nav({ items, otherLocale, cv, labels }: NavProps) {
   useNavTheme();
   const scrolled = useScrolled();
   const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    const onResize = () => window.innerWidth >= 768 && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      // Return focus to the toggle so keyboard users are not left stranded.
+      menuButton.current?.focus();
+    };
+    // Matches the `lg` breakpoint where the desktop links appear.
+    const onResize = () => window.innerWidth >= 1024 && setOpen(false);
     window.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
     return () => {
@@ -72,7 +79,7 @@ export function Nav({ items, otherLocale, cv, labels }: NavProps) {
       {/* Same arrangement in both languages: logo on the left, actions on the
           right. In RTL the row is reversed so the bar mirrors the English one,
           while the links themselves keep their right-to-left reading order. */}
-      <div className="flex h-[72px] items-center justify-between gap-6 px-pad rtl:flex-row-reverse">
+      <div className="flex h-[72px] items-center justify-between gap-6 px-pad rtl:flex-row-reverse nav-bar">
         <a
           href="#top"
           aria-label={labels.home}
@@ -81,7 +88,7 @@ export function Nav({ items, otherLocale, cv, labels }: NavProps) {
           <Logo className="h-9 w-auto md:h-10" />
         </a>
 
-        <nav aria-label={labels.primaryNav} className="hidden md:block">
+        <nav aria-label={labels.primaryNav} className="hidden lg:block">
           <ul className="flex items-center gap-7 text-[14px] font-medium lg:gap-9">
             {items.map((item) => (
               <li key={item.id}>
@@ -93,14 +100,15 @@ export function Nav({ items, otherLocale, cv, labels }: NavProps) {
           </ul>
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex rtl:flex-row-reverse">
+        <div className="hidden items-center gap-3 lg:flex rtl:flex-row-reverse">
           <LangSwitch target={otherLocale} label={labels.langLabel} ariaLabel={labels.langAria} />
           {cvLink}
         </div>
 
         <button
+          ref={menuButton}
           type="button"
-          className="relative grid size-10 place-items-center rounded-full md:hidden"
+          className="relative grid size-10 place-items-center rounded-full lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? labels.closeMenu : labels.openMenu}
@@ -126,7 +134,7 @@ export function Nav({ items, otherLocale, cv, labels }: NavProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.5, ease: EASE }}
-            className="mx-pad mb-4 rounded-3xl border border-ink/8 bg-lilac/95 p-6 text-ink backdrop-blur-xl md:hidden"
+            className="mx-pad mb-4 rounded-3xl border border-ink/8 bg-lilac/95 p-6 text-ink backdrop-blur-xl lg:hidden"
           >
             <nav aria-label={labels.primaryNav}>
               <ul className="flex flex-col gap-1 text-lg font-medium">

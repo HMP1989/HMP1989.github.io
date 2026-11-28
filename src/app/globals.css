@@ -74,7 +74,8 @@
     border-radius: 6px;
   }
 
-  [data-theme="dark"] :focus-visible {
+  [data-theme="dark"] :focus-visible,
+  html[data-nav-theme="dark"] .nav-bar :focus-visible {
     outline-color: #fff;
   }
 
