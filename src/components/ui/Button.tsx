@@ -30,7 +30,7 @@ function Inner({ children, icon, variant }: CommonProps & { variant: Variant }) 
     <>
       <span>{children}</span>
       <span
-        className={`grid size-9 place-items-center rounded-full transition-transform duration-500 ease-soft group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 group-aria-disabled:translate-x-0 ${styles[variant].ring}`}
+        className={`grid size-9 place-items-center rounded-full transition-transform duration-500 ease-soft group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 group-disabled:translate-x-0! group-aria-disabled:translate-x-0! ${styles[variant].ring}`}
       >
         {icon ?? <ChevronIcon className="size-4" />}
       </span>
