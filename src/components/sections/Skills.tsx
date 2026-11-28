@@ -16,7 +16,7 @@ export function Skills({ resume, ui, locale }: SkillsProps) {
       id="skills"
       data-theme="dark"
       aria-labelledby="skills-title"
-      className="relative isolate flex min-h-svh items-center overflow-hidden bg-deep py-28 text-white md:py-36"
+      className="relative isolate overflow-hidden bg-deep py-[clamp(96px,14vh,160px)] text-white"
     >
       <div
         aria-hidden="true"
