@@ -37,7 +37,7 @@ export function LangSwitch({ target, label, ariaLabel, className, onNavigate }: 
       lang={target}
       aria-label={ariaLabel}
       onClick={handleClick}
-      className={`inline-grid h-9 min-w-9 place-items-center rounded-full border border-current/20 px-2.5 text-[13px] font-medium transition-colors duration-500 ease-soft hover:border-current/50 ${className ?? ""}`}
+      className={`lang-switch inline-grid size-9 place-items-center rounded-full border border-current/20 p-0 text-[13px] leading-none font-medium transition-colors duration-500 ease-soft hover:border-current/50 ${className ?? ""}`}
     >
       {label}
     </a>

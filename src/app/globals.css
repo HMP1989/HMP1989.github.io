@@ -316,6 +316,15 @@ html[data-nav-theme="dark"] .nav-shell[data-scrolled] {
   border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
+/* Language switch: the Persian label ("فا") uses Vazirmatn, a larger size and
+   a line-height of 1 so the glyphs sit in the optical center of the circle. */
+.lang-switch:lang(fa) {
+  font-family: var(--font-vazirmatn), ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+}
+
 .badge {
   color: var(--brand);
   background-color: rgba(255, 255, 255, 0.5);
