@@ -69,7 +69,10 @@ export function Nav({ items, otherLocale, cv, labels }: NavProps) {
       data-scrolled={scrolled || undefined}
       className="nav-themed nav-shell fixed inset-x-0 top-0 z-50"
     >
-      <div className="flex h-[72px] items-center justify-between gap-6 px-pad">
+      {/* Same arrangement in both languages: logo on the left, actions on the
+          right. In RTL the row is reversed so the bar mirrors the English one,
+          while the links themselves keep their right-to-left reading order. */}
+      <div className="flex h-[72px] items-center justify-between gap-6 px-pad rtl:flex-row-reverse">
         <a
           href="#top"
           aria-label={labels.home}
@@ -90,7 +93,7 @@ export function Nav({ items, otherLocale, cv, labels }: NavProps) {
           </ul>
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 md:flex rtl:flex-row-reverse">
           <LangSwitch target={otherLocale} label={labels.langLabel} ariaLabel={labels.langAria} />
           {cvLink}
         </div>
