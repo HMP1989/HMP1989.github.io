@@ -26,7 +26,6 @@ export const uiFa: UiText = {
   actions: {
     getInTouch: "در تماس باشیم",
     downloadCv: "دریافت رزومه",
-    cvSoon: "رزومه به‌زودی",
     emailMe: "ارسال ایمیل",
     visit: "مشاهده‌ی سایت",
   },
@@ -51,6 +50,12 @@ export const uiFa: UiText = {
     allTitle: "همه‌ی پروژه‌ها",
     close: "بستن",
     noLink: "لینک در دسترس نیست",
+    kinds: {
+      website: "وب‌سایت",
+      panel: "پنل کاربری",
+      "website-panel": "وب‌سایت و پنل",
+      theme: "قالب وردپرس",
+    },
   },
   notFound: { title: "صفحه پیدا نشد", home: "خانه" },
 };

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { Project } from "@/data/resume.types";
 
-type ProjectVisualProps = { project: Project; dark: boolean };
+type ProjectVisualProps = { project: Project };
 
 const hostOf = (url?: string) => {
   if (!url) return "";
@@ -17,9 +17,8 @@ const hostOf = (url?: string) => {
  * With screenshots: up to three images layered like overlapping windows.
  * Without: a glass browser + phone mockup carrying the site's address.
  */
-export function ProjectVisual({ project, dark }: ProjectVisualProps) {
+export function ProjectVisual({ project }: ProjectVisualProps) {
   const images = project.images?.slice(0, 3) ?? [];
-  const tone = dark ? "text-white" : "text-brand";
 
   if (images.length > 0) {
     const [main, ...rest] = images;
@@ -60,7 +59,7 @@ export function ProjectVisual({ project, dark }: ProjectVisualProps) {
 
   const host = hostOf(project.url);
   return (
-    <div aria-hidden="true" className={`relative h-full min-h-[320px] select-none ${tone}`}>
+    <div aria-hidden="true" className={`relative h-full min-h-[320px] select-none text-brand`}>
       {/* Browser window */}
       <div dir="ltr" className="glass absolute inset-x-0 top-0 rounded-2xl p-4 shadow-[0_30px_60px_-34px_rgba(13,11,26,0.45)]">
         <div className="flex items-center gap-1.5">

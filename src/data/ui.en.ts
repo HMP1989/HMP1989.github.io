@@ -22,11 +22,10 @@ export const uiEn: UiText = {
     projects: "Projects",
     contact: "Contact",
   },
-  langSwitch: { label: "فا", ariaLabel: "نسخه‌ی فارسی" },
+  langSwitch: { label: "Fa", ariaLabel: "نسخه‌ی فارسی" },
   actions: {
     getInTouch: "Get in touch",
     downloadCv: "Download CV",
-    cvSoon: "CV coming soon",
     emailMe: "Email me",
     visit: "Visit site",
   },
@@ -51,6 +50,12 @@ export const uiEn: UiText = {
     allTitle: "All projects",
     close: "Close",
     noLink: "Link unavailable",
+    kinds: {
+      website: "Website",
+      panel: "User panel",
+      "website-panel": "Website & panel",
+      theme: "WordPress theme",
+    },
   },
   notFound: { title: "Page not found", home: "Home" },
 };

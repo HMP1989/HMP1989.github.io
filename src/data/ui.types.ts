@@ -1,3 +1,5 @@
+import type { ProjectKind } from "./resume.types";
+
 /** Interface copy shared by both locales. */
 export type UiText = {
   meta: {
@@ -29,7 +31,6 @@ export type UiText = {
   actions: {
     getInTouch: string;
     downloadCv: string;
-    cvSoon: string;
     emailMe: string;
     visit: string;
   };
@@ -64,6 +65,8 @@ export type UiText = {
     close: string;
     /** Shown in place of the link when a project has no working url. */
     noLink: string;
+    /** Labels for each ProjectKind. */
+    kinds: Record<ProjectKind, string>;
   };
   notFound: {
     title: string;

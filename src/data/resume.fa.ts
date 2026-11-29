@@ -26,13 +26,13 @@ export const resumeFa: Resume = {
       items: ["Tailwind CSS", "Ant Design", "Bootstrap", "Responsive Design"],
     },
     { id: "animation", title: "انیمیشن", items: ["GSAP", "Framer Motion", "AOS"] },
-    { id: "cms", title: "سیستم مدیریت محتوا", items: ["WordPress"] },
+    { id: "cms", title: "سیستم مدیریت محتوا", items: ["WordPress", "PHP"] },
     {
       id: "tools",
       title: "ابزارها",
       items: ["Git / GitHub", "Figma", "Adobe XD", "Postman", "Swagger", "Trello", "Linear"],
     },
-    { id: "ai", title: "هوش مصنوعی", items: ["Claude Code", "Cursor", "GitHub Copilot"] },
+    { id: "ai", title: "هوش مصنوعی", items: ["Claude Code", "Cursor", "GitHub Copilot", "ChatGPT", "Gemini", "Higgsfield"] },
   ],
   experience: [
     {
@@ -50,7 +50,7 @@ export const resumeFa: Resume = {
       role: "توسعه‌دهنده فرانت‌اند",
       company: "گستره چترنیلی",
       location: "تهران",
-      period: "اردیبهشت ۱۴۰۰ – خرداد ۱۴۰۵",
+      period: "اردیبهشت ۱۴۰۰ – آبان ۱۴۰۵",
       highlights: [
         "ساخت کامپوننت‌های قابل‌استفاده‌ی مجدد در React و پیاده‌سازی وب‌سایت‌ها با React، Next.js و WordPress بر اساس طراحی‌های Figma و Adobe XD.",
         "توسعه‌ی قالب‌های واکنش‌گرای WordPress و تمپلیت‌های اختصاصی با HTML، CSS و JavaScript، متناسب با نیازهای کسب‌وکار هر مشتری.",
@@ -81,79 +81,475 @@ export const resumeFa: Resume = {
   ],
   projects: [
     {
+      id: "derakht-danesh",
+      featured: true,
+      name: "درخت دانش",
+      kind: "website-panel",
+      via: "چترنیلی",
+      country: "ایران",
+      year: 2025,
+      tech: ["WordPress", "React", "Django"],
+      description:
+        "وب‌سایت مدرسه‌ی درخت دانش با سه بخش پیش‌دبستان، دبستان دخترانه و دبستان پسرانه؛ با قالبی اختصاصی، مدرن و منظم برای معرفی بهتر خدمات و محیط آموزشی، به‌همراه فرم پیش‌ثبت‌نام هوشمند با امکان پیگیری وضعیت.",
+      url: "https://derakhtdanesh.com/",
+    },
+    {
+      id: "avitacase",
+      featured: true,
+      name: "Avitacase",
+      kind: "website-panel",
+      via: "فریلنسری",
+      country: "ایران",
+      year: 2024,
+      tech: ["Next.js", "TypeScript", "Tailwind CSS", "Python"],
+      description:
+        "فروشگاه اینترنتی مدرن و خودکار برای فروش قاب و لوازم جانبی موبایل. محصولات هر ۱۲ ساعت به‌صورت خودکار به‌روز می‌شوند و سفارش پس از خرید مستقیم در سایت مرجع ثبت می‌شود. در توسعه‌ی این پروژه همکاری کردم.",
+      url: "https://www.avitacase.com/",
+    },
+    {
+      // TODO: year, via
       id: "qinvest",
       featured: true,
       name: "qinvest",
+      kind: "website-panel",
       country: "کانادا",
       tech: ["WordPress", "React"],
       description:
-        "لندینگ‌پیج با WordPress و پیاده‌سازی بخش‌های تعاملی وب‌اپلیکیشن با React.",
+        "طراحی و پیاده‌سازی لندینگ‌پیج و بخش‌های تعاملی وب‌اپلیکیشن.",
       url: "https://app.qinvest.biz/",
+    },
+    {
+      // TODO: year, via
+      id: "euexpress",
+      featured: true,
+      name: "euexpress",
+      kind: "website-panel",
+      country: "ایتالیا",
+      tech: ["WordPress", "React"],
+      description:
+        "لندینگ‌پیج واکنش‌گرا به‌همراه کامپوننت‌های تعاملی برای وب‌اپلیکیشن.",
+      url: "https://www.euexpress.it/",
     },
     {
       id: "upperly",
       featured: true,
-      name: "upperly",
+      name: "Upperly",
+      kind: "website-panel",
+      via: "Twelfthdream",
       country: "کانادا",
-      tech: ["WordPress", "React"],
+      year: 2021,
+      tech: ["WordPress", "React", "Redux", "PHP", "HTML", "CSS", "JavaScript"],
       description:
-        "مشارکت در ساخت لندینگ‌پیج WordPress و فرانت‌اند React یک وب‌اپلیکیشن فعال.",
+        "استارتاپی برای ثبت نظرات واقعی مشتریان در پلتفرم‌هایی مثل گوگل، BBB، فیس‌بوک و Yelp. توسعه‌ی وب‌سایت و پنل آن با من بود؛ تجربه‌ای عالی از کار تیمی.",
       url: "https://www.upperly.net/",
     },
     {
-      id: "euexpress",
-      featured: true,
-      name: "euexpress",
-      country: "ایتالیا",
-      tech: ["WordPress", "React"],
-      description: "لندینگ‌پیج واکنش‌گرا با WordPress به‌همراه کامپوننت‌های React برای وب‌اپلیکیشن.",
-      url: "https://www.euexpress.it/",
-    },
-    {
-      id: "derakht-danesh",
-      featured: true,
-      name: "درخت دانش",
+      id: "parsay-lawyers",
+      name: "گروه وکلای پارسای",
+      kind: "website",
+      via: "فریلنسری",
       country: "ایران",
-      tech: ["WordPress", "React"],
+      year: 2025,
+      tech: ["WordPress", "HTML", "CSS", "JavaScript"],
       description:
-        "ساخت لندینگ‌پیج WordPress و مشارکت در فرانت‌اند React یک پلتفرم فعال.",
-      url: "https://derakhtdanesh.com/",
+        "بازطراحی کامل وب‌سایت گروه وکلای پارسای با قالبی کاملاً اختصاصی.",
+      url: "https://parsaylawyers.com/",
     },
     {
-      id: "nouvelle-lounge",
-      name: "نوول لانژ",
+      id: "parsay-dad",
+      name: "گروه وکلای پارسای داد",
+      kind: "website",
+      via: "فریلنسری",
       country: "ایران",
-      // TODO: تکنولوژی‌های استفاده‌شده در Nouvelle Lounge را تأیید کنید.
-      tech: [],
-      description: "وب‌سایت رستوران: پیاده‌سازی صفحات و یکپارچه‌سازی بخش‌های مختلف سایت.",
-      url: "https://nouvellelounge.com/",
-    },
-    {
-      id: "rechat",
-      name: "Rechat",
-      country: "آمریکا",
-      tech: ["WordPress (Custom Templates)"],
+      year: 2025,
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "شخصی‌سازی تمپلیت‌ها و ساختار صفحات WordPress برای یک پلتفرم املاک در آمریکا.",
-      url: "https://rechat.ai/",
+        "وب‌سایت گروه وکلای پارسای داد با قالبی اختصاصی که بر اساس ترندهای روز طراحی شده و سرعت آن به‌طور کامل بهینه شده است.",
+      url: "https://parsaydad.com/",
     },
     {
       id: "dadgar",
       featured: true,
-      name: "دادگر",
+      name: "موسسه حقوقی دادگر",
+      kind: "website",
+      via: "فریلنسری",
       country: "ایران",
-      tech: ["WordPress"],
-      description: "طراحی ساختار سایت و ساخت صفحات محتوایی برای یک وب‌سایت حقوقی.",
+      year: 2025,
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
+      description:
+        "وب‌سایت مؤسسه‌ی حقوقی دادگر، پلتفرمی جامع برای خدمات حقوقی در همه‌ی حوزه‌ها، با تمرکز بر جذب لید از طریق فرم‌های مرحله‌به‌مرحله و تماس تلفنی. همه‌ی صفحات و امکانات به‌صورت اختصاصی و بر اساس نیاز کاربران پیاده‌سازی شده‌اند.",
       url: "https://dadgar.legal/",
     },
     {
-      id: "limancare",
-      featured: true,
-      name: "LimanCare",
-      country: "ترکیه",
+      id: "champion-runners",
+      name: "باشگاه دوندگان قهرمان",
+      kind: "website",
+      via: "چترنیلی",
+      country: "ایران",
+      year: 2025,
+      tech: ["WordPress", "WooCommerce", "HTML", "CSS", "JavaScript"],
+      description:
+        "وب‌سایت فروشگاهی و اجتماعی برای علاقه‌مندان به دویدن که در چترنیلی به‌صورت اختصاصی طراحی شد؛ با خرید اشتراک، ثبت‌نام در رویدادها و فروشگاه آنلاین یکپارچه.",
+      url: "https://championrunners.com/",
+    },
+    {
+      // TODO: url
+      id: "tablosaz",
+      name: "آقای تابلوساز",
+      kind: "website",
+      via: "فریلنسری",
+      country: "ایران",
+      year: 2025,
+      tech: ["WordPress", "HTML", "CSS", "JavaScript"],
+      description:
+        "وب‌سایت اختصاصی مجموعه‌ی آقای تابلوساز با طراحی مدرن مبتنی بر Glassmorphism که هویت بصری خلاقانه و حرفه‌ای برند را نشان می‌دهد.",
+    },
+    {
+      // TODO: url
+      id: "charisma",
+      name: "گروه وکلای کاریزما",
+      kind: "website",
+      via: "فریلنسری",
+      country: "ایران",
+      year: 2025,
+      tech: ["WordPress", "HTML", "CSS", "JavaScript"],
+      description:
+        "وب‌سایت گروه وکلای کاریزما با تمرکز بر خدمات تخصصی قراردادها؛ با قالبی کاملاً اختصاصی و مطابق نیاز دقیق کارفرما، و تجربه‌ی کاربری‌ای که کاربر را به ثبت‌نام و استفاده از پنل اختصاصی هدایت می‌کند.",
+    },
+    {
+      // TODO: url
+      id: "edalatdanan",
+      name: "موسسه حقوقی عدالت‌دانان",
+      kind: "website",
+      via: "فریلنسری",
+      country: "ایران",
+      year: 2025,
       tech: ["WordPress"],
-      description: "راه‌اندازی سایت و ساخت صفحات واکنش‌گرا بر اساس ساختار محتوا.",
+      description:
+        "وب‌سایت حقوقی کامل موسسه‌ی عدالت‌دانان در حوزه‌های ملکی، خانواده، کیفری و حقوقی؛ با قالبی اختصاصی که از پایه کدنویسی شده، ساختار منظم، دسترسی ساده به اطلاعات و بهینه‌سازی کامل سرعت.",
+    },
+    {
+      id: "faraz-lawyers",
+      name: "گروه وکلای فراز",
+      kind: "website",
+      via: "فریلنسری",
+      country: "ایران",
+      year: 2024,
+      tech: ["WordPress"],
+      description:
+        "وب‌سایت گروه وکلای فراز برای معرفی خدمات حقوقی خانواده و انحصار وراثت؛ با قالبی اختصاصی، رعایت دقیق اصول سئو، تجربه‌ی کاربری ساده، ساختار منظم و محتوای متقاعدکننده.",
+      url: "https://farazlawyers.com/",
+    },
+    {
+      id: "tav-lawyers",
+      name: "گروه وکلای تاو",
+      kind: "website",
+      via: "فریلنسری",
+      country: "ایران",
+      year: 2024,
+      tech: ["WordPress"],
+      description:
+        "وب‌سایت گروه وکلای تاو برای خدمات حقوقی مالیاتی و ملکی؛ با قالبی اختصاصی که بر اعتمادسازی، نظم بصری و ساختار اطلاعاتی قوی تمرکز دارد. بهینه‌سازی کامل سئو هم با من بود.",
+      url: "https://tavlawyers.com/",
+    },
+    {
+      // TODO: url: https://www.rgrgroupco.com/ returns 403
+      id: "rgr-group",
+      name: "رسام گستر راویس",
+      kind: "website",
+      via: "فریلنسری",
+      country: "ایران",
+      year: 2024,
+      tech: ["WordPress"],
+      description:
+        "وب‌سایت رسام گستر راویس برای معرفی خدمات تأمین مواد اولیه‌ی صنایع غذایی و صنعتی؛ با قالبی اختصاصی و مطابق سلیقه‌ی کارفرما، و تجربه‌ای ساده، شفاف و اعتمادساز برای کاربران صنعتی.",
+    },
+    {
+      // TODO: url, tech
+      id: "japanos-dubai",
+      name: "رستوران Japanos Dubai",
+      kind: "website",
+      via: "فریلنسری",
+      country: "امارات",
+      year: 2024,
+      tech: [],
+      description:
+        "طراحی اختصاصی برای یک رستوران ژاپنی در قلب دبی؛ تجربه‌ای مدرن، سریع و چشم‌نواز برای معرفی منو و خدمات.",
+    },
+    {
+      // TODO: url
+      id: "hamrah-lawyers",
+      name: "گروه وکلای همراه",
+      kind: "website",
+      via: "فریلنسری",
+      country: "ایران",
+      year: 2024,
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "Figma"],
+      description:
+        "وب‌سایت گروه وکلای همراه با خدمات تخصصی خانواده، کیفری، ملکی، حقوقی و شرکت‌ها. ابتدا طراحی انجام شد و پس از تأیید کارفرما، سایت کاملاً اختصاصی و مطابق سلیقه‌ی او پیاده‌سازی شد.",
+    },
+    {
+      // TODO: url
+      id: "rasa-lawyers",
+      name: "گروه وکلای رسا",
+      kind: "website",
+      via: "فریلنسری",
+      country: "ایران",
+      year: 2024,
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
+      description:
+        "وب‌سایت گروه وکلای رسا با تمرکز بر دعاوی خانواده؛ با قالبی اختصاصی و کاملاً مطابق خواسته‌های کارفرما.",
+    },
+    {
+      // TODO: url
+      id: "misagh-lawyers",
+      name: "گروه وکلای میثاق",
+      kind: "website",
+      via: "فریلنسری",
+      country: "ایران",
+      year: 2024,
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "Figma"],
+      description:
+        "وب‌سایت حقوقی گروه وکلای میثاق با تمرکز بر قراردادها. کار را از طراحی شروع کردم و آن را بدون هیچ صفحه‌سازی و تماماً با کدنویسی به قالبی اختصاصی تبدیل کردم تا بهترین عملکرد را داشته باشد.",
+    },
+    {
+      // TODO: country, url
+      id: "rw-navigator",
+      name: "RW Navigator",
+      kind: "panel",
+      via: "Twelfthdream",
+      year: 2023,
+      tech: ["React", "Django"],
+      description:
+        "پلتفرم تخصصی مدیریت حمل‌ونقل جهانی بار که در شرکت بین‌المللی Twelfthdream توسعه داده شد. به‌عنوان عضوی از تیم، پیاده‌سازی بخشی از صفحات کلیدی آن با من بود.",
+    },
+    {
+      // TODO: url
+      id: "nebula-theme",
+      name: "Nebula",
+      kind: "theme",
+      via: "Insanustu",
+      country: "ترکیه",
+      year: 2023,
+      tech: ["WordPress", "Elementor"],
+      description:
+        "پوسته‌ی شرکتی (نه فروشگاهی) برای معرفی حرفه‌ای کسب‌وکارها؛ با ویجت‌های اختصاصی صفحه‌ساز، تا همه‌ی بخش‌های سایت بدون کدنویسی قابل مدیریت باشد.",
+    },
+    {
+      // TODO: via (Chatr Nili or Insanustu?), country (Turkey?)
+      id: "roundium",
+      name: "Roundium",
+      kind: "website",
+      via: "چترنیلی",
+      country: "ترکیه",
+      year: 2023,
+      tech: ["HTML", "CSS", "JavaScript"],
+      description:
+        "پلتفرمی برای نمایش پروژه‌های Insanustu و مرجعی از نمونه‌کارهای این شرکت.",
+      url: "https://roundium.com/",
+    },
+    {
+      id: "iran-arta-lawyers",
+      name: "گروه وکلای ایران‌آرتا",
+      kind: "website",
+      via: "فریلنسری",
+      country: "ایران",
+      year: 2023,
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
+      description:
+        "وب‌سایت گروه وکلای ایران‌آرتا که به‌صورت مستقل توسعه دادم؛ با قالبی کاملاً سفارشی و طراحی ساده و مینیمال، که همه‌ی مبانی سئوی تکنیکال در آن با دقت رعایت شده است.",
+      url: "https://iranartalawyers.com/",
+    },
+    {
+      id: "insanustu",
+      name: "Insanustu",
+      kind: "website",
+      via: "Insanustu",
+      country: "ترکیه",
+      year: 2023,
+      tech: ["HTML", "CSS", "JavaScript", "PHP"],
+      description:
+        "وب‌سایت شرکت Insanustu، شرکت توسعه‌ی نرم‌افزار در استانبول. طراحی وب‌سایت خود شرکت یکی از مسئولیت‌های اصلی من بود و امروز فضایی برای نمایش نمونه‌کارهای Insanustu است.",
+      url: "https://www.insanustu.co/",
+    },
+    {
+      id: "limancare",
+      name: "Limancare",
+      kind: "website",
+      via: "Insanustu",
+      country: "ترکیه",
+      year: 2023,
+      tech: ["WordPress"],
+      description:
+        "پلتفرمی هوشمند میان بیماران، پزشکان و کلینیک‌ها؛ کاربران به‌راحتی نوبت رزرو می‌کنند و متخصصان باتجربه را پیدا می‌کنند.",
       url: "https://limancare.com/",
+    },
+    {
+      // TODO: url; via (Chatr Nili or Twelfthdream?)
+      id: "mah-art",
+      name: "MahArt",
+      kind: "panel",
+      via: "چترنیلی",
+      country: "ایران",
+      year: 2023,
+      tech: ["HTML", "CSS", "JavaScript"],
+      description:
+        "پنل کاربری پلتفرم آموزش آنلاین گلدوزی دستی؛ مرجعی برای یادگیری و تسلط بر این هنر.",
+    },
+    {
+      // TODO: url, tech
+      id: "alon-architecture",
+      name: "گروه معماری الون",
+      kind: "website",
+      via: "فریلنسری",
+      country: "ایران",
+      year: 2023,
+      tech: [],
+      description:
+        "پلتفرمی برای شرکت معماری الون تا محصولات، آموزش‌ها و خدماتش را در وب معرفی کند.",
+    },
+    {
+      id: "eghtesad-azad",
+      name: "اقتصاد آزاد",
+      kind: "website",
+      via: "فریلنسری",
+      country: "ایران",
+      year: 2023,
+      tech: ["WordPress"],
+      description:
+        "وب‌سایت خبری با قالبی اختصاصی که اخبار روز را با طراحی کاربرمحور به مخاطبان زیادی می‌رساند.",
+      url: "https://eghtesadazad.com/",
+    },
+    {
+      id: "tavfi",
+      name: "شرکت تصفیه آب و فاضلاب ایران",
+      kind: "website",
+      via: "چترنیلی",
+      country: "ایران",
+      year: 2022,
+      tech: ["HTML", "CSS", "JavaScript", "PHP"],
+      description:
+        "وب‌سایت جامع شرکت تصفیه آب و فاضلاب ایران برای معرفی خدمات طراحی، ساخت و اجرای سیستم‌های تصفیه‌ی آب شرب و صنعتی، تصفیه‌ی فاضلاب بهداشتی و صنعتی، پکیج‌های پیش‌ساخته و تأسیسات مجتمع‌های ورزشی.",
+      url: "https://tavfi.ir/",
+    },
+    {
+      // TODO: url, tech
+      id: "good-space-plans",
+      name: "Good Space Plans",
+      kind: "website-panel",
+      via: "Twelfthdream",
+      country: "کانادا",
+      year: 2022,
+      tech: [],
+      description:
+        "پلتفرم آنلاین طراحی داخلی و معماری. بازطراحی نسخه‌ی قبلی که پرفورمنس پایینی داشت؛ وب‌سایت و پنل کاربری برای ثبت آنلاین فرآیند طراحی داخلی توسط مشتریان.",
+    },
+    {
+      // TODO: tech; url: https://nouvellelounge.com/ is online but its SSL certificate expired (2026-11-26), add it back once renewed
+      id: "nouvelle-lounge",
+      name: "نوول لانژ",
+      kind: "website",
+      via: "چترنیلی",
+      country: "ایران",
+      year: 2021,
+      tech: [],
+      description:
+        "وب‌سایت و منوی دیجیتال نوول لانژ؛ مشتریان منو را مرور می‌کنند، غذاها را به سبد اضافه می‌کنند و انتخابشان را به گارسون نشان می‌دهند. از کارهای مدرن و خاص من در چترنیلی.",
+    },
+    {
+      // TODO: url
+      id: "rewardue",
+      name: "Rewardue",
+      kind: "website-panel",
+      via: "Insanustu",
+      country: "ترکیه",
+      year: 2021,
+      tech: ["React", "HTML", "CSS", "JavaScript"],
+      description:
+        "استارتاپی برای سیستم امتیاز و پاداش کارمندان که مشارکت و انگیزه‌ی آن‌ها را بالا می‌برد. ساخت لندینگ‌پیج و توسعه‌ی پنل کاربری با من بود.",
+    },
+    {
+      id: "aflak-electric",
+      name: "افلاک الکتریک خراسان",
+      kind: "website",
+      via: "چترنیلی",
+      country: "ایران",
+      year: 2021,
+      tech: ["WordPress", "WooCommerce"],
+      description:
+        "وب‌سایت گروه افلاک الکتریک خراسان، تولیدکننده‌ی کابل، برای نمایش دستاوردها، محصولات و حضور جهانی این شرکت؛ به‌عنوان بخشی از تیم چترنیلی.",
+      url: "https://aflakelectric.com/",
+    },
+    {
+      // TODO: country, url
+      id: "koukou",
+      name: "Koukou",
+      kind: "website",
+      via: "چترنیلی",
+      year: 2020,
+      tech: ["HTML", "CSS", "JavaScript"],
+      description:
+        "وب‌سایت شرکت Koukou، سازنده‌ی دستگاه‌های شارژ خودروهای برقی، برای معرفی محصولات و راه‌حل‌های آن.",
+    },
+    {
+      // TODO: url
+      id: "kamran-group",
+      name: "گروه کامران",
+      kind: "website",
+      via: "چترنیلی",
+      country: "ایران",
+      year: 2020,
+      tech: ["WordPress"],
+      description:
+        "وب‌سایتی برای نمایش و فروش محصولات گروه کامران. علاوه بر قالب، افزونه‌ای برای دفترچه‌ی راهنمای محصولات و دانلود آن توسط کاربر توسعه دادم.",
+    },
+    {
+      // TODO: url, tech
+      id: "marsapply",
+      name: "MarsApply",
+      kind: "website",
+      via: "Insanustu",
+      country: "ترکیه",
+      year: 2020,
+      tech: [],
+      description:
+        "پلتفرمی که نیاز به موسسه‌های اعزام دانشجو را از بین می‌برد و اقدام متقاضیان ایرانی برای دانشگاه‌های ترکیه را ساده‌تر و ارزان‌تر می‌کند.",
+    },
+    {
+      // TODO: url
+      id: "nowdoctor",
+      name: "NowDoctor",
+      kind: "website",
+      via: "چترنیلی",
+      country: "ترکیه",
+      year: 2019,
+      tech: ["HTML", "CSS", "JavaScript"],
+      description:
+        "پلتفرم گردشگری سلامت که بیماران را از سراسر جهان به ایران می‌آورد؛ از اقامت در هتل و معرفی بیمارستان تا بازگشت پس از درمان.",
+    },
+    {
+      id: "zelmond",
+      name: "زلموند",
+      kind: "website",
+      via: "چترنیلی",
+      country: "ایران",
+      year: 2019,
+      tech: ["WordPress", "WooCommerce", "HTML", "CSS", "JavaScript"],
+      description:
+        "وب‌سایت فروشگاهی گروه زلموند برای فروش محصولاتی مثل تلویزیون، ماشین اصلاح و سشوار، با تجربه‌ی خرید کاربرپسند.",
+      url: "https://zelmond.com/",
+    },
+    {
+      // TODO: year, description, tech, kind
+      id: "rechat",
+      name: "Rechat",
+      kind: "website",
+      via: "Insanustu",
+      country: "آمریکا",
+      tech: ["WordPress (Custom Templates)"],
+      description:
+        "ساخت مجموعه‌ای از وب‌سایت‌های اختصاصی برای Rechat، یک پلتفرم املاک در آمریکا.",
+      url: "https://rechat.ai/",
     },
   ],
   builtWith: {

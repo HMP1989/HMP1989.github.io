@@ -47,13 +47,21 @@ export type ProjectImage = {
   height: number;
 };
 
+/** What was built: a public website, a user panel, both, or a WordPress theme. */
+export type ProjectKind = "website" | "panel" | "website-panel" | "theme";
+
 export type Project = {
   id: string;
   name: string;
-  country: string;
+  kind: ProjectKind;
+  /** "Freelance", or the company it was built at. */
+  via?: string;
+  /** Client's country. */
+  country?: string;
+  year?: number;
   tech: string[];
   description: string;
-  /** Omit when the site is no longer online; the project then shows only in the full list. */
+  /** Omit when the site is offline or unreachable; the project then shows only in the full list. */
   url?: string;
   /** Shown as a stacked card in the Projects section (max. 6, needs a working url). */
   featured?: boolean;

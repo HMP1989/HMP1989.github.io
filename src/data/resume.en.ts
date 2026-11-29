@@ -26,13 +26,13 @@ export const resumeEn: Resume = {
       items: ["Tailwind CSS", "Ant Design", "Bootstrap", "Responsive Design"],
     },
     { id: "animation", title: "Animation", items: ["GSAP", "Framer Motion", "AOS"] },
-    { id: "cms", title: "CMS", items: ["WordPress"] },
+    { id: "cms", title: "CMS", items: ["WordPress", "PHP"] },
     {
       id: "tools",
       title: "Tools",
       items: ["Git / GitHub", "Figma", "Adobe XD", "Postman", "Swagger", "Trello", "Linear"],
     },
-    { id: "ai", title: "AI", items: ["Claude Code", "Cursor", "GitHub Copilot"] },
+    { id: "ai", title: "AI", items: ["Claude Code", "Cursor", "GitHub Copilot", "ChatGPT", "Gemini", "Higgsfield"] },
   ],
   experience: [
     {
@@ -50,7 +50,7 @@ export const resumeEn: Resume = {
       role: "Front-End Developer",
       company: "Gostareh Chatr Nili",
       location: "Tehran",
-      period: "May 2021 – Jun 2026",
+      period: "May 2021 – Nov 2026",
       highlights: [
         "Built reusable React components and implemented websites with React, Next.js and WordPress from Figma and Adobe XD designs.",
         "Developed responsive WordPress themes and custom templates with HTML, CSS and JavaScript based on client business needs.",
@@ -75,86 +75,481 @@ export const resumeEn: Resume = {
   education: [
     {
       degree: "B.Sc. in Biology",
-      school: "Arak State University",
+      school: "Arak University",
       period: "2009 – 2012",
     },
   ],
   projects: [
     {
+      id: "derakht-danesh",
+      featured: true,
+      name: "Derakht Danesh",
+      kind: "website-panel",
+      via: "Chatr Nili",
+      country: "Iran",
+      year: 2025,
+      tech: ["WordPress", "React", "Django"],
+      description:
+        "Website for Derakht Danesh school with three sections: preschool, girls’ primary and boys’ primary. A modern, well-organized custom theme that presents the school and its services, plus a smart pre-registration form with status tracking.",
+      url: "https://derakhtdanesh.com/",
+    },
+    {
+      id: "avitacase",
+      featured: true,
+      name: "Avitacase",
+      kind: "website-panel",
+      via: "Freelance",
+      country: "Iran",
+      year: 2024,
+      tech: ["Next.js", "TypeScript", "Tailwind CSS", "Python"],
+      description:
+        "A modern, automated online store for phone cases and accessories. Products sync automatically every 12 hours, and each order is placed directly on the supplier’s site after checkout. I collaborated on the build.",
+      url: "https://www.avitacase.com/",
+    },
+    {
+      // TODO: year, via
       id: "qinvest",
       featured: true,
       name: "qinvest",
+      kind: "website-panel",
       country: "Canada",
       tech: ["WordPress", "React"],
       description:
-        "Landing page in WordPress and interactive parts of the web app in React.",
+        "Built the landing page and the interactive parts of the web app.",
       url: "https://app.qinvest.biz/",
+    },
+    {
+      // TODO: year, via
+      id: "euexpress",
+      featured: true,
+      name: "euexpress",
+      kind: "website-panel",
+      country: "Italy",
+      tech: ["WordPress", "React"],
+      description:
+        "A responsive landing page plus interactive components for the web app.",
+      url: "https://www.euexpress.it/",
     },
     {
       id: "upperly",
       featured: true,
-      name: "upperly",
+      name: "Upperly",
+      kind: "website-panel",
+      via: "Twelfthdream",
       country: "Canada",
-      tech: ["WordPress", "React"],
+      year: 2021,
+      tech: ["WordPress", "React", "Redux", "PHP", "HTML", "CSS", "JavaScript"],
       description:
-        "Contributed to the WordPress landing page and React front-end of a production web app.",
+        "A startup that helps businesses collect genuine customer reviews on platforms like Google, BBB, Facebook and Yelp. I developed its website and panel, a great team experience.",
       url: "https://www.upperly.net/",
     },
     {
-      id: "euexpress",
-      featured: true,
-      name: "euexpress",
-      country: "Italy",
-      tech: ["WordPress", "React"],
-      description: "Responsive WordPress landing page plus React components for the web app.",
-      url: "https://www.euexpress.it/",
-    },
-    {
-      id: "derakht-danesh",
-      featured: true,
-      name: "Derakht Danesh",
+      id: "parsay-lawyers",
+      name: "Parsay Lawyers",
+      kind: "website",
+      via: "Freelance",
       country: "Iran",
-      tech: ["WordPress", "React"],
+      year: 2025,
+      tech: ["WordPress", "HTML", "CSS", "JavaScript"],
       description:
-        "WordPress landing page and React front-end contributions for a production platform.",
-      url: "https://derakhtdanesh.com/",
+        "A complete redesign of the Parsay law group’s website on a fully custom theme.",
+      url: "https://parsaylawyers.com/",
     },
     {
-      id: "nouvelle-lounge",
-      name: "Nouvelle Lounge",
+      id: "parsay-dad",
+      name: "Parsay Dad Lawyers",
+      kind: "website",
+      via: "Freelance",
       country: "Iran",
-      // TODO: confirm the technologies used for Nouvelle Lounge.
-      tech: [],
+      year: 2025,
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "Restaurant website: page implementation and integration of site sections.",
-      url: "https://nouvellelounge.com/",
-    },
-    {
-      id: "rechat",
-      name: "Rechat",
-      country: "USA",
-      tech: ["WordPress (Custom Templates)"],
-      description:
-        "Customized WordPress templates and page structures for a US real-estate platform.",
-      url: "https://rechat.ai/",
+        "The Parsay Dad law group’s website on a custom theme, designed around current trends and fully optimized for speed.",
+      url: "https://parsaydad.com/",
     },
     {
       id: "dadgar",
       featured: true,
-      name: "Dadgar",
+      name: "Dadgar Law Firm",
+      kind: "website",
+      via: "Freelance",
       country: "Iran",
-      tech: ["WordPress"],
-      description: "Built the site structure and content pages for a legal website.",
+      year: 2025,
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
+      description:
+        "Website for the Dadgar law firm, a full platform for legal services in every field, built to capture leads through step-by-step forms and phone calls. Every page and feature was custom-built around what its users need.",
       url: "https://dadgar.legal/",
     },
     {
-      id: "limancare",
-      featured: true,
-      name: "LimanCare",
-      country: "Turkey",
+      id: "champion-runners",
+      name: "Champion Runners Club",
+      kind: "website",
+      via: "Chatr Nili",
+      country: "Iran",
+      year: 2025,
+      tech: ["WordPress", "WooCommerce", "HTML", "CSS", "JavaScript"],
+      description:
+        "A shop and community website for runners, custom-built at Chatr Nili, with memberships, event sign-ups and a fully integrated online store.",
+      url: "https://championrunners.com/",
+    },
+    {
+      // TODO: url
+      id: "tablosaz",
+      name: "Aghaye Tablosaz",
+      kind: "website",
+      via: "Freelance",
+      country: "Iran",
+      year: 2025,
+      tech: ["WordPress", "HTML", "CSS", "JavaScript"],
+      description:
+        "A custom website for the Aghaye Tablosaz sign studio, with a modern glassmorphism design that shows off the brand’s creative, professional identity.",
+    },
+    {
+      // TODO: url
+      id: "charisma",
+      name: "Charisma Lawyers",
+      kind: "website",
+      via: "Freelance",
+      country: "Iran",
+      year: 2025,
+      tech: ["WordPress", "HTML", "CSS", "JavaScript"],
+      description:
+        "Website for the Charisma law group, focused on contract services. A fully custom theme built to the client’s exact needs, with a user flow that guides visitors toward signing up for the client panel.",
+    },
+    {
+      // TODO: url
+      id: "edalatdanan",
+      name: "Edalat Danan Law Firm",
+      kind: "website",
+      via: "Freelance",
+      country: "Iran",
+      year: 2025,
       tech: ["WordPress"],
-      description: "Set up the site and built responsive pages based on the content structure.",
+      description:
+        "A full legal website for the Edalat Danan law firm covering property, family, criminal and civil law. A custom theme coded from scratch, with clear structure, easy access to information and full speed optimization.",
+    },
+    {
+      id: "faraz-lawyers",
+      name: "Faraz Lawyers",
+      kind: "website",
+      via: "Freelance",
+      country: "Iran",
+      year: 2024,
+      tech: ["WordPress"],
+      description:
+        "Website for the Faraz law group, presenting family-law and inheritance services. A custom theme with careful SEO, a simple user experience, clear structure and persuasive content.",
+      url: "https://farazlawyers.com/",
+    },
+    {
+      id: "tav-lawyers",
+      name: "Tav Lawyers",
+      kind: "website",
+      via: "Freelance",
+      country: "Iran",
+      year: 2024,
+      tech: ["WordPress"],
+      description:
+        "Website for the Tav law group, offering tax and property legal services. A custom theme focused on trust, visual order and strong information structure. I also handled the full SEO optimization.",
+      url: "https://tavlawyers.com/",
+    },
+    {
+      // TODO: url: https://www.rgrgroupco.com/ returns 403
+      id: "rgr-group",
+      name: "Rassam Gostar Ravis",
+      kind: "website",
+      via: "Freelance",
+      country: "Iran",
+      year: 2024,
+      tech: ["WordPress"],
+      description:
+        "Website for Rassam Gostar Ravis, a supplier of raw materials for the food and industrial sectors. A custom theme built to the client’s taste, with a simple, clear and trustworthy experience for industrial buyers.",
+    },
+    {
+      // TODO: url, tech
+      id: "japanos-dubai",
+      name: "Japanos Dubai",
+      kind: "website",
+      via: "Freelance",
+      country: "UAE",
+      year: 2024,
+      tech: [],
+      description:
+        "A custom design for a Japanese restaurant in the heart of Dubai: a modern, fast and eye-catching way to present the menu and services.",
+    },
+    {
+      // TODO: url
+      id: "hamrah-lawyers",
+      name: "Hamrah Lawyers",
+      kind: "website",
+      via: "Freelance",
+      country: "Iran",
+      year: 2024,
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "Figma"],
+      description:
+        "Website for the Hamrah law group, covering family, criminal, property, civil and corporate law. The design came first and, after client approval, the site was built fully tailored to the client.",
+    },
+    {
+      // TODO: url
+      id: "rasa-lawyers",
+      name: "Rasa Lawyers",
+      kind: "website",
+      via: "Freelance",
+      country: "Iran",
+      year: 2024,
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
+      description:
+        "Website for the Rasa law group, focused on family-law cases, on a custom theme built entirely to the client’s brief.",
+    },
+    {
+      // TODO: url
+      id: "misagh-lawyers",
+      name: "Misagh Lawyers",
+      kind: "website",
+      via: "Freelance",
+      country: "Iran",
+      year: 2024,
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "Figma"],
+      description:
+        "A legal website for the Misagh law group, focused on contracts. I started from the design and turned it into a custom theme, hand-coded without any page builder for the best performance.",
+    },
+    {
+      // TODO: country, url
+      id: "rw-navigator",
+      name: "RW Navigator",
+      kind: "panel",
+      via: "Twelfthdream",
+      year: 2023,
+      tech: ["React", "Django"],
+      description:
+        "A platform for managing global freight shipping, built at the international company Twelfthdream. As part of the team, I implemented several of its key pages.",
+    },
+    {
+      // TODO: url
+      id: "nebula-theme",
+      name: "Nebula",
+      kind: "theme",
+      via: "Insanustu",
+      country: "Turkey",
+      year: 2023,
+      tech: ["WordPress", "Elementor"],
+      description:
+        "A corporate (not e-commerce) theme for presenting businesses professionally, with custom page-builder widgets so every part of the site can be managed without code.",
+    },
+    {
+      // TODO: via (Chatr Nili or Insanustu?), country (Turkey?)
+      id: "roundium",
+      name: "Roundium",
+      kind: "website",
+      via: "Chatr Nili",
+      country: "Turkey",
+      year: 2023,
+      tech: ["HTML", "CSS", "JavaScript"],
+      description:
+        "A platform that showcases Insanustu’s projects, a reference for the company’s portfolio.",
+      url: "https://roundium.com/",
+    },
+    {
+      id: "iran-arta-lawyers",
+      name: "Iran Arta Lawyers",
+      kind: "website",
+      via: "Freelance",
+      country: "Iran",
+      year: 2023,
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
+      description:
+        "Website for the Iran Arta law group, developed independently on a fully custom theme. A simple, minimal design with every technical-SEO fundamental carefully applied.",
+      url: "https://iranartalawyers.com/",
+    },
+    {
+      id: "insanustu",
+      name: "Insanustu",
+      kind: "website",
+      via: "Insanustu",
+      country: "Turkey",
+      year: 2023,
+      tech: ["HTML", "CSS", "JavaScript", "PHP"],
+      description:
+        "Website of Insanustu, a software company based in Istanbul. Designing the company’s own site was one of my main responsibilities, and it now showcases Insanustu’s portfolio.",
+      url: "https://www.insanustu.co/",
+    },
+    {
+      id: "limancare",
+      name: "Limancare",
+      kind: "website",
+      via: "Insanustu",
+      country: "Turkey",
+      year: 2023,
+      tech: ["WordPress"],
+      description:
+        "A smart platform connecting patients, doctors and clinics, where users can easily book appointments and find experienced specialists.",
       url: "https://limancare.com/",
+    },
+    {
+      // TODO: url; via (Chatr Nili or Twelfthdream?)
+      id: "mah-art",
+      name: "MahArt",
+      kind: "panel",
+      via: "Chatr Nili",
+      country: "Iran",
+      year: 2023,
+      tech: ["HTML", "CSS", "JavaScript"],
+      description:
+        "User panel for an online platform that teaches hand embroidery, a resource for learning and mastering the craft.",
+    },
+    {
+      // TODO: url, tech
+      id: "alon-architecture",
+      name: "Alon Architecture",
+      kind: "website",
+      via: "Freelance",
+      country: "Iran",
+      year: 2023,
+      tech: [],
+      description:
+        "A platform for the Alon architecture firm to present its products, courses and services on the web.",
+    },
+    {
+      id: "eghtesad-azad",
+      name: "Eghtesad Azad",
+      kind: "website",
+      via: "Freelance",
+      country: "Iran",
+      year: 2023,
+      tech: ["WordPress"],
+      description:
+        "A news website on a custom theme that delivers daily news to a large readership with a user-focused design.",
+      url: "https://eghtesadazad.com/",
+    },
+    {
+      id: "tavfi",
+      name: "Iran Water & Wastewater Treatment",
+      kind: "website",
+      via: "Chatr Nili",
+      country: "Iran",
+      year: 2022,
+      tech: ["HTML", "CSS", "JavaScript", "PHP"],
+      description:
+        "A comprehensive website for Iran Water & Wastewater Treatment, presenting the company’s design, build and installation of drinking and industrial water treatment, sanitary and industrial wastewater treatment, prefabricated packages and sports-complex facilities.",
+      url: "https://tavfi.ir/",
+    },
+    {
+      // TODO: url, tech
+      id: "good-space-plans",
+      name: "Good Space Plans",
+      kind: "website-panel",
+      via: "Twelfthdream",
+      country: "Canada",
+      year: 2022,
+      tech: [],
+      description:
+        "An online interior-design and architecture platform. A redesign of their earlier, slow site: a website and user panel where clients submit their interior-design process online.",
+    },
+    {
+      // TODO: tech; url: https://nouvellelounge.com/ is online but its SSL certificate expired (2026-11-26), add it back once renewed
+      id: "nouvelle-lounge",
+      name: "Nouvelle Lounge",
+      kind: "website",
+      via: "Chatr Nili",
+      country: "Iran",
+      year: 2021,
+      tech: [],
+      description:
+        "Website and digital menu for Nouvelle Lounge. Guests browse the menu, add dishes to a cart and show their order to the waiter. One of my more distinctive projects at Chatr Nili.",
+    },
+    {
+      // TODO: url
+      id: "rewardue",
+      name: "Rewardue",
+      kind: "website-panel",
+      via: "Insanustu",
+      country: "Turkey",
+      year: 2021,
+      tech: ["React", "HTML", "CSS", "JavaScript"],
+      description:
+        "A startup offering a points-and-rewards system that boosts employee engagement and motivation. I built the landing page and developed the user panel.",
+    },
+    {
+      id: "aflak-electric",
+      name: "Aflak Electric Khorasan",
+      kind: "website",
+      via: "Chatr Nili",
+      country: "Iran",
+      year: 2021,
+      tech: ["WordPress", "WooCommerce"],
+      description:
+        "Website for Aflak Electric Khorasan, a cable manufacturer, showcasing its achievements, products and global reach. Built as part of the Chatr Nili team.",
+      url: "https://aflakelectric.com/",
+    },
+    {
+      // TODO: country, url
+      id: "koukou",
+      name: "Koukou",
+      kind: "website",
+      via: "Chatr Nili",
+      year: 2020,
+      tech: ["HTML", "CSS", "JavaScript"],
+      description:
+        "Website for Koukou, a maker of electric-vehicle chargers, presenting its products and solutions.",
+    },
+    {
+      // TODO: url
+      id: "kamran-group",
+      name: "Kamran Group",
+      kind: "website",
+      via: "Chatr Nili",
+      country: "Iran",
+      year: 2020,
+      tech: ["WordPress"],
+      description:
+        "A website where Kamran Group presents and sells its products. Besides the theme, I developed a plugin for product manuals and their downloads.",
+    },
+    {
+      // TODO: url, tech
+      id: "marsapply",
+      name: "MarsApply",
+      kind: "website",
+      via: "Insanustu",
+      country: "Turkey",
+      year: 2020,
+      tech: [],
+      description:
+        "A platform that removes the need for study-abroad agencies, making it simpler and cheaper for Iranian applicants to apply to Turkish universities.",
+    },
+    {
+      // TODO: url
+      id: "nowdoctor",
+      name: "NowDoctor",
+      kind: "website",
+      via: "Chatr Nili",
+      country: "Turkey",
+      year: 2019,
+      tech: ["HTML", "CSS", "JavaScript"],
+      description:
+        "A medical-tourism platform that brings patients from around the world to Iran, handling hotel stays, hospital referrals and the trip home after treatment.",
+    },
+    {
+      id: "zelmond",
+      name: "Zelmond",
+      kind: "website",
+      via: "Chatr Nili",
+      country: "Iran",
+      year: 2019,
+      tech: ["WordPress", "WooCommerce", "HTML", "CSS", "JavaScript"],
+      description:
+        "An online store for Zelmond, selling products such as TVs, shavers and hair dryers with a user-friendly shopping experience.",
+      url: "https://zelmond.com/",
+    },
+    {
+      // TODO: year, description, tech, kind
+      id: "rechat",
+      name: "Rechat",
+      kind: "website",
+      via: "Insanustu",
+      country: "USA",
+      tech: ["WordPress (Custom Templates)"],
+      description:
+        "Built a collection of custom websites for Rechat, a US real-estate platform.",
+      url: "https://rechat.ai/",
     },
   ],
   builtWith: {

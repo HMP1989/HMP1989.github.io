@@ -1,5 +1,6 @@
 import { AllProjectsDialog } from "@/components/projects/AllProjectsDialog";
 import { ProjectStack } from "@/components/projects/ProjectStack";
+import { byYearDesc } from "@/components/projects/meta";
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -15,7 +16,7 @@ const MAX_FEATURED = 6;
 
 export function Projects({ resume, ui, locale }: ProjectsProps) {
   const featured = resume.projects.filter((p) => p.featured && p.url).slice(0, MAX_FEATURED);
-  const linkLabels = { visit: ui.actions.visit, newTab: ui.a11y.opensInNewTab };
+  const linkLabels = { visit: ui.actions.visit, newTab: ui.a11y.opensInNewTab, kinds: ui.projects.kinds };
 
   return (
     <section
@@ -30,7 +31,7 @@ export function Projects({ resume, ui, locale }: ProjectsProps) {
 
         <Reveal className="mt-14 flex justify-center md:mt-20">
           <AllProjectsDialog
-            projects={resume.projects}
+            projects={resume.projects.toSorted(byYearDesc)}
             locale={locale}
             labels={{
               ...linkLabels,

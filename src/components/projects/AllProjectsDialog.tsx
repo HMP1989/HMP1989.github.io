@@ -3,10 +3,12 @@
 import { useEffect, useRef } from "react";
 import { setPageScrollLocked } from "@/components/motion/SmoothScroll";
 import { Button } from "@/components/ui/Button";
+import { Chip } from "@/components/ui/Chip";
 import { ArrowUpRightIcon, CloseIcon, GridIcon } from "@/components/ui/icons";
 import type { Project } from "@/data/resume.types";
 import { localizeDigits } from "@/lib/digits";
 import type { Locale } from "@/lib/i18n";
+import { projectMeta, type KindLabels } from "./meta";
 
 type Labels = {
   viewAll: string;
@@ -15,6 +17,7 @@ type Labels = {
   noLink: string;
   visit: string;
   newTab: string;
+  kinds: KindLabels;
 };
 
 type AllProjectsDialogProps = { projects: Project[]; locale: Locale; labels: Labels };
@@ -93,23 +96,27 @@ export function AllProjectsDialog({ projects, locale, labels }: AllProjectsDialo
           {projects.map((project, i) => (
             <li
               key={project.id}
-              className="grid grid-cols-[auto_1fr_auto] items-center gap-x-4 rounded-2xl px-3 py-4 transition-colors duration-500 ease-soft hover:bg-white/55 md:px-4"
+              className="grid grid-cols-[auto_1fr_auto] items-start gap-x-4 rounded-2xl px-3 py-4 transition-colors duration-500 ease-soft hover:bg-white/55 md:px-4"
             >
-              <span aria-hidden="true" className="w-7 text-[13px] font-medium text-brand/60 tabular-nums">
+              <span aria-hidden="true" className="w-7 pt-0.5 text-[13px] font-medium text-brand/60 tabular-nums">
                 {localizeDigits(String(i + 1).padStart(2, "0"), locale)}
               </span>
 
               <div className="min-w-0">
-                <p className="text-[16px] font-semibold leading-snug">{project.name}</p>
-                <p className="mt-1 text-[13px] text-muted">
-                  {project.country}
-                  {project.tech.length > 0 && (
-                    <>
-                      {" · "}
-                      <span dir="ltr">{project.tech.join(", ")}</span>
-                    </>
-                  )}
+                <p className="text-[16px] font-semibold leading-snug capitalize">{project.name}</p>
+                <p className="mt-1 text-[12px] font-medium text-brand/80">
+                  {projectMeta(project, labels.kinds, locale)}
                 </p>
+                <p className="mt-2 max-w-[60ch] text-[13px] leading-relaxed text-muted">{project.description}</p>
+                {project.tech.length > 0 && (
+                  <ul className="mt-3 flex flex-wrap gap-1.5">
+                    {project.tech.map((tag) => (
+                      <li key={tag}>
+                        <Chip className="px-3 py-1 text-[12px]">{tag}</Chip>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
 
               {project.url ? (
