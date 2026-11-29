@@ -2,7 +2,7 @@ import { GlassTree } from "@/components/decor/GlassDecor";
 import { SectionLight } from "@/components/decor/SectionLight";
 import { AllProjectsDialog } from "@/components/projects/AllProjectsDialog";
 import { ProjectStack } from "@/components/projects/ProjectStack";
-import { byLinkThenYear } from "@/components/projects/meta";
+import { byLinkThenStack } from "@/components/projects/meta";
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -39,7 +39,7 @@ export function Projects({ resume, ui, locale }: ProjectsProps) {
 
         <Reveal className="mt-14 flex justify-center md:mt-20">
           <AllProjectsDialog
-            projects={resume.projects.toSorted(byLinkThenYear)}
+            projects={resume.projects.toSorted(byLinkThenStack)}
             locale={locale}
             labels={{
               ...linkLabels,
