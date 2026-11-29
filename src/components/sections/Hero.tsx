@@ -1,5 +1,4 @@
 import { GlassBrowser } from "@/components/decor/GlassBrowser";
-import { GlassPalette } from "@/components/decor/GlassDecor";
 import { SectionLight } from "@/components/decor/SectionLight";
 import { MaskLines } from "@/components/motion/MaskLines";
 import { Reveal } from "@/components/motion/Reveal";
@@ -22,7 +21,6 @@ export function Hero({ resume, ui, cv }: HeroProps) {
       <SectionLight variant="hero" />
 
       <GlassBrowser className="absolute end-[4%] top-[18%] hidden lg:block" />
-      <GlassPalette className="absolute end-[20%] bottom-[16%] hidden lg:block" />
 
       <Container>
         <h1 id="hero-title" className="type-hero max-w-[16ch]">

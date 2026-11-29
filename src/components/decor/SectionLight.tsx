@@ -18,8 +18,13 @@ type Dot = {
   size: number;
   color: string;
   opacity: number;
-  /** Round and fully faded, or a lens-aperture polygon with a brighter rim. */
-  shape: "soft" | "hex" | "hex-pointy" | "oct";
+  /**
+   * "soft": round and fully faded. "disc": a round bokeh with a brighter rim.
+   * A number: a lens-aperture polygon with that many sides, corners rounded.
+   */
+  shape: "soft" | "disc" | number;
+  /** Polygon rotation in degrees. */
+  rotate: number;
   duration: number;
   delay: number;
   dx: number;
@@ -66,6 +71,7 @@ function scatter(seed: number, colors: string[], layers: Layer[]): Dot[] {
         color: colors[Math.floor(r() * colors.length)],
         opacity: Number(between(layer.opacity).toFixed(2)),
         shape: layer.shapes[Math.floor(r() * layer.shapes.length)],
+        rotate: Math.round(r() * 60),
         duration: Math.round(18 + r() * 12),
         delay: -Math.round(r() * 20),
         dx: Math.round((r() * 2 - 1) * 26),
@@ -77,54 +83,64 @@ function scatter(seed: number, colors: string[], layers: Layer[]): Dot[] {
   return dots;
 }
 
-const POLYGONS: Dot["shape"][] = ["hex", "hex-pointy", "oct"];
+/** Circles and rounded polygons mixed at random. */
+const MIX: Dot["shape"][] = ["disc", "disc", 5, 6, 6, 7, 8];
+/** The background layer also gets fully faded round glows. */
+const MIX_BIG: Dot["shape"][] = ["soft", "soft", "disc", 6, 7];
 
 const HERO_DOTS = scatter(7, [WHITE, LILAC, LAVENDER, VIOLET], [
-  { count: 5, size: [260, 420], opacity: [0.15, 0.24], shapes: ["soft"] },
-  { count: 7, size: [110, 220], opacity: [0.18, 0.32], shapes: POLYGONS },
-  { count: 6, size: [44, 100], opacity: [0.3, 0.5], shapes: [...POLYGONS, "soft"] },
+  { count: 5, size: [260, 420], opacity: [0.15, 0.24], shapes: MIX_BIG },
+  { count: 7, size: [110, 220], opacity: [0.18, 0.32], shapes: MIX },
+  { count: 6, size: [44, 100], opacity: [0.3, 0.5], shapes: MIX },
 ]);
 
 const SOFT_DOTS = scatter(21, [WHITE, LILAC, LAVENDER], [
-  { count: 3, size: [240, 380], opacity: [0.18, 0.3], shapes: ["soft"] },
-  { count: 4, size: [100, 180], opacity: [0.16, 0.26], shapes: POLYGONS },
-  { count: 3, size: [44, 80], opacity: [0.25, 0.4], shapes: POLYGONS },
+  { count: 3, size: [240, 380], opacity: [0.18, 0.3], shapes: MIX_BIG },
+  { count: 4, size: [100, 180], opacity: [0.16, 0.26], shapes: MIX },
+  { count: 3, size: [44, 80], opacity: [0.25, 0.4], shapes: MIX },
 ]);
 
 const DARK_DOTS = scatter(42, [LILAC, PALE_VIOLET], [
-  { count: 4, size: [260, 420], opacity: [0.1, 0.16], shapes: ["soft"] },
-  { count: 6, size: [100, 200], opacity: [0.12, 0.24], shapes: POLYGONS },
-  { count: 6, size: [40, 90], opacity: [0.2, 0.35], shapes: [...POLYGONS, "soft"] },
+  { count: 4, size: [260, 420], opacity: [0.1, 0.16], shapes: MIX_BIG },
+  { count: 6, size: [100, 200], opacity: [0.12, 0.24], shapes: MIX },
+  { count: 6, size: [40, 90], opacity: [0.2, 0.35], shapes: MIX },
 ]);
 
 const FOOTER_DOTS = scatter(77, [WHITE, LILAC, LAVENDER], [
-  { count: 2, size: [240, 340], opacity: [0.16, 0.24], shapes: ["soft"] },
-  { count: 4, size: [70, 160], opacity: [0.16, 0.3], shapes: POLYGONS },
+  { count: 2, size: [240, 340], opacity: [0.16, 0.24], shapes: MIX_BIG },
+  { count: 4, size: [70, 160], opacity: [0.16, 0.3], shapes: MIX },
 ]);
 
 /** Mirror a set of shapes horizontally, so sections using the same set differ. */
 const mirror = (dots: Dot[]) => dots.map((d) => ({ ...d, x: `${(100 - parseFloat(d.x)).toFixed(1)}%`, dx: -d.dx }));
 
-/** Lens-aperture outlines (regular polygons inside a square box). */
-const CLIP: Record<Exclude<Dot["shape"], "soft">, string> = {
-  hex: "polygon(25% 6.7%, 75% 6.7%, 100% 50%, 75% 93.3%, 25% 93.3%, 0% 50%)",
-  "hex-pointy": "polygon(50% 0%, 93.3% 25%, 93.3% 75%, 50% 100%, 6.7% 75%, 6.7% 25%)",
-  oct: "polygon(29.3% 0%, 70.7% 0%, 100% 29.3%, 100% 70.7%, 70.7% 100%, 29.3% 100%, 0% 70.7%, 0% 29.3%)",
-};
+/**
+ * Mask for a regular polygon with soft, rounded corners: the outline is drawn
+ * with a thick round-joined stroke, as an SVG data URI (no ids, no images).
+ */
+function polygonMask(sides: number, rotate: number) {
+  const points = Array.from({ length: sides }, (_, k) => {
+    const a = ((rotate + (360 / sides) * k - 90) * Math.PI) / 180;
+    return `${(50 + 35 * Math.cos(a)).toFixed(1)},${(50 + 35 * Math.sin(a)).toFixed(1)}`;
+  }).join(" ");
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><polygon points='${points}' fill='#000' stroke='#000' stroke-width='28' stroke-linejoin='round'/></svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
 
 /**
- * Real bokeh is a flat disc with a slightly brighter rim and a softly
- * defocused edge; round ones just fade out. Polygons get their soft edge from
- * a tiny blur on the wrapper (clip-path would cut a blur on the shape itself).
+ * Real bokeh is a flat shape with a slightly brighter rim and a softly
+ * defocused edge; "soft" ones just fade out. The soft edge comes from a tiny
+ * blur on the wrapper, since the mask would cut a blur on the shape itself.
  */
 function dotStyle(d: Dot): { outer: CSSProperties; inner?: CSSProperties } {
   if (d.shape === "soft") return { outer: { background: `radial-gradient(closest-side, ${d.color}, transparent)` } };
+  const fill = `radial-gradient(closest-side, color-mix(in srgb, ${d.color} 40%, transparent) 35%, ${d.color} 100%)`;
+  const blur = { filter: `blur(${d.size > 120 ? 3 : 1.5}px)` };
+  if (d.shape === "disc") return { outer: blur, inner: { borderRadius: 9999, background: fill } };
+  const mask = polygonMask(d.shape, d.rotate);
   return {
-    outer: { borderRadius: 0, filter: `blur(${d.size > 120 ? 3 : 1.5}px)` },
-    inner: {
-      clipPath: CLIP[d.shape],
-      background: `radial-gradient(closest-side, color-mix(in srgb, ${d.color} 40%, transparent) 35%, ${d.color} 100%)`,
-    },
+    outer: { ...blur, borderRadius: 0 },
+    inner: { background: fill, maskImage: mask, maskSize: "100% 100%", WebkitMaskImage: mask, WebkitMaskSize: "100% 100%" },
   };
 }
 
