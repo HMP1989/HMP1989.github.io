@@ -7,6 +7,7 @@ export function GlassCode({ className }: { className?: string }) {
       <Parallax speed={0.8}>
         <div
           dir="ltr"
+          lang="en"
           className="glass rounded-[22px] px-7 py-5 font-mono text-[17px] leading-7 opacity-90"
         >
           <span className="text-brand/45">{"<"}</span>

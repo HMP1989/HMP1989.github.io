@@ -1,3 +1,4 @@
+import { GlassTree } from "@/components/decor/GlassDecor";
 import { SectionLight } from "@/components/decor/SectionLight";
 import { AllProjectsDialog } from "@/components/projects/AllProjectsDialog";
 import { ProjectStack } from "@/components/projects/ProjectStack";
@@ -26,6 +27,11 @@ export function Projects({ resume, ui, locale }: ProjectsProps) {
       className="relative isolate py-[clamp(96px,14vh,160px)]"
     >
       <SectionLight variant="soft" corner="end" flip />
+      <GlassTree
+        names={featured.slice(0, 3).map((p) => p.id)}
+        more={resume.projects.length - 3}
+        className="absolute end-[7%] top-[clamp(110px,15vh,170px)] hidden lg:block"
+      />
       <Container>
         <SectionHeader id="projects" index={sectionIndex(4, locale)} title={ui.sections.projects} />
 
