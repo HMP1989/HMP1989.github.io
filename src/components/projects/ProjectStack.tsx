@@ -6,7 +6,6 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
 import { ArrowUpRightIcon } from "@/components/ui/icons";
 import type { Project } from "@/data/resume.types";
-import type { Locale } from "@/lib/i18n";
 import { projectMeta, type KindLabels } from "./meta";
 import { ProjectVisual } from "./ProjectVisual";
 
@@ -17,7 +16,7 @@ const BACKGROUNDS = ["#f8f6fe", "#f0ecfd", "#e8e2fc", "#e0d8fb", "#d8cefa", "#d0
 const STACK_QUERY = "(min-width: 768px) and (min-height: 680px)";
 
 type Labels = { visit: string; newTab: string; kinds: KindLabels };
-type ProjectStackProps = { projects: Project[]; locale: Locale; labels: Labels };
+type ProjectStackProps = { projects: Project[]; labels: Labels };
 
 function useMatches(query: string) {
   const [matches, setMatches] = useState(false);
@@ -36,7 +35,7 @@ function useMatches(query: string) {
  * over one another while scrolling. Each card's tab stays visible beside the
  * others. Below md, or on short screens, they are a plain vertical list.
  */
-export function ProjectStack({ projects, locale, labels }: ProjectStackProps) {
+export function ProjectStack({ projects, labels }: ProjectStackProps) {
   const listRef = useRef<HTMLOListElement>(null);
   const stacked = useMatches(STACK_QUERY);
   const reduce = useReducedMotion();
@@ -51,7 +50,7 @@ export function ProjectStack({ projects, locale, labels }: ProjectStackProps) {
           project={project}
           index={i}
           total={total}
-          meta={projectMeta(project, labels.kinds, locale)}
+          meta={projectMeta(project, labels.kinds)}
           labels={labels}
           progress={scrollYProgress}
           animate={stacked && !reduce}

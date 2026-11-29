@@ -49,7 +49,6 @@ export const uiEn: UiText = {
     viewAll: "View all projects",
     allTitle: "All projects",
     close: "Close",
-    noLink: "Link unavailable",
     kinds: {
       website: "Website",
       panel: "User panel",

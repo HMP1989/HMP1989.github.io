@@ -64,7 +64,6 @@ export type UiText = {
     allTitle: string;
     close: string;
     /** Shown in place of the link when a project has no working url. */
-    noLink: string;
     /** Labels for each ProjectKind. */
     kinds: Record<ProjectKind, string>;
   };

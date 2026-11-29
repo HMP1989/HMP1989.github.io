@@ -15,7 +15,6 @@ type Labels = {
   viewAll: string;
   title: string;
   close: string;
-  noLink: string;
   visit: string;
   newTab: string;
   kinds: KindLabels;
@@ -111,7 +110,7 @@ export function AllProjectsDialog({ projects, locale, labels }: AllProjectsDialo
               <div className="col-start-2 row-start-1 min-w-0 md:col-start-3">
                 <p className="text-[16px] font-semibold leading-snug capitalize">{project.name}</p>
                 <p className="mt-1 text-[12px] font-medium text-brand/80">
-                  {projectMeta(project, labels.kinds, locale)}
+                  {projectMeta(project, labels.kinds)}
                 </p>
                 <p className="mt-2 max-w-[60ch] text-[13px] leading-relaxed text-muted">{project.description}</p>
                 {project.tech.length > 0 && (
@@ -139,9 +138,7 @@ export function AllProjectsDialog({ projects, locale, labels }: AllProjectsDialo
                   </span>
                   <ArrowUpRightIcon className="size-4 transition-transform duration-500 ease-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
                 </a>
-              ) : (
-                <span className="col-start-3 row-start-1 text-[12px] text-muted/80 md:col-start-4">{labels.noLink}</span>
-              )}
+              ) : null}
             </li>
           ))}
         </ul>

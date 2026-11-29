@@ -49,7 +49,6 @@ export const uiFa: UiText = {
     viewAll: "مشاهده‌ی تمام پروژه‌ها",
     allTitle: "همه‌ی پروژه‌ها",
     close: "بستن",
-    noLink: "لینک در دسترس نیست",
     kinds: {
       website: "وب‌سایت",
       panel: "پنل کاربری",

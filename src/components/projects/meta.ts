@@ -1,27 +1,16 @@
 import type { Project, ProjectKind } from "@/data/resume.types";
-import { localizeDigits } from "@/lib/digits";
-import type { Locale } from "@/lib/i18n";
 
 export type KindLabels = Record<ProjectKind, string>;
 
 /**
- * Years are stored in Gregorian. Persian pages show the Solar Hijri year that
- * covers most of it (from Farvardin 1, around March 21): 2025 → 1404.
+ * Order for the all-projects list: projects with a live link first, the rest
+ * after. Within each group, newest first (projects without a year go last);
+ * equal entries keep their data order.
  */
-export const displayYear = (year: number, locale: Locale) =>
-  locale === "fa" ? localizeDigits(year - 621, "fa") : String(year);
+export const byLinkThenYear = (a: Project, b: Project) =>
+  Number(Boolean(b.url)) - Number(Boolean(a.url)) || (b.year ?? 0) - (a.year ?? 0);
 
-/** Newest first; projects without a year go last. Keeps the order of equal years. */
-export const byYearDesc = (a: Project, b: Project) => (b.year ?? 0) - (a.year ?? 0);
-
-/** "Website & panel · Freelance · Iran · 2025", skipping any missing parts. */
-export function projectMeta(project: Project, kinds: KindLabels, locale: Locale) {
-  return [
-    kinds[project.kind],
-    project.via,
-    project.country,
-    project.year && displayYear(project.year, locale),
-  ]
-    .filter(Boolean)
-    .join(" · ");
+/** "Website & panel · Freelance · Iran", skipping any missing parts. Years are not shown. */
+export function projectMeta(project: Project, kinds: KindLabels) {
+  return [kinds[project.kind], project.via, project.country].filter(Boolean).join(" · ");
 }
