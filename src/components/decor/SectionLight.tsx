@@ -11,20 +11,20 @@ import type { CSSProperties } from "react";
 /** A large, static pool of light. `x`/`y` are its centre. */
 type Glow = { x: string; y: string; w: string; h?: string; color: string; opacity: number };
 
-/** A bokeh dot. `size` in px, `x`/`y` its centre, `dx`/`dy` the float distance in px. */
+/** A bokeh shape. `size` in px, `x`/`y` its centre, `dx`/`dy` the float distance in px. */
 type Dot = {
   x: string;
   y: string;
   size: number;
   color: string;
   opacity: number;
-  /** Smaller dots get a crisper edge; large ones fade out completely. */
-  crisp?: boolean;
+  /** Round and fully faded, or a lens-aperture polygon with a brighter rim. */
+  shape: "soft" | "hex" | "hex-pointy" | "oct";
   duration: number;
   delay: number;
   dx: number;
   dy: number;
-  /** Shown on desktop only, so phones get roughly half of the dots. */
+  /** Shown on desktop only, so phones get roughly half of the shapes. */
   desktop?: boolean;
 };
 
@@ -37,40 +37,96 @@ const LAVENDER = "#b9a8f5";
 const VIOLET = "#8f74e8";
 const PALE_VIOLET = "#9d84f7";
 
-const HERO_DOTS: Dot[] = [
-  { x: "12%", y: "22%", size: 260, color: LAVENDER, opacity: 0.18, duration: 28, delay: -4, dx: 24, dy: -18 },
-  { x: "36%", y: "14%", size: 64, color: WHITE, opacity: 0.5, crisp: true, duration: 20, delay: -9, dx: -16, dy: 20 },
-  { x: "58%", y: "30%", size: 120, color: LILAC, opacity: 0.32, duration: 24, delay: -2, dx: 20, dy: 16, desktop: true },
-  { x: "82%", y: "16%", size: 280, color: VIOLET, opacity: 0.15, duration: 30, delay: -14, dx: -22, dy: 20 },
-  { x: "90%", y: "58%", size: 48, color: WHITE, opacity: 0.45, crisp: true, duration: 19, delay: -6, dx: 14, dy: -22, desktop: true },
-  { x: "70%", y: "76%", size: 180, color: LAVENDER, opacity: 0.22, duration: 26, delay: -11, dx: -20, dy: -14 },
-  { x: "46%", y: "86%", size: 72, color: LILAC, opacity: 0.4, crisp: true, duration: 22, delay: -16, dx: 18, dy: -18, desktop: true },
-  { x: "22%", y: "70%", size: 140, color: VIOLET, opacity: 0.18, duration: 27, delay: -8, dx: 22, dy: 14, desktop: true },
-  { x: "6%", y: "52%", size: 40, color: WHITE, opacity: 0.5, crisp: true, duration: 18, delay: -3, dx: 12, dy: 20 },
-  { x: "64%", y: "8%", size: 40, color: LILAC, opacity: 0.45, crisp: true, duration: 21, delay: -12, dx: -14, dy: 16, desktop: true },
-];
+/** Small deterministic PRNG, so the server and the browser draw the same scene. */
+function rng(seed: number) {
+  return () => {
+    seed = (seed * 1664525 + 1013904223) % 4294967296;
+    return seed / 4294967296;
+  };
+}
 
-const SOFT_DOTS: Dot[] = [
-  { x: "8%", y: "18%", size: 90, color: WHITE, opacity: 0.4, duration: 24, delay: -5, dx: 18, dy: 16 },
-  { x: "88%", y: "34%", size: 56, color: LAVENDER, opacity: 0.25, crisp: true, duration: 21, delay: -10, dx: -14, dy: 18, desktop: true },
-  { x: "72%", y: "82%", size: 120, color: WHITE, opacity: 0.35, duration: 28, delay: -2, dx: -20, dy: -16 },
-  { x: "26%", y: "74%", size: 44, color: LILAC, opacity: 0.35, crisp: true, duration: 19, delay: -13, dx: 16, dy: -14, desktop: true },
-];
+type Layer = { count: number; size: [number, number]; opacity: [number, number]; shapes: Dot["shape"][] };
 
-const DARK_DOTS: Dot[] = [
-  { x: "10%", y: "16%", size: 180, color: PALE_VIOLET, opacity: 0.14, duration: 28, delay: -6, dx: 22, dy: 18 },
-  { x: "30%", y: "8%", size: 44, color: LILAC, opacity: 0.3, crisp: true, duration: 20, delay: -2, dx: -14, dy: 18, desktop: true },
-  { x: "52%", y: "40%", size: 90, color: LILAC, opacity: 0.12, duration: 24, delay: -12, dx: 18, dy: -16 },
-  { x: "76%", y: "24%", size: 60, color: LILAC, opacity: 0.28, crisp: true, duration: 22, delay: -9, dx: -16, dy: -20, desktop: true },
-  { x: "92%", y: "62%", size: 220, color: PALE_VIOLET, opacity: 0.12, duration: 30, delay: -15, dx: -22, dy: 14 },
-  { x: "64%", y: "88%", size: 48, color: LILAC, opacity: 0.35, crisp: true, duration: 19, delay: -4, dx: 14, dy: -18 },
-  { x: "38%", y: "78%", size: 130, color: PALE_VIOLET, opacity: 0.16, duration: 26, delay: -18, dx: 20, dy: -14, desktop: true },
-  { x: "6%", y: "70%", size: 70, color: LILAC, opacity: 0.22, crisp: true, duration: 23, delay: -7, dx: 16, dy: 16, desktop: true },
-  { x: "84%", y: "8%", size: 40, color: LILAC, opacity: 0.3, crisp: true, duration: 18, delay: -11, dx: -12, dy: 20 },
-];
+/**
+ * Scatter bokeh in layers: big, very faint round blooms; mid-size aperture
+ * polygons; and small, clearer ones. Every other shape is desktop-only.
+ */
+function scatter(seed: number, colors: string[], layers: Layer[]): Dot[] {
+  const r = rng(seed);
+  const between = ([min, max]: [number, number]) => min + r() * (max - min);
+  const dots: Dot[] = [];
+  for (const layer of layers) {
+    for (let i = 0; i < layer.count; i++) {
+      const n = dots.length;
+      dots.push({
+        // Spread across columns so shapes never bunch up in one spot.
+        x: `${(((n * 0.618 + r() * 0.35) % 1) * 100).toFixed(1)}%`,
+        y: `${(4 + r() * 92).toFixed(1)}%`,
+        size: Math.round(between(layer.size)),
+        color: colors[Math.floor(r() * colors.length)],
+        opacity: Number(between(layer.opacity).toFixed(2)),
+        shape: layer.shapes[Math.floor(r() * layer.shapes.length)],
+        duration: Math.round(18 + r() * 12),
+        delay: -Math.round(r() * 20),
+        dx: Math.round((r() * 2 - 1) * 26),
+        dy: Math.round((r() * 2 - 1) * 26),
+        desktop: n % 2 === 1,
+      });
+    }
+  }
+  return dots;
+}
 
-/** Mirror a set of dots horizontally, so sections using the same set differ. */
-const mirror = (dots: Dot[]) => dots.map((d) => ({ ...d, x: `${100 - parseFloat(d.x)}%`, dx: -d.dx }));
+const POLYGONS: Dot["shape"][] = ["hex", "hex-pointy", "oct"];
+
+const HERO_DOTS = scatter(7, [WHITE, LILAC, LAVENDER, VIOLET], [
+  { count: 5, size: [260, 420], opacity: [0.15, 0.24], shapes: ["soft"] },
+  { count: 7, size: [110, 220], opacity: [0.18, 0.32], shapes: POLYGONS },
+  { count: 6, size: [44, 100], opacity: [0.3, 0.5], shapes: [...POLYGONS, "soft"] },
+]);
+
+const SOFT_DOTS = scatter(21, [WHITE, LILAC, LAVENDER], [
+  { count: 3, size: [240, 380], opacity: [0.18, 0.3], shapes: ["soft"] },
+  { count: 4, size: [100, 180], opacity: [0.16, 0.26], shapes: POLYGONS },
+  { count: 3, size: [44, 80], opacity: [0.25, 0.4], shapes: POLYGONS },
+]);
+
+const DARK_DOTS = scatter(42, [LILAC, PALE_VIOLET], [
+  { count: 4, size: [260, 420], opacity: [0.1, 0.16], shapes: ["soft"] },
+  { count: 6, size: [100, 200], opacity: [0.12, 0.24], shapes: POLYGONS },
+  { count: 6, size: [40, 90], opacity: [0.2, 0.35], shapes: [...POLYGONS, "soft"] },
+]);
+
+const FOOTER_DOTS = scatter(77, [WHITE, LILAC, LAVENDER], [
+  { count: 2, size: [240, 340], opacity: [0.16, 0.24], shapes: ["soft"] },
+  { count: 4, size: [70, 160], opacity: [0.16, 0.3], shapes: POLYGONS },
+]);
+
+/** Mirror a set of shapes horizontally, so sections using the same set differ. */
+const mirror = (dots: Dot[]) => dots.map((d) => ({ ...d, x: `${(100 - parseFloat(d.x)).toFixed(1)}%`, dx: -d.dx }));
+
+/** Lens-aperture outlines (regular polygons inside a square box). */
+const CLIP: Record<Exclude<Dot["shape"], "soft">, string> = {
+  hex: "polygon(25% 6.7%, 75% 6.7%, 100% 50%, 75% 93.3%, 25% 93.3%, 0% 50%)",
+  "hex-pointy": "polygon(50% 0%, 93.3% 25%, 93.3% 75%, 50% 100%, 6.7% 75%, 6.7% 25%)",
+  oct: "polygon(29.3% 0%, 70.7% 0%, 100% 29.3%, 100% 70.7%, 70.7% 100%, 29.3% 100%, 0% 70.7%, 0% 29.3%)",
+};
+
+/**
+ * Real bokeh is a flat disc with a slightly brighter rim and a softly
+ * defocused edge; round ones just fade out. Polygons get their soft edge from
+ * a tiny blur on the wrapper (clip-path would cut a blur on the shape itself).
+ */
+function dotStyle(d: Dot): { outer: CSSProperties; inner?: CSSProperties } {
+  if (d.shape === "soft") return { outer: { background: `radial-gradient(closest-side, ${d.color}, transparent)` } };
+  return {
+    outer: { borderRadius: 0, filter: `blur(${d.size > 120 ? 3 : 1.5}px)` },
+    inner: {
+      clipPath: CLIP[d.shape],
+      background: `radial-gradient(closest-side, color-mix(in srgb, ${d.color} 40%, transparent) 35%, ${d.color} 100%)`,
+    },
+  };
+}
 
 const GRAIN =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
@@ -105,7 +161,7 @@ function config(variant: Variant, corner: Corner) {
           { x: "22%", y: "18%", w: "min(56vw, 820px)", h: "min(36vw, 520px)", color: "rgba(255,255,255,0.55)", opacity: 1 },
           { x: "96%", y: "92%", w: "40vw", color: "rgba(171,149,242,0.22)", opacity: 1 },
         ] satisfies Glow[],
-        dots: [] as Dot[],
+        dots: FOOTER_DOTS,
         grain: false,
       };
     case "soft": {
@@ -162,30 +218,33 @@ export function SectionLight({ variant, corner = "start", flip = false }: Sectio
         );
       })}
 
-      {dots.map((d, i) => (
-        <span
-          key={`d${i}`}
-          className={`bokeh ${d.desktop ? "max-md:hidden" : ""}`}
-          style={
-            {
-              insetInlineStart: d.x,
-              top: d.y,
-              width: d.size,
-              height: d.size,
-              marginInlineStart: -d.size / 2,
-              marginTop: -d.size / 2,
-              opacity: d.opacity,
-              background: d.crisp
-                ? `radial-gradient(closest-side, ${d.color} 55%, transparent)`
-                : `radial-gradient(closest-side, ${d.color}, transparent)`,
-              animationDuration: `${d.duration}s`,
-              animationDelay: `${d.delay}s`,
-              "--dx": `${d.dx}px`,
-              "--dy": `${d.dy}px`,
-            } as CSSProperties
-          }
-        />
-      ))}
+      {dots.map((d, i) => {
+        const { outer, inner } = dotStyle(d);
+        return (
+          <span
+            key={`d${i}`}
+            className={`bokeh ${d.desktop ? "max-md:hidden" : ""}`}
+            style={
+              {
+                insetInlineStart: d.x,
+                top: d.y,
+                width: d.size,
+                height: d.size,
+                marginInlineStart: -d.size / 2,
+                marginTop: -d.size / 2,
+                opacity: d.opacity,
+                ...outer,
+                animationDuration: `${d.duration}s`,
+                animationDelay: `${d.delay}s`,
+                "--dx": `${d.dx}px`,
+                "--dy": `${d.dy}px`,
+              } as CSSProperties
+            }
+          >
+            {inner && <span className="absolute inset-0" style={inner} />}
+          </span>
+        );
+      })}
 
       {grain && <span className="grain absolute inset-0" style={{ backgroundImage: GRAIN }} />}
     </div>
