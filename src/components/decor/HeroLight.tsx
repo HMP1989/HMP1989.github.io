@@ -4,14 +4,15 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { useReady } from "@/components/motion/ReadyProvider";
 import { EASE } from "@/components/motion/tokens";
-import { LOGO_RING_PATH, LOGO_VIEWBOX } from "@/components/ui/logo-path";
+import { LOGO_PATH, LOGO_RING_PATH, LOGO_RING_WIDTH, LOGO_VIEWBOX } from "@/components/ui/logo-path";
 
 /**
  * Hero background, two layers on top of SectionLight:
  *
- * 1. The logo's ring, carried over from the loader: when the loader fades out
- *    it grows from logo size into a huge, faint ring behind the headline, with
- *    a soft glow band and a point of light that slowly travels along it.
+ * 1. The whole logo, carried over from the loader: when the loader fades out,
+ *    the HMP letters, butterfly and ring stay and grow from loader size into a
+ *    huge, very faint watermark behind the headline. Once it has settled, a
+ *    point of light starts travelling along the ring.
  * 2. A lamp behind the curtain: a soft glow that lazily follows the pointer
  *    (desktop with a mouse only; it stays put for touch and reduced motion).
  *
@@ -22,13 +23,16 @@ import { LOGO_RING_PATH, LOGO_VIEWBOX } from "@/components/ui/logo-path";
 const START_SCALE = 0.15;
 /** [stroke width, white alpha] pairs stacked into a soft glow around the ring. */
 const GLOW = [
-  [150, 0.05],
-  [110, 0.06],
-  [76, 0.07],
-  [48, 0.08],
-  [26, 0.1],
-  [12, 0.14],
+  [150, 0.025],
+  [110, 0.03],
+  [76, 0.035],
+  [48, 0.04],
+  [26, 0.05],
 ] as const;
+/** Watermark strength of the logo itself (letters, butterfly and ring). */
+const MARK = "rgba(72,41,170,0.045)";
+/** Seconds the logo takes to grow; the light starts travelling afterwards. */
+const GROW = 1.8;
 /** Same idea for the travelling point of light. */
 const ORBIT = [
   [70, 0.08],
@@ -53,7 +57,7 @@ export function HeroLight() {
           className="size-full overflow-visible"
           initial={reduce ? false : { scale: START_SCALE, opacity: 0 }}
           animate={ready || reduce ? { scale: 1, opacity: 1 } : undefined}
-          transition={{ duration: 1.8, ease: EASE }}
+          transition={{ duration: GROW, ease: EASE }}
           fill="none"
           strokeLinecap="round"
         >
@@ -61,19 +65,27 @@ export function HeroLight() {
           {GLOW.map(([width, alpha]) => (
             <path key={width} d={LOGO_RING_PATH} stroke={`rgba(255,255,255,${alpha})`} strokeWidth={width} />
           ))}
-          {/* The ring itself, thin like the logo's. */}
-          <path d={LOGO_RING_PATH} stroke="rgba(72,41,170,0.2)" strokeWidth={4} />
-          {/* A point of light travelling along the ring, soft halo first. */}
-          {ORBIT.map(([width, alpha]) => (
-            <path
-              key={width}
-              className="hero-ring-orbit"
-              d={LOGO_RING_PATH}
-              pathLength={1}
-              stroke={`rgba(255,255,255,${alpha})`}
-              strokeWidth={width}
-            />
-          ))}
+          {/* The logo itself, exactly as in the loader but very faint. */}
+          <path d={LOGO_PATH} fill={MARK} fillRule="evenodd" />
+          <path d={LOGO_RING_PATH} stroke={MARK} strokeWidth={LOGO_RING_WIDTH} />
+          {/* A point of light travelling along the ring, soft halo first.
+              It fades in only after the logo has finished growing. */}
+          <motion.g
+            initial={reduce ? false : { opacity: 0 }}
+            animate={ready || reduce ? { opacity: 1 } : undefined}
+            transition={{ duration: 1.2, delay: reduce ? 0 : GROW, ease: EASE }}
+          >
+            {ORBIT.map(([width, alpha]) => (
+              <path
+                key={width}
+                className="hero-ring-orbit"
+                d={LOGO_RING_PATH}
+                pathLength={1}
+                stroke={`rgba(255,255,255,${alpha})`}
+                strokeWidth={width}
+              />
+            ))}
+          </motion.g>
         </motion.svg>
       </div>
     </div>
