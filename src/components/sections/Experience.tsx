@@ -1,3 +1,4 @@
+import { SectionLight } from "@/components/decor/SectionLight";
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -16,18 +17,19 @@ export function Experience({ resume, ui, locale }: ExperienceProps) {
     <section
       id="experience"
       aria-labelledby="experience-title"
-      className="relative flex min-h-svh items-center py-28 md:py-36"
+      className="relative isolate flex min-h-svh items-center py-28 md:py-36"
     >
+      <SectionLight variant="soft" corner="start" />
       <Container>
         <SectionHeader id="experience" index={sectionIndex(3, locale)} title={ui.sections.experience} />
 
         <div className="max-w-3xl">
           <Timeline>
             {jobs.map((job) => (
-              <Reveal as="li" key={job.id} className="relative">
+              <Reveal as="li" key={job.id} className="glass rounded-[20px] p-5 md:p-8">
                 <span
                   aria-hidden="true"
-                  className="absolute -start-10 top-1.5 size-[15px] rounded-full border border-brand/40 bg-lilac md:-start-14"
+                  className="absolute -start-10 top-[26px] size-[15px] rounded-full border border-brand/40 bg-lilac md:-start-14 md:top-[38px]"
                 >
                   <span className="absolute inset-[4px] rounded-full bg-brand/70" />
                 </span>

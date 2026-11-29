@@ -10,7 +10,7 @@ export function Timeline({ children }: { children: ReactNode }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 55%"] });
 
   return (
-    <ol ref={ref} className="relative space-y-14 ps-10 md:ps-14">
+    <ol ref={ref} className="relative space-y-8 ps-10 md:ps-14">
       <span aria-hidden="true" className="absolute start-[7px] top-2 bottom-2 w-px bg-brand/12" />
       <motion.span
         aria-hidden="true"

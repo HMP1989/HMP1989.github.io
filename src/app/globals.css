@@ -160,17 +160,47 @@
     font-size: 13px;
   }
 
-  /* Glass surface used for chips, cards and decorative UI pieces. */
+  /* Glass surface for cards and chips: frosted white with a hairline of
+     light along the top edge. Radius comes from the element's own classes. */
   .glass {
-    background: rgba(255, 255, 255, 0.42);
-    border: 1px solid rgba(72, 41, 170, 0.12);
+    position: relative;
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 10px 40px rgba(72, 41, 170, 0.08);
     /* Unprefixed only: the build adds -webkit- itself. Writing both made the
        minifier keep just the prefixed one, which Chrome ignores. */
-    backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px) saturate(140%);
+  }
+  .glass::before {
+    content: "";
+    position: absolute;
+    inset-inline: 14%;
+    top: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+    pointer-events: none;
   }
   [data-theme="dark"] .glass {
-    background: rgba(255, 255, 255, 0.07);
+    background: rgba(255, 255, 255, 0.08);
     border-color: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 10px 40px rgba(13, 6, 48, 0.18);
+  }
+  [data-theme="dark"] .glass::before {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  }
+  @media (max-width: 767px) {
+    .glass {
+      backdrop-filter: blur(10px) saturate(140%);
+    }
+  }
+  /* Without backdrop blur the surface turns more opaque so text stays legible. */
+  @supports not (backdrop-filter: blur(1px)) {
+    .glass {
+      background: rgba(255, 255, 255, 0.78);
+    }
+    [data-theme="dark"] .glass {
+      background: rgba(72, 44, 160, 0.92);
+    }
   }
 
   /* Thin underline that opens from the start edge on hover. */
@@ -219,16 +249,14 @@ html[data-nav-theme="dark"] {
 /* ------------------------------------------------------------------ */
 /* Ambient motion (CSS only, transform/opacity)                        */
 /* ------------------------------------------------------------------ */
-@keyframes orb-drift {
+/* Bokeh dots drift a few pixels and gently pulse; --dx/--dy set per dot. */
+@keyframes bokeh-float {
   0%,
   100% {
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
-  33% {
-    transform: translate3d(4%, -3%, 0) scale(1.04);
-  }
-  66% {
-    transform: translate3d(-3%, 3%, 0) scale(0.98);
+  50% {
+    transform: translate3d(var(--dx, 16px), var(--dy, -16px), 0);
   }
 }
 
@@ -252,13 +280,19 @@ html[data-nav-theme="dark"] {
   }
 }
 
-.orb {
+.bokeh {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(80px);
   pointer-events: none;
   will-change: transform;
-  animation: orb-drift var(--orb-duration, 26s) ease-in-out infinite;
+  animation: bokeh-float 24s ease-in-out infinite;
+}
+
+/* Film grain over the hero and skills lights. */
+.grain {
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-size: 160px 160px;
 }
 
 .animate-float-soft {
@@ -297,6 +331,11 @@ html[data-loader="skip"] [data-loader-overlay] {
 
   [data-loader-overlay] {
     display: none !important;
+  }
+
+  /* Lights stay visible, they just stop moving. */
+  .bokeh {
+    animation: none !important;
   }
 }
 
@@ -425,9 +464,42 @@ html[data-nav-theme="dark"] .nav-shell[data-scrolled] {
   border: var(--stack-line);
   border-radius: 28px;
   color: var(--ink);
-  /* Very soft lift; strong enough to separate cards, too faint to grey the tabs. */
-  box-shadow: 0 -10px 24px -22px rgba(13, 11, 26, 0.16);
+  /* Very soft lift (strong enough to separate cards, too faint to grey the
+     tabs), a hairline of light along the top edge and a faint violet glow. */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 -10px 24px -22px rgba(13, 11, 26, 0.16),
+    0 24px 60px -36px rgba(91, 59, 209, 0.22);
   transform-origin: 50% 0;
+  transition:
+    border-color 0.5s var(--ease-soft),
+    box-shadow 0.5s var(--ease-soft);
+}
+
+/* Hover: the whole folder (tab + card) rises 4px. `translate` is used rather
+   than `transform`, which the scroll-linked scale already owns. The cards stay
+   opaque on purpose: the tab hides the card's top border, and a see-through
+   card would show the stacked cards behind it. */
+.project-stack-item {
+  transition: translate 0.5s var(--ease-soft);
+}
+.project-stack-tab {
+  transition: border-color 0.5s var(--ease-soft);
+}
+@media (hover: hover) {
+  .project-stack-item:hover {
+    translate: 0 -4px;
+  }
+  .project-stack-item:hover .project-stack-tab,
+  .project-stack-item:hover .project-stack-card {
+    border-color: rgba(72, 41, 170, 0.5);
+  }
+  .project-stack-item:hover .project-stack-card {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      0 -10px 24px -22px rgba(13, 11, 26, 0.16),
+      0 30px 70px -30px rgba(91, 59, 209, 0.42);
+  }
 }
 
 @media (min-width: 1024px) {
