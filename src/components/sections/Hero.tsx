@@ -1,3 +1,4 @@
+import { HeroLight } from "@/components/decor/HeroLight";
 import { SectionLight } from "@/components/decor/SectionLight";
 import { MaskLines } from "@/components/motion/MaskLines";
 import { Reveal } from "@/components/motion/Reveal";
@@ -18,6 +19,7 @@ export function Hero({ resume, ui, cv }: HeroProps) {
       className="relative isolate flex min-h-svh items-center overflow-hidden pt-28 pb-24"
     >
       <SectionLight variant="hero" />
+      <HeroLight />
 
 
       <Container className="text-center">

@@ -288,6 +288,39 @@ html[data-nav-theme="dark"] {
   animation: bokeh-float 24s ease-in-out infinite;
 }
 
+/* Hero: a point of light travelling along the big logo ring. */
+@keyframes ring-orbit {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.hero-ring-orbit {
+  stroke-dasharray: 0.05 0.95;
+  animation: ring-orbit 18s linear infinite;
+}
+
+/* Hero: soft lamp that follows the pointer (positioned from JS). It only
+   fades in once the pointer moves, so touch screens never see it. */
+.hero-lamp {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 720px;
+  height: 720px;
+  opacity: 0;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 255, 255, 0.75),
+    rgba(207, 198, 246, 0.32) 55%,
+    transparent
+  );
+  transition: opacity 1.2s var(--ease-soft);
+  will-change: transform;
+}
+
 /* Film grain over the hero and skills lights. */
 .grain {
   opacity: 0.05;
@@ -336,6 +369,9 @@ html[data-loader="skip"] [data-loader-overlay] {
   /* Lights stay visible, they just stop moving. */
   .bokeh {
     animation: none !important;
+  }
+  .hero-ring-orbit {
+    display: none;
   }
 }
 
