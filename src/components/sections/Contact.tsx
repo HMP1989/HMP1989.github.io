@@ -1,4 +1,4 @@
-import { Orbs } from "@/components/decor/Orbs";
+import { SectionLight } from "@/components/decor/SectionLight";
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { CvButton } from "@/components/ui/CvButton";
@@ -26,12 +26,7 @@ export function Contact({ resume, ui, cv, year }: ContactProps) {
       aria-labelledby="contact-title"
       className="relative isolate overflow-hidden pt-28 pb-28 md:pt-36"
     >
-      <Orbs
-        orbs={[
-          { className: "top-[10%] -start-40 size-[480px]", color: "#c8bbf8", opacity: 0.55, duration: 28 },
-          { className: "bottom-0 end-[-10%] size-[420px]", color: "#ab95f2", opacity: 0.3, duration: 24, delay: -8 },
-        ]}
-      />
+      <SectionLight variant="footer" />
 
       <Container>
         <Reveal>

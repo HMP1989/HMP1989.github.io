@@ -1,5 +1,5 @@
 import { GlassBrowser } from "@/components/decor/GlassBrowser";
-import { Orbs } from "@/components/decor/Orbs";
+import { SectionLight } from "@/components/decor/SectionLight";
 import { MaskLines } from "@/components/motion/MaskLines";
 import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
@@ -18,18 +18,7 @@ export function Hero({ resume, ui, cv }: HeroProps) {
       aria-labelledby="hero-title"
       className="relative isolate flex min-h-svh items-center overflow-hidden pt-28 pb-24"
     >
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(160deg,#efecfd_0%,#e7e3fb_45%,#ddd6fa_80%,#e7e3fb_100%)]"
-      />
-      <Orbs
-        className="-z-10 [mask-image:linear-gradient(to_bottom,#000_75%,transparent)]"
-        orbs={[
-          { className: "-top-24 -start-24 size-[460px]", color: "#b9a8f5", opacity: 0.55, duration: 28 },
-          { className: "top-1/3 -end-32 size-[520px]", color: "#d4c9fb", opacity: 0.7, duration: 24, delay: -6 },
-          { className: "-bottom-40 start-1/3 size-[420px]", color: "#9f86ee", opacity: 0.28, duration: 30, delay: -12 },
-        ]}
-      />
+      <SectionLight variant="hero" />
 
       <GlassBrowser className="absolute end-[6%] top-[22%] hidden lg:block" />
 

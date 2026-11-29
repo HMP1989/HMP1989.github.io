@@ -1,3 +1,4 @@
+import { SectionLight } from "@/components/decor/SectionLight";
 import { AllProjectsDialog } from "@/components/projects/AllProjectsDialog";
 import { ProjectStack } from "@/components/projects/ProjectStack";
 import { byYearDesc } from "@/components/projects/meta";
@@ -22,8 +23,9 @@ export function Projects({ resume, ui, locale }: ProjectsProps) {
     <section
       id="projects"
       aria-labelledby="projects-title"
-      className="relative py-[clamp(96px,14vh,160px)]"
+      className="relative isolate py-[clamp(96px,14vh,160px)]"
     >
+      <SectionLight variant="soft" corner="end" flip />
       <Container>
         <SectionHeader id="projects" index={sectionIndex(4, locale)} title={ui.sections.projects} />
 

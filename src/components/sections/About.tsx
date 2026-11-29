@@ -1,3 +1,4 @@
+import { SectionLight } from "@/components/decor/SectionLight";
 import { GlassCode } from "@/components/decor/GlassCode";
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
@@ -14,8 +15,9 @@ export function About({ resume, ui, locale }: AboutProps) {
     <section
       id="about"
       aria-labelledby="about-title"
-      className="relative flex min-h-svh items-center py-28 md:py-36"
+      className="relative isolate flex min-h-svh items-center py-28 md:py-36"
     >
+      <SectionLight variant="soft" corner="end" />
       <GlassCode className="absolute end-[8%] top-[18%] hidden md:block" />
       <Container>
         <SectionHeader id="about" index={sectionIndex(1, locale)} title={ui.sections.about} />
@@ -30,7 +32,7 @@ export function About({ resume, ui, locale }: AboutProps) {
             <h3 className="type-eyebrow mb-5">{ui.sections.education}</h3>
             <ul className="space-y-4">
               {resume.education.map((item) => (
-                <li key={item.degree} className="glass rounded-2xl p-5">
+                <li key={item.degree} className="glass rounded-[20px] p-5">
                   <p className="font-semibold">{item.degree}</p>
                   <p className="type-body mt-1">{item.school}</p>
                   <p className="mt-2 text-[13px] text-muted">{item.period}</p>

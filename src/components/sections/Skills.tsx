@@ -1,4 +1,4 @@
-import { Orbs } from "@/components/decor/Orbs";
+import { SectionLight } from "@/components/decor/SectionLight";
 import { Reveal } from "@/components/motion/Reveal";
 import { Chip } from "@/components/ui/Chip";
 import { Container } from "@/components/ui/Container";
@@ -18,16 +18,7 @@ export function Skills({ resume, ui, locale }: SkillsProps) {
       aria-labelledby="skills-title"
       className="relative isolate overflow-hidden bg-deep py-[clamp(96px,14vh,160px)] text-white"
     >
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(170deg,#3a1f8c_0%,#33197d_55%,#2a1468_100%)]"
-      />
-      <Orbs
-        orbs={[
-          { className: "-top-40 end-[10%] size-[560px]", color: "#7b5cf0", opacity: 0.45, duration: 26 },
-          { className: "bottom-[-30%] -start-40 size-[480px]", color: "#5b3bd1", opacity: 0.4, duration: 30, delay: -10 },
-        ]}
-      />
+      <SectionLight variant="dark" />
 
       <Container>
         <SectionHeader id="skills" index={sectionIndex(2, locale)} title={ui.sections.skills} />
