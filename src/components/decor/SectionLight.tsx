@@ -88,12 +88,6 @@ const MIX: Dot["shape"][] = ["disc", "disc", 5, 6, 6, 7, 8];
 /** The background layer also gets fully faded round glows. */
 const MIX_BIG: Dot["shape"][] = ["soft", "soft", "disc", 6, 7];
 
-const HERO_DOTS = scatter(7, [WHITE, LILAC, LAVENDER, VIOLET], [
-  { count: 5, size: [260, 420], opacity: [0.15, 0.24], shapes: MIX_BIG },
-  { count: 7, size: [110, 220], opacity: [0.18, 0.32], shapes: MIX },
-  { count: 6, size: [44, 100], opacity: [0.3, 0.5], shapes: MIX },
-]);
-
 const SOFT_DOTS = scatter(21, [WHITE, LILAC, LAVENDER], [
   { count: 3, size: [240, 380], opacity: [0.18, 0.3], shapes: MIX_BIG },
   { count: 4, size: [100, 180], opacity: [0.16, 0.26], shapes: MIX },
@@ -157,7 +151,8 @@ function config(variant: Variant, corner: Corner) {
           { x: "50%", y: "44%", w: "min(70vw, 1100px)", h: "min(56vw, 860px)", color: "rgba(255,255,255,0.7)", opacity: 1 },
           { x: "86%", y: "70%", w: "44vw", color: "rgba(185,168,245,0.45)", opacity: 1 },
         ] satisfies Glow[],
-        dots: HERO_DOTS,
+        // No bokeh here: the hero has its own logo ring and pointer light.
+        dots: [] as Dot[],
         grain: true,
       };
     case "dark":
