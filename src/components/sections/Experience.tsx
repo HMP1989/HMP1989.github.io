@@ -1,3 +1,4 @@
+import { GlassActivity } from "@/components/decor/GlassDecor";
 import { SectionLight } from "@/components/decor/SectionLight";
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
@@ -20,6 +21,7 @@ export function Experience({ resume, ui, locale }: ExperienceProps) {
       className="relative isolate flex min-h-svh items-center py-28 md:py-36"
     >
       <SectionLight variant="soft" corner="start" />
+      <GlassActivity className="absolute end-[7%] top-[38%] hidden xl:block" />
       <Container>
         <SectionHeader id="experience" index={sectionIndex(3, locale)} title={ui.sections.experience} />
 

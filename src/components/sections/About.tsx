@@ -18,7 +18,7 @@ export function About({ resume, ui, locale }: AboutProps) {
       className="relative isolate flex min-h-svh items-center py-28 md:py-36"
     >
       <SectionLight variant="soft" corner="end" />
-      <GlassCode className="absolute end-[8%] top-[18%] hidden md:block" />
+      <GlassCode className="absolute end-[8%] top-[16%] hidden md:block" />
       <Container>
         <SectionHeader id="about" index={sectionIndex(1, locale)} title={ui.sections.about} />
 

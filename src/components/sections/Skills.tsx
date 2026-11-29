@@ -1,3 +1,4 @@
+import { GlassTerminal } from "@/components/decor/GlassDecor";
 import { SectionLight } from "@/components/decor/SectionLight";
 import { Reveal } from "@/components/motion/Reveal";
 import { Chip } from "@/components/ui/Chip";
@@ -19,6 +20,7 @@ export function Skills({ resume, ui, locale }: SkillsProps) {
       className="relative isolate overflow-hidden bg-deep py-[clamp(96px,14vh,160px)] text-white"
     >
       <SectionLight variant="dark" />
+      <GlassTerminal className="absolute end-[7%] top-[13%] hidden lg:block" />
 
       <Container>
         <SectionHeader id="skills" index={sectionIndex(2, locale)} title={ui.sections.skills} />

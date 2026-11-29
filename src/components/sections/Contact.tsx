@@ -78,7 +78,7 @@ export function Contact({ resume, ui, cv, year }: ContactProps) {
 
         <div className="mt-16 flex flex-wrap items-center justify-between gap-4 text-[13px] text-muted">
           <a href="#top" aria-label={ui.a11y.homeLink} className="transition-transform duration-600 ease-soft hover:-translate-y-0.5">
-            <Logo className="h-11 w-auto md:h-12" />
+            <Logo className="h-16 w-auto md:h-20" />
           </a>
           <p>
             © {year} {resume.name}. {ui.footer.rights}
