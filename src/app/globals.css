@@ -399,12 +399,41 @@ html[data-nav-theme="dark"] .nav-shell[data-scrolled] {
     visibility: hidden;
   }
 }
+@keyframes loader-mark {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes loader-ring {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
 .loader-logo {
-  animation: loader-in 0.6s var(--ease-soft) both;
+  animation: loader-in 0.4s var(--ease-soft) both;
+}
+/* First the letters and butterfly appear, then the ring draws around them. */
+.loader-logo .logo-mark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: loader-mark 0.7s var(--ease-soft) both;
+}
+.loader-logo .logo-ring {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: loader-ring 1.3s cubic-bezier(0.65, 0, 0.35, 1) 0.6s forwards;
 }
 /* If scripts never run, the splash still fades away on its own. */
 .loader-failsafe {
-  animation: loader-failsafe 0.6s ease 3s forwards;
+  animation: loader-failsafe 0.6s ease 3.6s forwards;
 }
 
 /* ------------------------------------------------------------------ */

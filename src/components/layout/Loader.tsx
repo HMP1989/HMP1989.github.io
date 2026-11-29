@@ -6,12 +6,13 @@ import { Logo } from "@/components/ui/Logo";
 import { useReady } from "@/components/motion/ReadyProvider";
 import { EASE } from "@/components/motion/tokens";
 
-const SHOW_MS = 1000;
+/** Mark fades in, then the ring draws around it (see .loader-logo in CSS). */
+const SHOW_MS = 2300;
 const SEEN_KEY = "hmp-loader-seen";
 
 /**
- * Lilac splash with a softly breathing logo. Shown once per session for
- * about a second; skipped entirely for reduced-motion visitors.
+ * Lilac splash: the HMP mark and butterfly fade in, then the ring slowly
+ * draws itself around them. Shown once per session for about two seconds; skipped entirely for reduced-motion visitors.
  */
 export function Loader({ label }: { label: string }) {
   const { setReady } = useReady();
@@ -54,7 +55,7 @@ export function Loader({ label }: { label: string }) {
           transition={{ duration: 0.8, ease: EASE }}
         >
           <div className="loader-logo">
-            <Logo className="animate-breathe h-20 w-auto md:h-24" />
+            <Logo className="h-24 w-auto md:h-36" />
           </div>
         </motion.div>
       )}
