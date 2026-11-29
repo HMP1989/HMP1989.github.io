@@ -149,6 +149,7 @@ export const resumeFa: Resume = {
     },
     {
       id: "parsay-lawyers",
+      screens: { desktop: "/projects/parsay-lawyers-desktop.jpg", mobile: "/projects/parsay-lawyers-mobile.jpg" },
       name: "گروه وکلای پارسای",
       kind: "website",
       via: "فریلنسری",
@@ -161,6 +162,7 @@ export const resumeFa: Resume = {
     },
     {
       id: "parsay-dad",
+      screens: { desktop: "/projects/parsay-dad-desktop.jpg", mobile: "/projects/parsay-dad-mobile.jpg" },
       name: "گروه وکلای پارسای داد",
       kind: "website",
       via: "فریلنسری",
@@ -187,6 +189,7 @@ export const resumeFa: Resume = {
     },
     {
       id: "champion-runners",
+      screens: { desktop: "/projects/champion-runners-desktop.jpg", mobile: "/projects/champion-runners-mobile.jpg" },
       name: "باشگاه دوندگان قهرمان",
       kind: "website",
       via: "چترنیلی",
@@ -235,6 +238,7 @@ export const resumeFa: Resume = {
     },
     {
       id: "faraz-lawyers",
+      screens: { desktop: "/projects/faraz-lawyers-desktop.jpg", mobile: "/projects/faraz-lawyers-mobile.jpg" },
       name: "گروه وکلای فراز",
       kind: "website",
       via: "فریلنسری",
@@ -247,6 +251,7 @@ export const resumeFa: Resume = {
     },
     {
       id: "tav-lawyers",
+      screens: { desktop: "/projects/tav-lawyers-desktop.jpg", mobile: "/projects/tav-lawyers-mobile.jpg" },
       name: "گروه وکلای تاو",
       kind: "website",
       via: "فریلنسری",
@@ -343,6 +348,7 @@ export const resumeFa: Resume = {
     {
       // TODO: via (Chatr Nili or Insanustu?), country (Turkey?)
       id: "roundium",
+      screens: { desktop: "/projects/roundium-desktop.jpg", mobile: "/projects/roundium-mobile.jpg" },
       name: "Roundium",
       kind: "website",
       via: "چترنیلی",
@@ -355,6 +361,7 @@ export const resumeFa: Resume = {
     },
     {
       id: "iran-arta-lawyers",
+      screens: { desktop: "/projects/iran-arta-lawyers-desktop.jpg", mobile: "/projects/iran-arta-lawyers-mobile.jpg" },
       name: "گروه وکلای ایران‌آرتا",
       kind: "website",
       via: "فریلنسری",
@@ -367,6 +374,7 @@ export const resumeFa: Resume = {
     },
     {
       id: "insanustu",
+      screens: { desktop: "/projects/insanustu-desktop.jpg", mobile: "/projects/insanustu-mobile.jpg" },
       name: "Insanustu",
       kind: "website",
       via: "Insanustu",
@@ -379,6 +387,7 @@ export const resumeFa: Resume = {
     },
     {
       id: "limancare",
+      screens: { desktop: "/projects/limancare-desktop.jpg", mobile: "/projects/limancare-mobile.jpg" },
       name: "Limancare",
       kind: "website",
       via: "Insanustu",
@@ -415,6 +424,7 @@ export const resumeFa: Resume = {
     },
     {
       id: "eghtesad-azad",
+      screens: { desktop: "/projects/eghtesad-azad-desktop.jpg", mobile: "/projects/eghtesad-azad-mobile.jpg" },
       name: "اقتصاد آزاد",
       kind: "website",
       via: "فریلنسری",
@@ -475,6 +485,7 @@ export const resumeFa: Resume = {
     },
     {
       id: "aflak-electric",
+      screens: { desktop: "/projects/aflak-electric-desktop.jpg", mobile: "/projects/aflak-electric-mobile.jpg" },
       name: "افلاک الکتریک خراسان",
       kind: "website",
       via: "چترنیلی",
@@ -534,6 +545,7 @@ export const resumeFa: Resume = {
     },
     {
       id: "zelmond",
+      screens: { desktop: "/projects/zelmond-desktop.jpg", mobile: "/projects/zelmond-mobile.jpg" },
       name: "زلموند",
       kind: "website",
       via: "چترنیلی",

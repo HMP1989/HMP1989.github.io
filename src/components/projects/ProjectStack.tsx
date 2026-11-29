@@ -124,7 +124,8 @@ function StackCard({ project, index, total, meta, labels, progress, animate }: S
           )}
         </div>
 
-        <div className="hidden lg:block">
+        {/* On small screens the frames only show when there are screenshots. */}
+        <div className={project.screens ? "mt-2 pb-6 lg:mt-0 lg:pb-0" : "hidden lg:block"}>
           <ProjectVisual project={project} />
         </div>
       </motion.article>

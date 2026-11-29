@@ -149,6 +149,7 @@ export const resumeEn: Resume = {
     },
     {
       id: "parsay-lawyers",
+      screens: { desktop: "/projects/parsay-lawyers-desktop.jpg", mobile: "/projects/parsay-lawyers-mobile.jpg" },
       name: "Parsay Lawyers",
       kind: "website",
       via: "Freelance",
@@ -161,6 +162,7 @@ export const resumeEn: Resume = {
     },
     {
       id: "parsay-dad",
+      screens: { desktop: "/projects/parsay-dad-desktop.jpg", mobile: "/projects/parsay-dad-mobile.jpg" },
       name: "Parsay Dad Lawyers",
       kind: "website",
       via: "Freelance",
@@ -187,6 +189,7 @@ export const resumeEn: Resume = {
     },
     {
       id: "champion-runners",
+      screens: { desktop: "/projects/champion-runners-desktop.jpg", mobile: "/projects/champion-runners-mobile.jpg" },
       name: "Champion Runners Club",
       kind: "website",
       via: "Chatr Nili",
@@ -235,6 +238,7 @@ export const resumeEn: Resume = {
     },
     {
       id: "faraz-lawyers",
+      screens: { desktop: "/projects/faraz-lawyers-desktop.jpg", mobile: "/projects/faraz-lawyers-mobile.jpg" },
       name: "Faraz Lawyers",
       kind: "website",
       via: "Freelance",
@@ -247,6 +251,7 @@ export const resumeEn: Resume = {
     },
     {
       id: "tav-lawyers",
+      screens: { desktop: "/projects/tav-lawyers-desktop.jpg", mobile: "/projects/tav-lawyers-mobile.jpg" },
       name: "Tav Lawyers",
       kind: "website",
       via: "Freelance",
@@ -343,6 +348,7 @@ export const resumeEn: Resume = {
     {
       // TODO: via (Chatr Nili or Insanustu?), country (Turkey?)
       id: "roundium",
+      screens: { desktop: "/projects/roundium-desktop.jpg", mobile: "/projects/roundium-mobile.jpg" },
       name: "Roundium",
       kind: "website",
       via: "Chatr Nili",
@@ -355,6 +361,7 @@ export const resumeEn: Resume = {
     },
     {
       id: "iran-arta-lawyers",
+      screens: { desktop: "/projects/iran-arta-lawyers-desktop.jpg", mobile: "/projects/iran-arta-lawyers-mobile.jpg" },
       name: "Iran Arta Lawyers",
       kind: "website",
       via: "Freelance",
@@ -367,6 +374,7 @@ export const resumeEn: Resume = {
     },
     {
       id: "insanustu",
+      screens: { desktop: "/projects/insanustu-desktop.jpg", mobile: "/projects/insanustu-mobile.jpg" },
       name: "Insanustu",
       kind: "website",
       via: "Insanustu",
@@ -379,6 +387,7 @@ export const resumeEn: Resume = {
     },
     {
       id: "limancare",
+      screens: { desktop: "/projects/limancare-desktop.jpg", mobile: "/projects/limancare-mobile.jpg" },
       name: "Limancare",
       kind: "website",
       via: "Insanustu",
@@ -415,6 +424,7 @@ export const resumeEn: Resume = {
     },
     {
       id: "eghtesad-azad",
+      screens: { desktop: "/projects/eghtesad-azad-desktop.jpg", mobile: "/projects/eghtesad-azad-mobile.jpg" },
       name: "Eghtesad Azad",
       kind: "website",
       via: "Freelance",
@@ -475,6 +485,7 @@ export const resumeEn: Resume = {
     },
     {
       id: "aflak-electric",
+      screens: { desktop: "/projects/aflak-electric-desktop.jpg", mobile: "/projects/aflak-electric-mobile.jpg" },
       name: "Aflak Electric Khorasan",
       kind: "website",
       via: "Chatr Nili",
@@ -534,6 +545,7 @@ export const resumeEn: Resume = {
     },
     {
       id: "zelmond",
+      screens: { desktop: "/projects/zelmond-desktop.jpg", mobile: "/projects/zelmond-mobile.jpg" },
       name: "Zelmond",
       kind: "website",
       via: "Chatr Nili",

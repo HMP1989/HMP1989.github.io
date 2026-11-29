@@ -609,10 +609,22 @@ html[data-nav-theme="dark"] .nav-shell[data-scrolled] {
 /* ------------------------------------------------------------------ */
 /* All-projects modal                                                  */
 /* ------------------------------------------------------------------ */
+/* A phone mockup that stays distinct on top of a desktop screenshot:
+   an opaque light body, a violet outline and a deeper shadow. */
+.phone-frame {
+  background: #f7f5fe;
+  border: 1px solid #fff;
+  box-shadow:
+    0 0 0 1.5px rgba(72, 41, 170, 0.35),
+    0 24px 48px -20px rgba(13, 11, 26, 0.55);
+}
+
 .all-projects {
   margin: auto;
-  width: min(760px, calc(100% - 32px));
-  max-height: min(82svh, 760px);
+  width: min(1080px, calc(100% - 32px));
+  max-height: min(88svh, 900px);
+  /* Only the list inside scrolls; the panel itself never shows a scrollbar. */
+  overflow: hidden;
   padding: 0;
   border: 1px solid rgba(72, 41, 170, 0.12);
   border-radius: 28px;
