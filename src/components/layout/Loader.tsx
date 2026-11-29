@@ -54,7 +54,7 @@ export function Loader({ label }: { label: string }) {
           transition={{ duration: 0.8, ease: EASE }}
         >
           <div className="loader-logo">
-            <Logo className="animate-breathe h-14 w-auto md:h-16" />
+            <Logo className="animate-breathe h-20 w-auto md:h-24" />
           </div>
         </motion.div>
       )}

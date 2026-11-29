@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { LOGO_PATH, LOGO_VIEWBOX } from "@/components/ui/logo-path";
+import { LOGO_PATH, LOGO_RING_PATH, LOGO_RING_WIDTH, LOGO_VIEWBOX } from "@/components/ui/logo-path";
 import { resumeEn } from "@/data/resume.en";
 import { locales } from "@/lib/i18n";
 
@@ -30,8 +30,15 @@ export default function OpenGraphImage() {
           color: "#0d0b1a",
         }}
       >
-        <svg width="150" height="85" viewBox={LOGO_VIEWBOX}>
+        <svg width="140" height="140" viewBox={LOGO_VIEWBOX}>
           <path fill="#4829AA" fillRule="evenodd" d={LOGO_PATH} />
+          <path
+            fill="none"
+            stroke="#4829AA"
+            strokeWidth={LOGO_RING_WIDTH}
+            strokeLinecap="round"
+            d={LOGO_RING_PATH}
+          />
         </svg>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 88, fontWeight: 700, letterSpacing: -3, lineHeight: 1.05 }}>

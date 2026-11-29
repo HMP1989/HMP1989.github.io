@@ -1,4 +1,4 @@
-import { LOGO_PATH, LOGO_VIEWBOX } from "./logo-path";
+import { LOGO_PATH, LOGO_RING_PATH, LOGO_RING_WIDTH, LOGO_VIEWBOX } from "./logo-path";
 
 type LogoProps = {
   className?: string;
@@ -19,6 +19,13 @@ export function Logo({ className, title }: LogoProps) {
       focusable="false"
     >
       <path fill="var(--logo-color, #4829AA)" fillRule="evenodd" d={LOGO_PATH} />
+      <path
+        fill="none"
+        stroke="var(--logo-color, #4829AA)"
+        strokeWidth={LOGO_RING_WIDTH}
+        strokeLinecap="round"
+        d={LOGO_RING_PATH}
+      />
     </svg>
   );
 }
