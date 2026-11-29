@@ -82,7 +82,7 @@ export const resumeFa: Resume = {
   projects: [
     {
       id: "derakht-danesh",
-      screens: { desktop: "/projects/derakht-danesh-desktop.jpg" },
+      screens: { desktop: "/projects/derakht-danesh-desktop-v2.jpg" },
       featured: true,
       name: "درخت دانش",
       kind: "website-panel",

@@ -82,7 +82,7 @@ export const resumeEn: Resume = {
   projects: [
     {
       id: "derakht-danesh",
-      screens: { desktop: "/projects/derakht-danesh-desktop.jpg" },
+      screens: { desktop: "/projects/derakht-danesh-desktop-v2.jpg" },
       featured: true,
       name: "Derakht Danesh",
       kind: "website-panel",
