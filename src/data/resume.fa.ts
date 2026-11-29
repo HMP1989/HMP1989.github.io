@@ -89,7 +89,7 @@ export const resumeFa: Resume = {
       via: "چترنیلی",
       country: "ایران",
       year: 2025,
-      tech: ["WordPress", "React", "Django"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "React", "Django"],
       description:
         "وب‌سایت مدرسه‌ی درخت دانش با سه بخش پیش‌دبستان، دبستان دخترانه و دبستان پسرانه؛ با قالبی اختصاصی، مدرن و منظم برای معرفی بهتر خدمات و محیط آموزشی، به‌همراه فرم پیش‌ثبت‌نام هوشمند با امکان پیگیری وضعیت.",
       url: "https://derakhtdanesh.com/",
@@ -116,7 +116,7 @@ export const resumeFa: Resume = {
       name: "qinvest",
       kind: "website-panel",
       country: "کانادا",
-      tech: ["WordPress", "React"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "React"],
       description:
         "طراحی و پیاده‌سازی لندینگ‌پیج و بخش‌های تعاملی وب‌اپلیکیشن.",
       url: "https://app.qinvest.biz/",
@@ -129,7 +129,7 @@ export const resumeFa: Resume = {
       name: "euexpress",
       kind: "website-panel",
       country: "ایتالیا",
-      tech: ["WordPress", "React"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "React"],
       description:
         "لندینگ‌پیج واکنش‌گرا به‌همراه کامپوننت‌های تعاملی برای وب‌اپلیکیشن.",
       url: "https://www.euexpress.it/",
@@ -156,7 +156,7 @@ export const resumeFa: Resume = {
       via: "فریلنسری",
       country: "ایران",
       year: 2025,
-      tech: ["WordPress", "HTML", "CSS", "JavaScript"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "بازطراحی کامل وب‌سایت گروه وکلای پارسای با قالبی کاملاً اختصاصی.",
       url: "https://parsaylawyers.com/",
@@ -204,7 +204,7 @@ export const resumeFa: Resume = {
       via: "چترنیلی",
       country: "ایران",
       year: 2025,
-      tech: ["WordPress", "WooCommerce", "HTML", "CSS", "JavaScript"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "WooCommerce"],
       description:
         "وب‌سایت فروشگاهی و اجتماعی برای علاقه‌مندان به دویدن که در چترنیلی به‌صورت اختصاصی طراحی شد؛ با خرید اشتراک، ثبت‌نام در رویدادها و فروشگاه آنلاین یکپارچه.",
       url: "https://championrunners.com/",
@@ -218,7 +218,7 @@ export const resumeFa: Resume = {
       via: "فریلنسری",
       country: "ایران",
       year: 2025,
-      tech: ["WordPress", "HTML", "CSS", "JavaScript"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "وب‌سایت اختصاصی مجموعه‌ی آقای تابلوساز با طراحی مدرن مبتنی بر Glassmorphism که هویت بصری خلاقانه و حرفه‌ای برند را نشان می‌دهد.",
     },
@@ -231,7 +231,7 @@ export const resumeFa: Resume = {
       via: "فریلنسری",
       country: "ایران",
       year: 2025,
-      tech: ["WordPress", "HTML", "CSS", "JavaScript"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "وب‌سایت گروه وکلای کاریزما با تمرکز بر خدمات تخصصی قراردادها؛ با قالبی کاملاً اختصاصی و مطابق نیاز دقیق کارفرما، و تجربه‌ی کاربری‌ای که کاربر را به ثبت‌نام و استفاده از پنل اختصاصی هدایت می‌کند.",
     },
@@ -244,7 +244,7 @@ export const resumeFa: Resume = {
       via: "فریلنسری",
       country: "ایران",
       year: 2025,
-      tech: ["WordPress"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "وب‌سایت حقوقی کامل موسسه‌ی عدالت‌دانان در حوزه‌های ملکی، خانواده، کیفری و حقوقی؛ با قالبی اختصاصی که از پایه کدنویسی شده، ساختار منظم، دسترسی ساده به اطلاعات و بهینه‌سازی کامل سرعت.",
     },
@@ -256,7 +256,7 @@ export const resumeFa: Resume = {
       via: "فریلنسری",
       country: "ایران",
       year: 2024,
-      tech: ["WordPress"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "وب‌سایت گروه وکلای فراز برای معرفی خدمات حقوقی خانواده و انحصار وراثت؛ با قالبی اختصاصی، رعایت دقیق اصول سئو، تجربه‌ی کاربری ساده، ساختار منظم و محتوای متقاعدکننده.",
       url: "https://farazlawyers.com/",
@@ -269,7 +269,7 @@ export const resumeFa: Resume = {
       via: "فریلنسری",
       country: "ایران",
       year: 2024,
-      tech: ["WordPress"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "وب‌سایت گروه وکلای تاو برای خدمات حقوقی مالیاتی و ملکی؛ با قالبی اختصاصی که بر اعتمادسازی، نظم بصری و ساختار اطلاعاتی قوی تمرکز دارد. بهینه‌سازی کامل سئو هم با من بود.",
       url: "https://tavlawyers.com/",
@@ -283,12 +283,12 @@ export const resumeFa: Resume = {
       via: "فریلنسری",
       country: "ایران",
       year: 2024,
-      tech: ["WordPress"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "وب‌سایت رسام گستر راویس برای معرفی خدمات تأمین مواد اولیه‌ی صنایع غذایی و صنعتی؛ با قالبی اختصاصی و مطابق سلیقه‌ی کارفرما، و تجربه‌ای ساده، شفاف و اعتمادساز برای کاربران صنعتی.",
     },
     {
-      // TODO: url, tech
+      // TODO: url
       id: "japanos-dubai",
       screens: { desktop: "/projects/japanos-dubai-desktop.jpg" },
       name: "رستوران Japanos Dubai",
@@ -296,7 +296,7 @@ export const resumeFa: Resume = {
       via: "فریلنسری",
       country: "امارات",
       year: 2024,
-      tech: [],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "طراحی اختصاصی برای یک رستوران ژاپنی در قلب دبی؛ تجربه‌ای مدرن، سریع و چشم‌نواز برای معرفی منو و خدمات.",
     },
@@ -309,7 +309,7 @@ export const resumeFa: Resume = {
       via: "فریلنسری",
       country: "ایران",
       year: 2024,
-      tech: ["WordPress", "HTML", "CSS", "JavaScript", "Figma"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "Figma"],
       description:
         "وب‌سایت گروه وکلای همراه با خدمات تخصصی خانواده، کیفری، ملکی، حقوقی و شرکت‌ها. ابتدا طراحی انجام شد و پس از تأیید کارفرما، سایت کاملاً اختصاصی و مطابق سلیقه‌ی او پیاده‌سازی شد.",
     },
@@ -360,7 +360,7 @@ export const resumeFa: Resume = {
       via: "Insanustu",
       country: "ترکیه",
       year: 2023,
-      tech: ["WordPress", "Elementor"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "Elementor"],
       description:
         "پوسته‌ی شرکتی (نه فروشگاهی) برای معرفی حرفه‌ای کسب‌وکارها؛ با ویجت‌های اختصاصی صفحه‌ساز، تا همه‌ی بخش‌های سایت بدون کدنویسی قابل مدیریت باشد.",
     },
@@ -373,7 +373,7 @@ export const resumeFa: Resume = {
       via: "چترنیلی",
       country: "ترکیه",
       year: 2023,
-      tech: ["HTML", "CSS", "JavaScript"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "پلتفرمی برای نمایش پروژه‌های Insanustu و مرجعی از نمونه‌کارهای این شرکت.",
       url: "https://roundium.com/",
@@ -399,7 +399,7 @@ export const resumeFa: Resume = {
       via: "Insanustu",
       country: "ترکیه",
       year: 2023,
-      tech: ["HTML", "CSS", "JavaScript", "PHP"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "وب‌سایت شرکت Insanustu، شرکت توسعه‌ی نرم‌افزار در استانبول. طراحی وب‌سایت خود شرکت یکی از مسئولیت‌های اصلی من بود و امروز فضایی برای نمایش نمونه‌کارهای Insanustu است.",
       url: "https://www.insanustu.co/",
@@ -412,7 +412,7 @@ export const resumeFa: Resume = {
       via: "Insanustu",
       country: "ترکیه",
       year: 2023,
-      tech: ["WordPress"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "پلتفرمی هوشمند میان بیماران، پزشکان و کلینیک‌ها؛ کاربران به‌راحتی نوبت رزرو می‌کنند و متخصصان باتجربه را پیدا می‌کنند.",
       url: "https://limancare.com/",
@@ -426,12 +426,12 @@ export const resumeFa: Resume = {
       via: "چترنیلی",
       country: "ایران",
       year: 2023,
-      tech: ["HTML", "CSS", "JavaScript"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "پنل کاربری پلتفرم آموزش آنلاین گلدوزی دستی؛ مرجعی برای یادگیری و تسلط بر این هنر.",
     },
     {
-      // TODO: url, tech
+      // TODO: url
       id: "alon-architecture",
       screens: { desktop: "/projects/alon-architecture-desktop.jpg" },
       name: "گروه معماری الون",
@@ -439,7 +439,7 @@ export const resumeFa: Resume = {
       via: "فریلنسری",
       country: "ایران",
       year: 2023,
-      tech: [],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "پلتفرمی برای شرکت معماری الون تا محصولات، آموزش‌ها و خدماتش را در وب معرفی کند.",
     },
@@ -451,7 +451,7 @@ export const resumeFa: Resume = {
       via: "فریلنسری",
       country: "ایران",
       year: 2023,
-      tech: ["WordPress"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "وب‌سایت خبری با قالبی اختصاصی که اخبار روز را با طراحی کاربرمحور به مخاطبان زیادی می‌رساند.",
       url: "https://eghtesadazad.com/",
@@ -464,13 +464,13 @@ export const resumeFa: Resume = {
       via: "چترنیلی",
       country: "ایران",
       year: 2022,
-      tech: ["HTML", "CSS", "JavaScript", "PHP"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "وب‌سایت جامع شرکت تصفیه آب و فاضلاب ایران برای معرفی خدمات طراحی، ساخت و اجرای سیستم‌های تصفیه‌ی آب شرب و صنعتی، تصفیه‌ی فاضلاب بهداشتی و صنعتی، پکیج‌های پیش‌ساخته و تأسیسات مجتمع‌های ورزشی.",
       url: "https://tavfi.ir/",
     },
     {
-      // TODO: url, tech
+      // TODO: url
       id: "good-space-plans",
       screens: { desktop: "/projects/good-space-plans-desktop.jpg" },
       name: "Good Space Plans",
@@ -478,7 +478,7 @@ export const resumeFa: Resume = {
       via: "Twelfthdream",
       country: "کانادا",
       year: 2022,
-      tech: [],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "پلتفرم آنلاین طراحی داخلی و معماری. بازطراحی نسخه‌ی قبلی که پرفورمنس پایینی داشت؛ وب‌سایت و پنل کاربری برای ثبت آنلاین فرآیند طراحی داخلی توسط مشتریان.",
     },
@@ -504,7 +504,7 @@ export const resumeFa: Resume = {
       via: "Insanustu",
       country: "ترکیه",
       year: 2021,
-      tech: ["React", "HTML", "CSS", "JavaScript"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "React"],
       description:
         "استارتاپی برای سیستم امتیاز و پاداش کارمندان که مشارکت و انگیزه‌ی آن‌ها را بالا می‌برد. ساخت لندینگ‌پیج و توسعه‌ی پنل کاربری با من بود.",
     },
@@ -516,7 +516,7 @@ export const resumeFa: Resume = {
       via: "چترنیلی",
       country: "ایران",
       year: 2021,
-      tech: ["WordPress", "WooCommerce"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "WooCommerce"],
       description:
         "وب‌سایت گروه افلاک الکتریک خراسان، تولیدکننده‌ی کابل، برای نمایش دستاوردها، محصولات و حضور جهانی این شرکت؛ به‌عنوان بخشی از تیم چترنیلی.",
       url: "https://aflakelectric.com/",
@@ -542,12 +542,12 @@ export const resumeFa: Resume = {
       via: "چترنیلی",
       country: "ایران",
       year: 2020,
-      tech: ["WordPress"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "وب‌سایتی برای نمایش و فروش محصولات گروه کامران. علاوه بر قالب، افزونه‌ای برای دفترچه‌ی راهنمای محصولات و دانلود آن توسط کاربر توسعه دادم.",
     },
     {
-      // TODO: url, tech
+      // TODO: url
       id: "marsapply",
       screens: { desktop: "/projects/marsapply-desktop.jpg" },
       name: "MarsApply",
@@ -555,7 +555,7 @@ export const resumeFa: Resume = {
       via: "Insanustu",
       country: "ترکیه",
       year: 2020,
-      tech: [],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "پلتفرمی که نیاز به موسسه‌های اعزام دانشجو را از بین می‌برد و اقدام متقاضیان ایرانی برای دانشگاه‌های ترکیه را ساده‌تر و ارزان‌تر می‌کند.",
     },
@@ -568,7 +568,7 @@ export const resumeFa: Resume = {
       via: "چترنیلی",
       country: "ترکیه",
       year: 2019,
-      tech: ["HTML", "CSS", "JavaScript"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "پلتفرم گردشگری سلامت که بیماران را از سراسر جهان به ایران می‌آورد؛ از اقامت در هتل و معرفی بیمارستان تا بازگشت پس از درمان.",
     },
@@ -586,14 +586,14 @@ export const resumeFa: Resume = {
       url: "https://zelmond.com/",
     },
     {
-      // TODO: year, description, tech, kind
+      // TODO: year, description, kind
       id: "rechat",
       screens: { desktop: "/projects/rechat-desktop.jpg", mobile: "/projects/rechat-mobile.jpg" },
       name: "Rechat",
       kind: "website",
       via: "Insanustu",
       country: "آمریکا",
-      tech: ["WordPress (Custom Templates)"],
+      tech: ["WordPress (Custom Templates)", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "ساخت مجموعه‌ای از وب‌سایت‌های اختصاصی برای Rechat، یک پلتفرم املاک در آمریکا.",
       url: "https://rechat.ai/",

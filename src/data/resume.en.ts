@@ -89,7 +89,7 @@ export const resumeEn: Resume = {
       via: "Chatr Nili",
       country: "Iran",
       year: 2025,
-      tech: ["WordPress", "React", "Django"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "React", "Django"],
       description:
         "Website for Derakht Danesh school with three sections: preschool, girls’ primary and boys’ primary. A modern, well-organized custom theme that presents the school and its services, plus a smart pre-registration form with status tracking.",
       url: "https://derakhtdanesh.com/",
@@ -116,7 +116,7 @@ export const resumeEn: Resume = {
       name: "qinvest",
       kind: "website-panel",
       country: "Canada",
-      tech: ["WordPress", "React"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "React"],
       description:
         "Built the landing page and the interactive parts of the web app.",
       url: "https://app.qinvest.biz/",
@@ -129,7 +129,7 @@ export const resumeEn: Resume = {
       name: "euexpress",
       kind: "website-panel",
       country: "Italy",
-      tech: ["WordPress", "React"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "React"],
       description:
         "A responsive landing page plus interactive components for the web app.",
       url: "https://www.euexpress.it/",
@@ -156,7 +156,7 @@ export const resumeEn: Resume = {
       via: "Freelance",
       country: "Iran",
       year: 2025,
-      tech: ["WordPress", "HTML", "CSS", "JavaScript"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "A complete redesign of the Parsay law group’s website on a fully custom theme.",
       url: "https://parsaylawyers.com/",
@@ -204,7 +204,7 @@ export const resumeEn: Resume = {
       via: "Chatr Nili",
       country: "Iran",
       year: 2025,
-      tech: ["WordPress", "WooCommerce", "HTML", "CSS", "JavaScript"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "WooCommerce"],
       description:
         "A shop and community website for runners, custom-built at Chatr Nili, with memberships, event sign-ups and a fully integrated online store.",
       url: "https://championrunners.com/",
@@ -218,7 +218,7 @@ export const resumeEn: Resume = {
       via: "Freelance",
       country: "Iran",
       year: 2025,
-      tech: ["WordPress", "HTML", "CSS", "JavaScript"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "A custom website for the Aghaye Tablosaz sign studio, with a modern glassmorphism design that shows off the brand’s creative, professional identity.",
     },
@@ -231,7 +231,7 @@ export const resumeEn: Resume = {
       via: "Freelance",
       country: "Iran",
       year: 2025,
-      tech: ["WordPress", "HTML", "CSS", "JavaScript"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "Website for the Charisma law group, focused on contract services. A fully custom theme built to the client’s exact needs, with a user flow that guides visitors toward signing up for the client panel.",
     },
@@ -244,7 +244,7 @@ export const resumeEn: Resume = {
       via: "Freelance",
       country: "Iran",
       year: 2025,
-      tech: ["WordPress"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "A full legal website for the Edalat Danan law firm covering property, family, criminal and civil law. A custom theme coded from scratch, with clear structure, easy access to information and full speed optimization.",
     },
@@ -256,7 +256,7 @@ export const resumeEn: Resume = {
       via: "Freelance",
       country: "Iran",
       year: 2024,
-      tech: ["WordPress"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "Website for the Faraz law group, presenting family-law and inheritance services. A custom theme with careful SEO, a simple user experience, clear structure and persuasive content.",
       url: "https://farazlawyers.com/",
@@ -269,7 +269,7 @@ export const resumeEn: Resume = {
       via: "Freelance",
       country: "Iran",
       year: 2024,
-      tech: ["WordPress"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "Website for the Tav law group, offering tax and property legal services. A custom theme focused on trust, visual order and strong information structure. I also handled the full SEO optimization.",
       url: "https://tavlawyers.com/",
@@ -283,12 +283,12 @@ export const resumeEn: Resume = {
       via: "Freelance",
       country: "Iran",
       year: 2024,
-      tech: ["WordPress"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "Website for Rassam Gostar Ravis, a supplier of raw materials for the food and industrial sectors. A custom theme built to the client’s taste, with a simple, clear and trustworthy experience for industrial buyers.",
     },
     {
-      // TODO: url, tech
+      // TODO: url
       id: "japanos-dubai",
       screens: { desktop: "/projects/japanos-dubai-desktop.jpg" },
       name: "Japanos Dubai",
@@ -296,7 +296,7 @@ export const resumeEn: Resume = {
       via: "Freelance",
       country: "UAE",
       year: 2024,
-      tech: [],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "A custom design for a Japanese restaurant in the heart of Dubai: a modern, fast and eye-catching way to present the menu and services.",
     },
@@ -309,7 +309,7 @@ export const resumeEn: Resume = {
       via: "Freelance",
       country: "Iran",
       year: 2024,
-      tech: ["WordPress", "HTML", "CSS", "JavaScript", "Figma"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "Figma"],
       description:
         "Website for the Hamrah law group, covering family, criminal, property, civil and corporate law. The design came first and, after client approval, the site was built fully tailored to the client.",
     },
@@ -360,7 +360,7 @@ export const resumeEn: Resume = {
       via: "Insanustu",
       country: "Turkey",
       year: 2023,
-      tech: ["WordPress", "Elementor"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "Elementor"],
       description:
         "A corporate (not e-commerce) theme for presenting businesses professionally, with custom page-builder widgets so every part of the site can be managed without code.",
     },
@@ -373,7 +373,7 @@ export const resumeEn: Resume = {
       via: "Chatr Nili",
       country: "Turkey",
       year: 2023,
-      tech: ["HTML", "CSS", "JavaScript"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "A platform that showcases Insanustu’s projects, a reference for the company’s portfolio.",
       url: "https://roundium.com/",
@@ -399,7 +399,7 @@ export const resumeEn: Resume = {
       via: "Insanustu",
       country: "Turkey",
       year: 2023,
-      tech: ["HTML", "CSS", "JavaScript", "PHP"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "Website of Insanustu, a software company based in Istanbul. Designing the company’s own site was one of my main responsibilities, and it now showcases Insanustu’s portfolio.",
       url: "https://www.insanustu.co/",
@@ -412,7 +412,7 @@ export const resumeEn: Resume = {
       via: "Insanustu",
       country: "Turkey",
       year: 2023,
-      tech: ["WordPress"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "A smart platform connecting patients, doctors and clinics, where users can easily book appointments and find experienced specialists.",
       url: "https://limancare.com/",
@@ -426,12 +426,12 @@ export const resumeEn: Resume = {
       via: "Chatr Nili",
       country: "Iran",
       year: 2023,
-      tech: ["HTML", "CSS", "JavaScript"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "User panel for an online platform that teaches hand embroidery, a resource for learning and mastering the craft.",
     },
     {
-      // TODO: url, tech
+      // TODO: url
       id: "alon-architecture",
       screens: { desktop: "/projects/alon-architecture-desktop.jpg" },
       name: "Alon Architecture",
@@ -439,7 +439,7 @@ export const resumeEn: Resume = {
       via: "Freelance",
       country: "Iran",
       year: 2023,
-      tech: [],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "A platform for the Alon architecture firm to present its products, courses and services on the web.",
     },
@@ -451,7 +451,7 @@ export const resumeEn: Resume = {
       via: "Freelance",
       country: "Iran",
       year: 2023,
-      tech: ["WordPress"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "A news website on a custom theme that delivers daily news to a large readership with a user-focused design.",
       url: "https://eghtesadazad.com/",
@@ -464,13 +464,13 @@ export const resumeEn: Resume = {
       via: "Chatr Nili",
       country: "Iran",
       year: 2022,
-      tech: ["HTML", "CSS", "JavaScript", "PHP"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "A comprehensive website for Iran Water & Wastewater Treatment, presenting the company’s design, build and installation of drinking and industrial water treatment, sanitary and industrial wastewater treatment, prefabricated packages and sports-complex facilities.",
       url: "https://tavfi.ir/",
     },
     {
-      // TODO: url, tech
+      // TODO: url
       id: "good-space-plans",
       screens: { desktop: "/projects/good-space-plans-desktop.jpg" },
       name: "Good Space Plans",
@@ -478,7 +478,7 @@ export const resumeEn: Resume = {
       via: "Twelfthdream",
       country: "Canada",
       year: 2022,
-      tech: [],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "An online interior-design and architecture platform. A redesign of their earlier, slow site: a website and user panel where clients submit their interior-design process online.",
     },
@@ -504,7 +504,7 @@ export const resumeEn: Resume = {
       via: "Insanustu",
       country: "Turkey",
       year: 2021,
-      tech: ["React", "HTML", "CSS", "JavaScript"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "React"],
       description:
         "A startup offering a points-and-rewards system that boosts employee engagement and motivation. I built the landing page and developed the user panel.",
     },
@@ -516,7 +516,7 @@ export const resumeEn: Resume = {
       via: "Chatr Nili",
       country: "Iran",
       year: 2021,
-      tech: ["WordPress", "WooCommerce"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "WooCommerce"],
       description:
         "Website for Aflak Electric Khorasan, a cable manufacturer, showcasing its achievements, products and global reach. Built as part of the Chatr Nili team.",
       url: "https://aflakelectric.com/",
@@ -542,12 +542,12 @@ export const resumeEn: Resume = {
       via: "Chatr Nili",
       country: "Iran",
       year: 2020,
-      tech: ["WordPress"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "A website where Kamran Group presents and sells its products. Besides the theme, I developed a plugin for product manuals and their downloads.",
     },
     {
-      // TODO: url, tech
+      // TODO: url
       id: "marsapply",
       screens: { desktop: "/projects/marsapply-desktop.jpg" },
       name: "MarsApply",
@@ -555,7 +555,7 @@ export const resumeEn: Resume = {
       via: "Insanustu",
       country: "Turkey",
       year: 2020,
-      tech: [],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "A platform that removes the need for study-abroad agencies, making it simpler and cheaper for Iranian applicants to apply to Turkish universities.",
     },
@@ -568,7 +568,7 @@ export const resumeEn: Resume = {
       via: "Chatr Nili",
       country: "Turkey",
       year: 2019,
-      tech: ["HTML", "CSS", "JavaScript"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "A medical-tourism platform that brings patients from around the world to Iran, handling hotel stays, hospital referrals and the trip home after treatment.",
     },
@@ -586,14 +586,14 @@ export const resumeEn: Resume = {
       url: "https://zelmond.com/",
     },
     {
-      // TODO: year, description, tech, kind
+      // TODO: year, description, kind
       id: "rechat",
       screens: { desktop: "/projects/rechat-desktop.jpg", mobile: "/projects/rechat-mobile.jpg" },
       name: "Rechat",
       kind: "website",
       via: "Insanustu",
       country: "USA",
-      tech: ["WordPress (Custom Templates)"],
+      tech: ["WordPress (Custom Templates)", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "Built a collection of custom websites for Rechat, a US real-estate platform.",
       url: "https://rechat.ai/",
