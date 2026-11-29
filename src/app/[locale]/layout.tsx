@@ -107,7 +107,6 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
               langLabel: ui.langSwitch.label,
               langAria: ui.langSwitch.ariaLabel,
               downloadCv: ui.actions.downloadCv,
-              cvSoon: ui.actions.cvSoon,
             }}
           />
           {children}

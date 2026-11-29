@@ -44,7 +44,7 @@ export function Hero({ resume, ui, cv }: HeroProps) {
 
         <Reveal onReady delay={0.45} className="mt-10 flex flex-wrap items-center gap-3">
           <ButtonLink href="#contact">{ui.actions.getInTouch}</ButtonLink>
-          <CvButton cv={cv} label={ui.actions.downloadCv} soonLabel={ui.actions.cvSoon} />
+          <CvButton cv={cv} label={ui.actions.downloadCv} />
         </Reveal>
       </Container>
 

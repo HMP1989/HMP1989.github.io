@@ -45,7 +45,7 @@ export function Contact({ resume, ui, cv, year }: ContactProps) {
 
         <Reveal index={2} className="mt-10 flex flex-wrap items-center gap-3">
           <EmailButton encoded={encodeEmail(resume.email)} label={ui.actions.emailMe} />
-          <CvButton cv={cv} label={ui.actions.downloadCv} soonLabel={ui.actions.cvSoon} />
+          <CvButton cv={cv} label={ui.actions.downloadCv} />
         </Reveal>
 
         <div className="mt-20 grid gap-10 border-t border-ink/10 pt-10 md:grid-cols-12">
@@ -83,7 +83,7 @@ export function Contact({ resume, ui, cv, year }: ContactProps) {
 
         <div className="mt-16 flex flex-wrap items-center justify-between gap-4 text-[13px] text-muted">
           <a href="#top" aria-label={ui.a11y.homeLink} className="transition-transform duration-600 ease-soft hover:-translate-y-0.5">
-            <Logo className="h-7 w-auto" />
+            <Logo className="h-11 w-auto md:h-12" />
           </a>
           <p>
             © {year} {resume.name}. {ui.footer.rights}

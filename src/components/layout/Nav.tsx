@@ -24,7 +24,6 @@ type NavProps = {
     langLabel: string;
     langAria: string;
     downloadCv: string;
-    cvSoon: string;
   };
 };
 
@@ -61,15 +60,7 @@ export function Nav({ items, otherLocale, cv, labels }: NavProps) {
       <DownloadIcon className="size-4" />
       {labels.downloadCv}
     </a>
-  ) : (
-    <span
-      aria-disabled="true"
-      className="inline-flex h-9 cursor-not-allowed items-center gap-2 rounded-full border border-current/20 px-4 text-[13px] font-medium opacity-60"
-    >
-      <DownloadIcon className="size-4" />
-      {labels.cvSoon}
-    </span>
-  );
+  ) : null;
 
   return (
     <header
@@ -85,7 +76,7 @@ export function Nav({ items, otherLocale, cv, labels }: NavProps) {
           aria-label={labels.home}
           className="block transition-transform duration-600 ease-soft hover:-translate-y-0.5 hover:scale-[1.04]"
         >
-          <Logo className="h-9 w-auto md:h-10" />
+          <Logo className="h-12 w-auto md:h-[52px]" />
         </a>
 
         <nav aria-label={labels.primaryNav} className="hidden lg:block">

@@ -211,7 +211,9 @@ html[data-nav-theme="dark"] {
 }
 
 .logo-svg path {
-  transition: fill 0.6s var(--ease-soft);
+  transition:
+    fill 0.6s var(--ease-soft),
+    stroke 0.6s var(--ease-soft);
 }
 
 /* ------------------------------------------------------------------ */
@@ -325,15 +327,6 @@ html[data-nav-theme="dark"] .nav-shell[data-scrolled] {
   border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
-/* Language switch: the Persian label ("فا") uses Vazirmatn, a larger size and
-   a line-height of 1 so the glyphs sit in the optical center of the circle. */
-.lang-switch:lang(fa) {
-  font-family: var(--font-vazirmatn), ui-sans-serif, system-ui, sans-serif;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1;
-}
-
 .badge {
   color: var(--brand);
   background-color: rgba(255, 255, 255, 0.5);
@@ -380,6 +373,7 @@ html[data-nav-theme="dark"] .nav-shell[data-scrolled] {
 /* ------------------------------------------------------------------ */
 .project-stack {
   --stack-top: 96px;
+  --stack-line: 1.2px solid rgba(72, 41, 170, 0.3);
   --tab-h: 46px;
   --tab-gap: 8px;
   --tab-w: auto;
@@ -390,25 +384,37 @@ html[data-nav-theme="dark"] .nav-shell[data-scrolled] {
 
 .project-stack-item {
   position: relative;
-  padding-top: calc(var(--tab-h) - 1px);
+  padding-top: var(--tab-h);
 }
 
+/* The tab reaches 2px into the card and sits above it, hiding the card's
+   top border underneath: tab + card become one continuous outline. */
 .project-stack-tab {
   position: absolute;
+  z-index: 1;
   top: 0;
   inset-inline-start: 24px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  min-width: 140px;
   max-width: calc(100% - 48px);
-  height: var(--tab-h);
-  padding-inline: 18px;
-  border: 1px solid rgba(72, 41, 170, 0.1);
+  height: calc(var(--tab-h) + 2px);
+  padding: 0 18px 2px;
+  border: var(--stack-line);
   border-bottom: 0;
   border-radius: 16px 16px 0 0;
+  color: var(--ink);
   font-size: 14px;
   font-weight: 600;
-  white-space: nowrap;
+  line-height: 1.2;
+  text-align: center;
+}
+.project-stack-tab-label {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .project-stack-card {
@@ -416,9 +422,11 @@ html[data-nav-theme="dark"] .nav-shell[data-scrolled] {
   display: grid;
   gap: clamp(32px, 4vw, 64px);
   padding: clamp(28px, 4vw, 56px);
-  border: 1px solid rgba(72, 41, 170, 0.1);
+  border: var(--stack-line);
   border-radius: 28px;
-  box-shadow: 0 -18px 40px -32px rgba(13, 11, 26, 0.35);
+  color: var(--ink);
+  /* Very soft lift; strong enough to separate cards, too faint to grey the tabs. */
+  box-shadow: 0 -10px 24px -22px rgba(13, 11, 26, 0.16);
   transform-origin: 50% 0;
 }
 
@@ -446,7 +454,9 @@ html[data-nav-theme="dark"] .nav-shell[data-scrolled] {
   .project-stack-tab {
     inset-inline-start: calc(28px + var(--i) * (var(--tab-w) + var(--tab-gap)));
     width: var(--tab-w);
+    min-width: 0;
     max-width: none;
+    padding-inline: 10px;
   }
   .project-stack-card {
     min-height: min(420px, calc(100svh - var(--stack-top) - var(--tab-h) - 40px));

@@ -17,7 +17,7 @@ export function SectionHeader({ index, title, id }: SectionHeaderProps) {
         </span>
       </Reveal>
       <Reveal index={1}>
-        <h2 id={`${id}-title`} className="type-title -mt-[0.35em] max-w-[18ch]">
+        <h2 id={`${id}-title`} className="type-title -mt-[0.35em] max-w-[18ch] ltr:mt-[0.25em]">
           {title}
         </h2>
       </Reveal>
