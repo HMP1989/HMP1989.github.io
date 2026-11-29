@@ -176,7 +176,11 @@ export const resumeFa: Resume = {
     },
     {
       id: "dadgar",
-      screens: { desktop: "/projects/dadgar-desktop.jpg", mobile: "/projects/dadgar-mobile.jpg" },
+      screens: {
+        desktop: "/projects/dadgar-desktop-v2.jpg",
+        desktopAspect: "2796/1492",
+        mobile: "/projects/dadgar-mobile.jpg",
+      },
       featured: true,
       name: "موسسه حقوقی دادگر",
       kind: "website",
