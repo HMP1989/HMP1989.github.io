@@ -1,4 +1,3 @@
-import { GlassBrowser } from "@/components/decor/GlassBrowser";
 import { SectionLight } from "@/components/decor/SectionLight";
 import { MaskLines } from "@/components/motion/MaskLines";
 import { Reveal } from "@/components/motion/Reveal";
@@ -20,18 +19,17 @@ export function Hero({ resume, ui, cv }: HeroProps) {
     >
       <SectionLight variant="hero" />
 
-      <GlassBrowser className="absolute end-[4%] top-[18%] hidden lg:block" />
 
-      <Container>
-        <h1 id="hero-title" className="type-hero max-w-[16ch]">
+      <Container className="text-center">
+        <h1 id="hero-title" className="type-hero mx-auto max-w-[16ch]">
           <MaskLines lines={[resume.name, resume.title]} lineClassName={["", "text-brand"]} />
         </h1>
 
-        <Reveal onReady delay={0.35} className="mt-8 max-w-[46ch]">
+        <Reveal onReady delay={0.35} className="mx-auto mt-8 max-w-[46ch]">
           <p className="type-body text-[clamp(15px,1.2vw,18px)]">{resume.intro}</p>
         </Reveal>
 
-        <Reveal onReady delay={0.45} className="mt-10 flex flex-wrap items-center gap-3">
+        <Reveal onReady delay={0.45} className="mt-10 flex flex-wrap items-center justify-center gap-3">
           <ButtonLink href="#contact">{ui.actions.getInTouch}</ButtonLink>
           <CvButton cv={cv} label={ui.actions.downloadCv} />
         </Reveal>

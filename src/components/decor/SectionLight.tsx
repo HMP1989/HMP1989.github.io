@@ -153,8 +153,8 @@ function config(variant: Variant, corner: Corner) {
       return {
         base: "linear-gradient(160deg,#efecfd 0%,#e7e3fb 45%,#ddd6fa 80%,#e7e3fb 100%)",
         glows: [
-          // "A lamp behind the curtain", slightly above centre and behind the headline.
-          { x: "34%", y: "40%", w: "min(70vw, 1100px)", h: "min(56vw, 860px)", color: "rgba(255,255,255,0.7)", opacity: 1 },
+          // "A lamp behind the curtain", just above centre, behind the headline.
+          { x: "50%", y: "44%", w: "min(70vw, 1100px)", h: "min(56vw, 860px)", color: "rgba(255,255,255,0.7)", opacity: 1 },
           { x: "86%", y: "70%", w: "44vw", color: "rgba(185,168,245,0.45)", opacity: 1 },
         ] satisfies Glow[],
         dots: HERO_DOTS,
