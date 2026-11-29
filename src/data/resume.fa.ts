@@ -95,6 +95,7 @@ export const resumeFa: Resume = {
     },
     {
       id: "avitacase",
+      screens: { desktop: "/projects/avitacase-desktop.jpg", mobile: "/projects/avitacase-mobile.jpg" },
       featured: true,
       name: "Avitacase",
       kind: "website-panel",
@@ -109,6 +110,7 @@ export const resumeFa: Resume = {
     {
       // TODO: year, via
       id: "qinvest",
+      screens: { desktop: "/projects/qinvest-desktop.jpg", mobile: "/projects/qinvest-mobile.jpg" },
       featured: true,
       name: "qinvest",
       kind: "website-panel",
@@ -121,6 +123,7 @@ export const resumeFa: Resume = {
     {
       // TODO: year, via
       id: "euexpress",
+      screens: { desktop: "/projects/euexpress-desktop.jpg", mobile: "/projects/euexpress-mobile.jpg" },
       featured: true,
       name: "euexpress",
       kind: "website-panel",
@@ -132,6 +135,7 @@ export const resumeFa: Resume = {
     },
     {
       id: "upperly",
+      screens: { desktop: "/projects/upperly-desktop.jpg", mobile: "/projects/upperly-mobile.jpg" },
       featured: true,
       name: "Upperly",
       kind: "website-panel",
@@ -169,6 +173,7 @@ export const resumeFa: Resume = {
     },
     {
       id: "dadgar",
+      screens: { desktop: "/projects/dadgar-desktop.jpg", mobile: "/projects/dadgar-mobile.jpg" },
       featured: true,
       name: "موسسه حقوقی دادگر",
       kind: "website",

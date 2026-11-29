@@ -40,11 +40,12 @@ export type Education = {
 };
 
 /** A screenshot shown on a featured project card (files live in /public/projects). */
-export type ProjectImage = {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
+/** Homepage screenshots in /public/projects, shown inside the card's browser and phone frames. */
+export type ProjectScreens = {
+  /** 1440×900 viewport. */
+  desktop: string;
+  /** 390×844 viewport at 2x (780×1688). */
+  mobile: string;
 };
 
 /** What was built: a public website, a user panel, both, or a WordPress theme. */
@@ -65,8 +66,8 @@ export type Project = {
   url?: string;
   /** Shown as a stacked card in the Projects section (max. 6, needs a working url). */
   featured?: boolean;
-  /** Two or three screenshots for the featured card. Without them a glass mockup is shown. */
-  images?: ProjectImage[];
+  /** Screenshots for the featured card. Without them the frames show an empty glass mockup. */
+  screens?: ProjectScreens;
 };
 
 export type Resume = {
