@@ -44,8 +44,8 @@ export type Education = {
 export type ProjectScreens = {
   /** 1440×900 viewport. */
   desktop: string;
-  /** 390×844 viewport at 2x (780×1688). */
-  mobile: string;
+  /** 390×844 viewport at 2x (780×1688). Without it only the browser frame is shown. */
+  mobile?: string;
 };
 
 /** What was built: a public website, a user panel, both, or a WordPress theme. */

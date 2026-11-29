@@ -65,31 +65,32 @@ export function ProjectVisual({ project }: ProjectVisualProps) {
         )}
       </div>
 
-      {/* Phone */}
       {/* Solid frame and outline so the phone reads clearly against the
-          desktop screenshot behind it. */}
-      <div dir="ltr" className="phone-frame absolute end-[6%] -bottom-6 w-[30%] min-w-[110px] rounded-[26px] p-2.5">
-        <span className="mx-auto block h-1.5 w-10 rounded-full bg-current/20" />
-        {screens ? (
-          <div className="relative mt-2.5 aspect-[390/700] overflow-hidden rounded-[18px] bg-white">
-            <Image
-              src={screens.mobile}
-              alt=""
-              fill
-              sizes="(min-width: 1024px) 180px, 32vw"
-              className="object-cover object-top"
-            />
-          </div>
-        ) : (
-          <div className="mt-3 space-y-2 px-1.5 pb-3">
-            <span className="block aspect-[4/3] rounded-lg bg-current/14" />
-            <span className="block h-2.5 w-4/5 rounded-full bg-current/20" />
-            <span className="block h-2 w-full rounded-full bg-current/10" />
-            <span className="block h-2 w-3/5 rounded-full bg-current/10" />
-            <span className="mt-2 block h-6 w-3/5 rounded-full bg-current/25" />
-          </div>
-        )}
-      </div>
+          desktop screenshot behind it. Skipped when only a desktop shot exists. */}
+      {(!screens || screens.mobile) && (
+        <div dir="ltr" className="phone-frame absolute end-[6%] -bottom-6 w-[30%] min-w-[110px] rounded-[26px] p-2.5">
+          <span className="mx-auto block h-1.5 w-10 rounded-full bg-current/20" />
+          {screens?.mobile ? (
+            <div className="relative mt-2.5 aspect-[390/700] overflow-hidden rounded-[18px] bg-white">
+              <Image
+                src={screens.mobile}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 180px, 32vw"
+                className="object-cover object-top"
+              />
+            </div>
+          ) : (
+            <div className="mt-3 space-y-2 px-1.5 pb-3">
+              <span className="block aspect-[4/3] rounded-lg bg-current/14" />
+              <span className="block h-2.5 w-4/5 rounded-full bg-current/20" />
+              <span className="block h-2 w-full rounded-full bg-current/10" />
+              <span className="block h-2 w-3/5 rounded-full bg-current/10" />
+              <span className="mt-2 block h-6 w-3/5 rounded-full bg-current/25" />
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }
@@ -100,8 +101,9 @@ export function ProjectVisual({ project }: ProjectVisualProps) {
  */
 export function ProjectThumb({ project }: ProjectVisualProps) {
   const screens = project.screens;
+  const showPhone = !screens || Boolean(screens.mobile);
   return (
-    <div aria-hidden="true" dir="ltr" className="relative select-none pe-[14%] pb-3 text-brand">
+    <div aria-hidden="true" dir="ltr" className={`relative select-none text-brand ${showPhone ? "pe-[14%] pb-3" : ""}`}>
       <div className="glass rounded-xl p-1.5">
         <div className="mb-1.5 flex gap-1 ps-1">
           <span className="size-1.5 rounded-full bg-current/30" />
@@ -114,13 +116,15 @@ export function ProjectThumb({ project }: ProjectVisualProps) {
           )}
         </div>
       </div>
-      <div className="phone-frame absolute end-0 bottom-0 w-[30%] rounded-[12px] p-1">
-        <div className="relative aspect-[390/700] overflow-hidden rounded-[9px] bg-current/10">
-          {screens && (
-            <Image src={screens.mobile} alt="" fill sizes="80px" className="object-cover object-top" />
-          )}
+      {showPhone && (
+        <div className="phone-frame absolute end-0 bottom-0 w-[30%] rounded-[12px] p-1">
+          <div className="relative aspect-[390/700] overflow-hidden rounded-[9px] bg-current/10">
+            {screens?.mobile && (
+              <Image src={screens.mobile} alt="" fill sizes="80px" className="object-cover object-top" />
+            )}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

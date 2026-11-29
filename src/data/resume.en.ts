@@ -82,6 +82,7 @@ export const resumeEn: Resume = {
   projects: [
     {
       id: "derakht-danesh",
+      screens: { desktop: "/projects/derakht-danesh-desktop.jpg" },
       featured: true,
       name: "Derakht Danesh",
       kind: "website-panel",
@@ -203,6 +204,7 @@ export const resumeEn: Resume = {
     {
       // TODO: url
       id: "tablosaz",
+      screens: { desktop: "/projects/tablosaz-desktop.jpg" },
       name: "Aghaye Tablosaz",
       kind: "website",
       via: "Freelance",
@@ -215,6 +217,7 @@ export const resumeEn: Resume = {
     {
       // TODO: url
       id: "charisma",
+      screens: { desktop: "/projects/charisma-desktop.jpg" },
       name: "Charisma Lawyers",
       kind: "website",
       via: "Freelance",
@@ -227,6 +230,7 @@ export const resumeEn: Resume = {
     {
       // TODO: url
       id: "edalatdanan",
+      screens: { desktop: "/projects/edalatdanan-desktop.jpg" },
       name: "Edalat Danan Law Firm",
       kind: "website",
       via: "Freelance",
@@ -265,6 +269,7 @@ export const resumeEn: Resume = {
     {
       // TODO: url: https://www.rgrgroupco.com/ returns 403
       id: "rgr-group",
+      screens: { desktop: "/projects/rgr-group-desktop.jpg" },
       name: "Rassam Gostar Ravis",
       kind: "website",
       via: "Freelance",
@@ -277,6 +282,7 @@ export const resumeEn: Resume = {
     {
       // TODO: url, tech
       id: "japanos-dubai",
+      screens: { desktop: "/projects/japanos-dubai-desktop.jpg" },
       name: "Japanos Dubai",
       kind: "website",
       via: "Freelance",
@@ -289,6 +295,7 @@ export const resumeEn: Resume = {
     {
       // TODO: url
       id: "hamrah-lawyers",
+      screens: { desktop: "/projects/hamrah-lawyers-desktop.jpg" },
       name: "Hamrah Lawyers",
       kind: "website",
       via: "Freelance",
@@ -301,6 +308,7 @@ export const resumeEn: Resume = {
     {
       // TODO: url
       id: "rasa-lawyers",
+      screens: { desktop: "/projects/rasa-lawyers-desktop.jpg" },
       name: "Rasa Lawyers",
       kind: "website",
       via: "Freelance",
@@ -313,6 +321,7 @@ export const resumeEn: Resume = {
     {
       // TODO: url
       id: "misagh-lawyers",
+      screens: { desktop: "/projects/misagh-lawyers-desktop.jpg" },
       name: "Misagh Lawyers",
       kind: "website",
       via: "Freelance",
@@ -325,6 +334,7 @@ export const resumeEn: Resume = {
     {
       // TODO: country, url
       id: "rw-navigator",
+      screens: { desktop: "/projects/rw-navigator-desktop.jpg" },
       name: "RW Navigator",
       kind: "panel",
       via: "Twelfthdream",
@@ -336,6 +346,7 @@ export const resumeEn: Resume = {
     {
       // TODO: url
       id: "nebula-theme",
+      screens: { desktop: "/projects/nebula-theme-desktop.jpg" },
       name: "Nebula",
       kind: "theme",
       via: "Insanustu",
@@ -401,6 +412,7 @@ export const resumeEn: Resume = {
     {
       // TODO: url; via (Chatr Nili or Twelfthdream?)
       id: "mah-art",
+      screens: { desktop: "/projects/mah-art-desktop.jpg" },
       name: "MahArt",
       kind: "panel",
       via: "Chatr Nili",
@@ -413,6 +425,7 @@ export const resumeEn: Resume = {
     {
       // TODO: url, tech
       id: "alon-architecture",
+      screens: { desktop: "/projects/alon-architecture-desktop.jpg" },
       name: "Alon Architecture",
       kind: "website",
       via: "Freelance",
@@ -437,6 +450,7 @@ export const resumeEn: Resume = {
     },
     {
       id: "tavfi",
+      screens: { desktop: "/projects/tavfi-desktop.jpg", mobile: "/projects/tavfi-mobile.jpg" },
       name: "Iran Water & Wastewater Treatment",
       kind: "website",
       via: "Chatr Nili",
@@ -450,6 +464,7 @@ export const resumeEn: Resume = {
     {
       // TODO: url, tech
       id: "good-space-plans",
+      screens: { desktop: "/projects/good-space-plans-desktop.jpg" },
       name: "Good Space Plans",
       kind: "website-panel",
       via: "Twelfthdream",
@@ -460,8 +475,9 @@ export const resumeEn: Resume = {
         "An online interior-design and architecture platform. A redesign of their earlier, slow site: a website and user panel where clients submit their interior-design process online.",
     },
     {
-      // TODO: tech; url: https://nouvellelounge.com/ is online but its SSL certificate expired (2026-11-26), add it back once renewed
+      // TODO: tech; url: nouvellelounge.com no longer resolves (domain likely expired, 2026-11-29); screenshot is from the design archive
       id: "nouvelle-lounge",
+      screens: { desktop: "/projects/nouvelle-lounge-desktop.jpg" },
       name: "Nouvelle Lounge",
       kind: "website",
       via: "Chatr Nili",
@@ -474,6 +490,7 @@ export const resumeEn: Resume = {
     {
       // TODO: url
       id: "rewardue",
+      screens: { desktop: "/projects/rewardue-desktop.jpg" },
       name: "Rewardue",
       kind: "website-panel",
       via: "Insanustu",
@@ -499,6 +516,7 @@ export const resumeEn: Resume = {
     {
       // TODO: country, url
       id: "koukou",
+      screens: { desktop: "/projects/koukou-desktop.jpg" },
       name: "Koukou",
       kind: "website",
       via: "Chatr Nili",
@@ -510,6 +528,7 @@ export const resumeEn: Resume = {
     {
       // TODO: url
       id: "kamran-group",
+      screens: { desktop: "/projects/kamran-group-desktop.jpg" },
       name: "Kamran Group",
       kind: "website",
       via: "Chatr Nili",
@@ -522,6 +541,7 @@ export const resumeEn: Resume = {
     {
       // TODO: url, tech
       id: "marsapply",
+      screens: { desktop: "/projects/marsapply-desktop.jpg" },
       name: "MarsApply",
       kind: "website",
       via: "Insanustu",
@@ -534,6 +554,7 @@ export const resumeEn: Resume = {
     {
       // TODO: url
       id: "nowdoctor",
+      screens: { desktop: "/projects/nowdoctor-desktop.jpg" },
       name: "NowDoctor",
       kind: "website",
       via: "Chatr Nili",
@@ -559,6 +580,7 @@ export const resumeEn: Resume = {
     {
       // TODO: year, description, tech, kind
       id: "rechat",
+      screens: { desktop: "/projects/rechat-desktop.jpg", mobile: "/projects/rechat-mobile.jpg" },
       name: "Rechat",
       kind: "website",
       via: "Insanustu",
