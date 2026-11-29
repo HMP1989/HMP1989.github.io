@@ -190,7 +190,11 @@ export const resumeFa: Resume = {
     },
     {
       id: "champion-runners",
-      screens: { desktop: "/projects/champion-runners-desktop.jpg", mobile: "/projects/champion-runners-mobile.jpg" },
+      screens: {
+        desktop: "/projects/champion-runners-desktop-v2.jpg",
+        desktopAspect: "2804/1506",
+        mobile: "/projects/champion-runners-mobile-v2.jpg",
+      },
       name: "باشگاه دوندگان قهرمان",
       kind: "website",
       via: "چترنیلی",
@@ -566,7 +570,7 @@ export const resumeFa: Resume = {
     },
     {
       id: "zelmond",
-      screens: { desktop: "/projects/zelmond-desktop.jpg", mobile: "/projects/zelmond-mobile.jpg" },
+      screens: { desktop: "/projects/zelmond-desktop-v2.jpg", mobile: "/projects/zelmond-mobile.jpg" },
       name: "زلموند",
       kind: "website",
       via: "چترنیلی",

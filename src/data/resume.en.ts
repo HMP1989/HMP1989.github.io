@@ -190,7 +190,11 @@ export const resumeEn: Resume = {
     },
     {
       id: "champion-runners",
-      screens: { desktop: "/projects/champion-runners-desktop.jpg", mobile: "/projects/champion-runners-mobile.jpg" },
+      screens: {
+        desktop: "/projects/champion-runners-desktop-v2.jpg",
+        desktopAspect: "2804/1506",
+        mobile: "/projects/champion-runners-mobile-v2.jpg",
+      },
       name: "Champion Runners Club",
       kind: "website",
       via: "Chatr Nili",
@@ -566,7 +570,7 @@ export const resumeEn: Resume = {
     },
     {
       id: "zelmond",
-      screens: { desktop: "/projects/zelmond-desktop.jpg", mobile: "/projects/zelmond-mobile.jpg" },
+      screens: { desktop: "/projects/zelmond-desktop-v2.jpg", mobile: "/projects/zelmond-mobile.jpg" },
       name: "Zelmond",
       kind: "website",
       via: "Chatr Nili",

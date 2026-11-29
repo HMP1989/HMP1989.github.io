@@ -44,6 +44,8 @@ export type Education = {
 export type ProjectScreens = {
   /** 1440×900 viewport. */
   desktop: string;
+  /** Width/height of the desktop image when it is not 16:10, e.g. "2804/1506". The frame follows it so nothing is cropped. */
+  desktopAspect?: string;
   /** 390×844 viewport at 2x (780×1688). Without it only the browser frame is shown. */
   mobile?: string;
 };

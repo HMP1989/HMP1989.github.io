@@ -35,7 +35,10 @@ export function ProjectVisual({ project }: ProjectVisualProps) {
           </span>
         </div>
         {screens ? (
-          <div className="relative mt-4 aspect-[16/10] overflow-hidden rounded-xl bg-white">
+          <div
+            className="relative mt-4 aspect-[16/10] overflow-hidden rounded-xl bg-white"
+            style={screens.desktopAspect ? { aspectRatio: screens.desktopAspect } : undefined}
+          >
             <Image
               src={screens.desktop}
               alt=""
@@ -110,7 +113,10 @@ export function ProjectThumb({ project }: ProjectVisualProps) {
           <span className="size-1.5 rounded-full bg-current/20" />
           <span className="size-1.5 rounded-full bg-current/12" />
         </div>
-        <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-current/8">
+        <div
+          className="relative aspect-[16/10] overflow-hidden rounded-lg bg-current/8"
+          style={screens?.desktopAspect ? { aspectRatio: screens.desktopAspect } : undefined}
+        >
           {screens && (
             <Image src={screens.desktop} alt="" fill sizes="240px" className="object-cover object-top" />
           )}
