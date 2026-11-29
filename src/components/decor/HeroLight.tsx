@@ -4,23 +4,22 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { useReady } from "@/components/motion/ReadyProvider";
 import { EASE } from "@/components/motion/tokens";
+import { HANDOFF, HERO_MARK_ATTR } from "@/components/motion/handoff";
 import { LOGO_PATH, LOGO_RING_PATH, LOGO_RING_WIDTH, LOGO_VIEWBOX } from "@/components/ui/logo-path";
 
 /**
  * Hero background, two layers on top of SectionLight:
  *
- * 1. The whole logo, carried over from the loader: when the loader fades out,
- *    the HMP letters, butterfly and ring stay and grow from loader size into a
- *    huge, very faint watermark behind the headline. Once it has settled, a
- *    point of light starts travelling along the ring.
+ * 1. The whole logo as a huge, very faint watermark behind the headline. The
+ *    loader's own logo grows and fades into exactly this spot (see Loader),
+ *    and the watermark takes over the moment it lands. Then a point of light
+ *    starts travelling along the ring.
  * 2. A lamp behind the curtain: a soft glow that lazily follows the pointer
  *    (desktop with a mouse only; it stays put for touch and reduced motion).
  *
  * The glow is built from stacked translucent strokes, not filter blur.
  */
 
-/** Loader logo height ÷ ring size, so the ring starts where the loader left off. */
-const START_SCALE = 0.15;
 /** [stroke width, white alpha] pairs stacked into a soft glow around the ring. */
 const GLOW = [
   [150, 0.025],
@@ -29,10 +28,7 @@ const GLOW = [
   [48, 0.04],
   [26, 0.05],
 ] as const;
-/** Watermark strength of the logo itself (letters, butterfly and ring). */
-const MARK = "rgba(72,41,170,0.045)";
-/** Seconds the logo takes to grow; the light starts travelling afterwards. */
-const GROW = 1.8;
+
 /** Same idea for the travelling point of light. */
 const ORBIT = [
   [70, 0.08],
@@ -46,34 +42,45 @@ const FOLLOW = 0.06;
 export function HeroLight() {
   const { ready } = useReady();
   const reduce = useReducedMotion();
+  // On repeat visits there is no loader to hand over from: just fade in.
+  const handoff = ready && !reduce && document.documentElement.dataset.loader !== "skip";
+  const landAt = handoff ? HANDOFF.duration : 0;
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
       <PointerLamp />
 
-      <div className="absolute start-1/2 top-1/2 size-[min(150vw,1000px,100svh)] -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2">
-        <motion.svg
-          viewBox={LOGO_VIEWBOX}
-          className="size-full overflow-visible"
-          initial={reduce ? false : { scale: START_SCALE, opacity: 0 }}
-          animate={ready || reduce ? { scale: 1, opacity: 1 } : undefined}
-          transition={{ duration: GROW, ease: EASE }}
-          fill="none"
-          strokeLinecap="round"
-        >
+      <div
+        {...{ [HERO_MARK_ATTR]: "" }}
+        className="absolute start-1/2 top-1/2 size-[min(150vw,1000px,100svh)] -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2"
+      >
+        <svg viewBox={LOGO_VIEWBOX} className="size-full overflow-visible" fill="none" strokeLinecap="round">
           {/* Glow band: many wide, very faint strokes, so no edge shows. */}
-          {GLOW.map(([width, alpha]) => (
-            <path key={width} d={LOGO_RING_PATH} stroke={`rgba(255,255,255,${alpha})`} strokeWidth={width} />
-          ))}
-          {/* The logo itself, exactly as in the loader but very faint. */}
-          <path d={LOGO_PATH} fill={MARK} fillRule="evenodd" />
-          <path d={LOGO_RING_PATH} stroke={MARK} strokeWidth={LOGO_RING_WIDTH} />
+          <motion.g
+            initial={reduce ? false : { opacity: 0 }}
+            animate={ready || reduce ? { opacity: 1 } : undefined}
+            transition={{ duration: 1.6, ease: EASE }}
+          >
+            {GLOW.map(([width, alpha]) => (
+              <path key={width} d={LOGO_RING_PATH} stroke={`rgba(255,255,255,${alpha})`} strokeWidth={width} />
+            ))}
+          </motion.g>
+          {/* The logo itself, as in the loader but very faint. With a loader it
+              appears the instant the loader's logo lands on it. */}
+          <motion.g
+            initial={reduce ? false : { opacity: 0 }}
+            animate={ready || reduce ? { opacity: HANDOFF.markOpacity } : undefined}
+            transition={handoff ? { duration: 0.05, delay: landAt - 0.05 } : { duration: 1.2, ease: EASE }}
+          >
+            <path d={LOGO_PATH} fill="#4829aa" fillRule="evenodd" />
+            <path d={LOGO_RING_PATH} stroke="#4829aa" strokeWidth={LOGO_RING_WIDTH} />
+          </motion.g>
           {/* A point of light travelling along the ring, soft halo first.
               It fades in only after the logo has finished growing. */}
           <motion.g
             initial={reduce ? false : { opacity: 0 }}
             animate={ready || reduce ? { opacity: 1 } : undefined}
-            transition={{ duration: 1.2, delay: reduce ? 0 : GROW, ease: EASE }}
+            transition={{ duration: 1.2, delay: landAt, ease: EASE }}
           >
             {ORBIT.map(([width, alpha]) => (
               <path
@@ -86,7 +93,7 @@ export function HeroLight() {
               />
             ))}
           </motion.g>
-        </motion.svg>
+        </svg>
       </div>
     </div>
   );

@@ -467,9 +467,10 @@ html[data-nav-theme="dark"] .nav-shell[data-scrolled] {
   stroke-dashoffset: 1;
   animation: loader-ring 1.3s cubic-bezier(0.65, 0, 0.35, 1) 0.6s forwards;
 }
-/* If scripts never run, the splash still fades away on its own. */
+/* If scripts never run, the splash still fades away on its own (after the
+   splash time plus the logo hand-off, so it never cuts that short). */
 .loader-failsafe {
-  animation: loader-failsafe 0.6s ease 3.6s forwards;
+  animation: loader-failsafe 0.6s ease 4.6s forwards;
 }
 
 /* ------------------------------------------------------------------ */
