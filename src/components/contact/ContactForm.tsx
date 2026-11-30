@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { EASE } from "@/components/motion/tokens";
 import { Button } from "@/components/ui/Button";
 import type { UiText } from "@/data/ui.types";
@@ -51,6 +51,8 @@ export function ContactForm({ t }: { t: Labels }) {
   const [status, setStatus] = useState<Status>("idle");
   const botcheck = useRef<HTMLInputElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
+  // Stable callback ref: runs once when the thank-you title mounts, not on every render.
+  const focusOnMount = useCallback((el: HTMLElement | null) => el?.focus(), []);
 
   useEffect(() => {
     if (!ACCESS_KEY && process.env.NODE_ENV === "development") {
@@ -140,7 +142,10 @@ export function ContactForm({ t }: { t: Labels }) {
             transition={{ duration: 0.6, ease: EASE }}
             className="py-6 text-center"
           >
-            <p className="text-[22px] font-semibold">{t.successTitle}</p>
+            {/* The form is gone, so keyboard focus moves to the thank-you title. */}
+            <p ref={focusOnMount} tabIndex={-1} className="text-[22px] font-semibold outline-none">
+              {t.successTitle}
+            </p>
             <p className="type-body mx-auto mt-3 max-w-[36ch]">{t.successText}</p>
             <Button variant="ghost" className="mt-7" onClick={reset}>
               {t.sendAnother}
