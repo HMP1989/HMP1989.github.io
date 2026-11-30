@@ -91,7 +91,7 @@ export const resumeEn: Resume = {
       year: 2025,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "React", "Django"],
       description:
-        "Website for Derakht Danesh school with three sections: preschool, girls’ primary and boys’ primary. A modern, well-organized custom theme that presents the school and its services, plus a smart pre-registration form with status tracking. I collaborated on building this project.",
+        "A website for Derakht Danesh school that brings its preschool, girls’ primary and boys’ primary sections together. Its clean, modern custom theme introduces the school’s services and learning environment, and a smart pre-registration form lets parents follow their application’s status. I collaborated on building this project.",
       url: "https://derakhtdanesh.com/",
     },
     {
@@ -105,7 +105,7 @@ export const resumeEn: Resume = {
       year: 2024,
       tech: ["Next.js", "TypeScript", "Tailwind CSS", "Python"],
       description:
-        "A modern, automated online store for phone cases and accessories. Products sync automatically every 12 hours, and each order is placed directly on the supplier’s site after checkout. I collaborated on building this project.",
+        "An automated online shop for phone cases and accessories. The catalogue refreshes itself every 12 hours, and once a customer checks out, the order goes straight to the supplier’s site. I collaborated on building this project.",
       url: "https://www.avitacase.com/",
     },
     {
@@ -118,7 +118,7 @@ export const resumeEn: Resume = {
       country: "Canada",
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "React", "Redux", "Ant Design"],
       description:
-        "The landing page and interactive parts of the web app for Qinvest, an investment platform in Canada. I collaborated on building this project.",
+        "Qinvest is an investment platform in Canada; my part covered its landing page and the interactive sections of the web app. I collaborated on building this project.",
       url: "https://app.qinvest.biz/",
     },
     {
@@ -131,7 +131,7 @@ export const resumeEn: Resume = {
       country: "Italy",
       tech: ["HTML", "CSS", "JavaScript", "React"],
       description:
-        "The responsive landing page and interactive parts of the web app for euExpress, an air-freight company in Italy. I collaborated on building this project.",
+        "euExpress is an air-freight company in Italy; my part covered its responsive landing page and the interactive sections of the web app. I collaborated on building this project.",
       url: "https://www.euexpress.it/",
     },
     {
@@ -145,7 +145,7 @@ export const resumeEn: Resume = {
       year: 2021,
       tech: ["WordPress", "React", "Redux", "Ant Design", "PHP", "HTML", "CSS", "JavaScript"],
       description:
-        "A startup that helps businesses collect genuine customer reviews on platforms like Google, BBB, Facebook and Yelp. I collaborated on building its website and panel, a great team experience.",
+        "Upperly helps businesses gather real customer reviews on Google, BBB, Facebook, Yelp and similar platforms. I collaborated on building its website and panel, and it was a rewarding team effort.",
       url: "https://www.upperly.net/",
     },
     {
@@ -158,7 +158,7 @@ export const resumeEn: Resume = {
       year: 2025,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "A complete redesign of the Parsay law group’s website on a fully custom theme.",
+        "The Parsay law group’s website, rebuilt from the ground up on a fully custom theme.",
       url: "https://parsaylawyers.com/",
     },
     {
@@ -171,7 +171,7 @@ export const resumeEn: Resume = {
       year: 2025,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "The Parsay Dad law group’s website on a custom theme, designed around current trends and fully optimized for speed.",
+        "A website for the Parsay Dad law group with a custom theme in an up-to-date style, tuned for fast loading.",
       url: "https://parsaydad.com/",
     },
     {
@@ -189,7 +189,7 @@ export const resumeEn: Resume = {
       year: 2025,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "Website for the Dadgar law firm, a full platform for legal services in every field, built to capture leads through step-by-step forms and phone calls. Every page and feature was custom-built around what its users need.",
+        "Dadgar is a law firm offering services across every area of law. Its website is built to turn visitors into clients through guided multi-step forms and phone calls, and every page and feature was made specifically around its users’ needs.",
       url: "https://dadgar.legal/",
     },
     {
@@ -206,7 +206,7 @@ export const resumeEn: Resume = {
       year: 2025,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "WooCommerce"],
       description:
-        "A shop and community website for runners, custom-built at Chatr Nili, with memberships, event sign-ups and a fully integrated online store.",
+        "A custom-built site for a running community, made at Chatr Nili: members can buy memberships, sign up for events and shop in a fully integrated online store.",
       url: "https://championrunners.com/",
     },
     {
@@ -220,7 +220,7 @@ export const resumeEn: Resume = {
       year: 2025,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "A custom website for the Aghaye Tablosaz sign studio, with a modern glassmorphism design that shows off the brand’s creative, professional identity.",
+        "A bespoke website for the Aghaye Tablosaz sign studio. Its modern glassmorphism look reflects the brand’s creative yet professional character.",
     },
     {
       // TODO: url
@@ -233,7 +233,7 @@ export const resumeEn: Resume = {
       year: 2025,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "Website for the Charisma law group, focused on contract services. A fully custom theme built to the client’s exact needs, with a user flow that guides visitors toward signing up for the client panel.",
+        "The Charisma law group specialises in contracts. Its website runs on a fully custom theme shaped by the client’s exact requirements, and the user journey leads visitors to sign up and use the client panel.",
     },
     {
       // TODO: url
@@ -246,7 +246,7 @@ export const resumeEn: Resume = {
       year: 2025,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "A full legal website for the Edalat Danan law firm covering property, family, criminal and civil law. A custom theme coded from scratch, with clear structure, easy access to information and full speed optimization.",
+        "A complete website for the Edalat Danan law firm across property, family, criminal and civil cases. The custom theme was coded from scratch, with an organised structure, easy-to-reach information and fully optimised speed.",
     },
     {
       id: "faraz-lawyers",
@@ -258,7 +258,7 @@ export const resumeEn: Resume = {
       year: 2024,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "Website for the Faraz law group, presenting family-law and inheritance services. A custom theme with careful SEO, a simple user experience, clear structure and persuasive content.",
+        "The Faraz law group’s website for its family-law and inheritance services, built on a custom theme with solid SEO, a clear structure, an easy user experience and convincing copy.",
       url: "https://farazlawyers.com/",
     },
     {
@@ -271,7 +271,7 @@ export const resumeEn: Resume = {
       year: 2024,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "Website for the Tav law group, offering tax and property legal services. A custom theme focused on trust, visual order and strong information structure. I also handled the full SEO optimization.",
+        "The Tav law group handles tax and property cases. Its custom theme is built around trust, visual clarity and well-organised information, and the site’s full SEO optimisation was also my work.",
       url: "https://tavlawyers.com/",
     },
     {
@@ -285,7 +285,7 @@ export const resumeEn: Resume = {
       year: 2024,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "Website for Rassam Gostar Ravis, a supplier of raw materials for the food and industrial sectors. A custom theme built to the client’s taste, with a simple, clear and trustworthy experience for industrial buyers.",
+        "Rassam Gostar Ravis supplies raw materials to food and industrial businesses. Its website uses a custom theme matched to the client’s taste and gives industrial buyers a simple, transparent and trustworthy experience.",
     },
     {
       // TODO: url
@@ -298,7 +298,7 @@ export const resumeEn: Resume = {
       year: 2024,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "A custom design for a Japanese restaurant in the heart of Dubai: a modern, fast and eye-catching way to present the menu and services.",
+        "A bespoke website for a Japanese restaurant in central Dubai, presenting its menu and services in a modern, fast and striking way.",
     },
     {
       // TODO: url
@@ -311,7 +311,7 @@ export const resumeEn: Resume = {
       year: 2024,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "Figma"],
       description:
-        "Website for the Hamrah law group, covering family, criminal, property, civil and corporate law. The design came first and, after client approval, the site was built fully tailored to the client.",
+        "The Hamrah law group covers family, criminal, property, civil and corporate law. Once the client approved the design, the site was built entirely to their preferences.",
     },
     {
       // TODO: url
@@ -324,7 +324,7 @@ export const resumeEn: Resume = {
       year: 2024,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "Website for the Rasa law group, focused on family-law cases, on a custom theme built entirely to the client’s brief.",
+        "A website for the Rasa law group, which focuses on family cases, built on a custom theme that closely follows the client’s brief.",
     },
     {
       // TODO: url
@@ -337,7 +337,7 @@ export const resumeEn: Resume = {
       year: 2024,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "Figma"],
       description:
-        "A legal website for the Misagh law group, focused on contracts. I started from the design and turned it into a custom theme, hand-coded without any page builder for the best performance.",
+        "The Misagh law group focuses on contracts. Starting from the design, I turned it into a custom theme coded entirely by hand, with no page builder, for the best possible performance.",
     },
     {
       id: "list-of-books",
@@ -358,7 +358,7 @@ export const resumeEn: Resume = {
         "CSS",
       ],
       description:
-        "A responsive React app (built with Vite) for managing a list of books, using React Bootstrap, react-toastify and uuid, with data persistence via localStorage.",
+        "A responsive book-list manager made with React and Vite. It uses React Bootstrap, react-toastify and uuid, and keeps the data in localStorage.",
       url: "https://hmp1989.github.io/list-of-books/",
     },
     {
@@ -371,7 +371,7 @@ export const resumeEn: Resume = {
       practice: true,
       tech: ["React", "Vite", "JavaScript", "Tailwind CSS", "uuid", "HTML", "CSS"],
       description:
-        "A simple and responsive to-do app built with React (Vite) and Tailwind CSS.",
+        "A clean, responsive to-do list app made with React (Vite) and Tailwind CSS.",
       url: "https://hmp1989.github.io/todolist/",
     },
     {
@@ -384,7 +384,7 @@ export const resumeEn: Resume = {
       year: 2023,
       tech: ["React", "Django"],
       description:
-        "A platform for managing global freight shipping, built at the international company Twelfthdream. I collaborated on building this project and implemented several of its key pages.",
+        "RW Navigator, built at the international company Twelfthdream, is a platform for managing freight shipping worldwide. I collaborated on building this project and developed several of its key pages.",
     },
     {
       // TODO: url
@@ -397,7 +397,7 @@ export const resumeEn: Resume = {
       year: 2023,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "Elementor"],
       description:
-        "A corporate (not e-commerce) theme for presenting businesses professionally, with custom page-builder widgets so every part of the site can be managed without code.",
+        "A business theme (not a shop) for presenting companies professionally. Custom page-builder widgets make every part of the site editable without code.",
     },
     {
       // TODO: via (Chatr Nili or Insanustu?), country (Turkey?)
@@ -410,7 +410,7 @@ export const resumeEn: Resume = {
       year: 2023,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "Website for Roundium, a studio that builds digital products and brands, now focused on custom AI products, fast prototypes and MVPs.",
+        "The website of Roundium, a studio that creates digital products and brands and now concentrates on custom AI products, quick prototypes and MVPs.",
       url: "https://roundium.com/",
     },
     {
@@ -423,7 +423,7 @@ export const resumeEn: Resume = {
       year: 2023,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "Website for the Iran Arta law group, developed independently on a fully custom theme. A simple, minimal design with every technical-SEO fundamental carefully applied.",
+        "I developed the Iran Arta law group’s website on my own, on a fully custom theme. The design is simple and minimal, and every technical SEO basic was applied with care.",
       url: "https://iranartalawyers.com/",
     },
     {
@@ -436,7 +436,7 @@ export const resumeEn: Resume = {
       year: 2023,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "Website of Insanustu, a software company based in Istanbul. Designing the company’s own site was one of my main responsibilities, and it now showcases Insanustu’s portfolio.",
+        "The website of Insanustu, an Istanbul-based software company. Building the company’s own site was one of my core responsibilities, and today it presents Insanustu’s portfolio.",
       url: "https://www.insanustu.co/",
     },
     {
@@ -450,7 +450,7 @@ export const resumeEn: Resume = {
       year: 2023,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "A smart platform connecting patients, doctors and clinics, where users can easily book appointments and find experienced specialists.",
+        "A smart platform that links patients with doctors and clinics, so people can find experienced specialists and book appointments with ease.",
     },
     {
       // TODO: url; via (Chatr Nili or Twelfthdream?)
@@ -463,7 +463,7 @@ export const resumeEn: Resume = {
       year: 2023,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "User panel for an online platform that teaches hand embroidery, a resource for learning and mastering the craft.",
+        "The user panel of an online hand-embroidery school, a place to learn the craft and master it.",
     },
     {
       // TODO: url
@@ -476,7 +476,7 @@ export const resumeEn: Resume = {
       year: 2023,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "A platform for the Alon architecture firm to present its products, courses and services on the web.",
+        "A web platform where the Alon architecture firm presents its products, courses and services.",
     },
     {
       id: "eghtesad-azad",
@@ -488,7 +488,7 @@ export const resumeEn: Resume = {
       year: 2023,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "A news website on a customized WordPress news theme that delivers daily news to a large readership with a user-focused design.",
+        "A news site built on a customised WordPress news theme, bringing the day’s news to a wide audience through a reader-focused design.",
       url: "https://eghtesadazad.com/",
     },
     {
@@ -501,7 +501,7 @@ export const resumeEn: Resume = {
       year: 2022,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "A comprehensive website for Iran Water & Wastewater Treatment, presenting the company’s design, build and installation of drinking and industrial water treatment, sanitary and industrial wastewater treatment, prefabricated packages and sports-complex facilities.",
+        "A full website for Iran Water & Wastewater Treatment that showcases the company’s work: designing, building and installing drinking and industrial water treatment, sanitary and industrial wastewater treatment, prefabricated packages and facilities for sports complexes.",
       url: "https://tavfi.ir/",
     },
     {
@@ -515,7 +515,7 @@ export const resumeEn: Resume = {
       year: 2022,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "An online interior-design and architecture platform. A redesign of their earlier, slow site: a website and user panel where clients submit their interior-design process online.",
+        "An online interior-design and architecture service. Their old site was slow, so it was rebuilt as a website and client panel where customers go through the interior-design process online.",
     },
     {
       // TODO: tech; url: nouvellelounge.com no longer resolves (domain likely expired, 2026-11-29); screenshot is from the design archive
@@ -528,7 +528,7 @@ export const resumeEn: Resume = {
       year: 2021,
       tech: [],
       description:
-        "Website and digital menu for Nouvelle Lounge. Guests browse the menu, add dishes to a cart and show their order to the waiter. One of my more distinctive projects at Chatr Nili.",
+        "A website and digital menu for Nouvelle Lounge, where guests browse dishes, add them to a cart and show the waiter what they’d like. One of the more special projects I did at Chatr Nili.",
     },
     {
       // TODO: url
@@ -541,7 +541,7 @@ export const resumeEn: Resume = {
       year: 2021,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "React"],
       description:
-        "A startup offering a points-and-rewards system that boosts employee engagement and motivation. I collaborated on building this project, on its landing page and user panel.",
+        "Rewardue is a startup whose points-and-rewards system raises employee engagement and motivation. I collaborated on building this project, working on the landing page and user panel.",
     },
     {
       id: "aflak-electric",
@@ -553,7 +553,7 @@ export const resumeEn: Resume = {
       year: 2021,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "WooCommerce", "Elementor"],
       description:
-        "Website for Aflak Electric Khorasan, a cable manufacturer, showcasing its achievements, products and global reach. Built as part of the Chatr Nili team.",
+        "The website of Aflak Electric Khorasan, a cable maker, highlighting its products, achievements and international presence. I built it as a member of the Chatr Nili team.",
       url: "https://aflakelectric.com/",
     },
     {
@@ -566,7 +566,7 @@ export const resumeEn: Resume = {
       year: 2020,
       tech: ["HTML", "CSS", "JavaScript"],
       description:
-        "Website for Koukou, a maker of electric-vehicle chargers, presenting its products and solutions.",
+        "The website of Koukou, which makes charging stations for electric cars, introducing its products and solutions.",
     },
     {
       // TODO: url
@@ -579,7 +579,7 @@ export const resumeEn: Resume = {
       year: 2020,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "A website where Kamran Group presents and sells its products. Besides the theme, I developed a plugin for product manuals and their downloads.",
+        "Kamran Group’s website for showcasing and selling its products. Alongside the theme, I built a plugin that manages product manuals and lets users download them.",
     },
     {
       // TODO: url
@@ -592,7 +592,7 @@ export const resumeEn: Resume = {
       year: 2020,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "A platform that removes the need for study-abroad agencies, making it simpler and cheaper for Iranian applicants to apply to Turkish universities.",
+        "A platform that lets Iranian students apply to Turkish universities directly, without an agency, making the process easier and less expensive.",
     },
     {
       // TODO: url
@@ -605,7 +605,7 @@ export const resumeEn: Resume = {
       year: 2019,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "A medical-tourism platform that brings patients from around the world to Iran, handling hotel stays, hospital referrals and the trip home after treatment.",
+        "A health-tourism platform that brings patients from all over the world to Iran for treatment, taking care of their hotel stay, hospital referral and journey home.",
     },
     {
       id: "zelmond",
@@ -617,7 +617,7 @@ export const resumeEn: Resume = {
       year: 2019,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "WooCommerce"],
       description:
-        "An online store for Zelmond, selling products such as TVs, shavers and hair dryers with a user-friendly shopping experience.",
+        "Zelmond’s online store for products like TVs, shavers and hair dryers, built for an easy, pleasant shopping experience.",
       url: "https://zelmond.com/",
     },
     {
@@ -630,7 +630,7 @@ export const resumeEn: Resume = {
       country: "USA",
       tech: ["WordPress (Custom Templates)", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "Built a collection of custom websites for Rechat, a US real-estate platform.",
+        "For Rechat, a real-estate platform in the US, I built a collection of custom websites.",
       url: "https://rechat.ai/",
     },
   ],
