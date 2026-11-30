@@ -3,6 +3,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  experimental: {
+    // Bilingual out/404.html for GitHub Pages (see src/app/global-not-found.tsx).
+    globalNotFound: true,
+  },
   turbopack: {
     rules: {
       "*.css": {

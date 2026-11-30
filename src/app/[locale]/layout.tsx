@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins, Vazirmatn } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/layout/Badge";
 import { Loader, loaderBootScript } from "@/components/layout/Loader";
@@ -10,22 +9,10 @@ import { LightParallax } from "@/components/motion/LightParallax";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { getContent } from "@/data";
 import { getCv } from "@/lib/cv";
+import { fontVariables } from "@/lib/fonts";
 import { dirOf, isLocale, locales, ogLocale, otherLocale } from "@/lib/i18n";
 import { siteUrl } from "@/lib/site";
 import "../globals.css";
-
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-poppins",
-  display: "swap",
-});
-
-const vazirmatn = Vazirmatn({
-  subsets: ["arabic", "latin"],
-  variable: "--font-vazirmatn",
-  display: "swap",
-});
 
 export const dynamicParams = false;
 
@@ -83,7 +70,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const { ui } = getContent(locale);
 
   return (
-    <html lang={locale} dir={dirOf(locale)} className={`${poppins.variable} ${vazirmatn.variable}`} suppressHydrationWarning>
+    <html lang={locale} dir={dirOf(locale)} className={fontVariables} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: loaderBootScript }} />
         <noscript>
