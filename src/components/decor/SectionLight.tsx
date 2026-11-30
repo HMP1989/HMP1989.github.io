@@ -109,7 +109,7 @@ const FOOTER_DOTS = scatter(77, [WHITE, LILAC, LAVENDER], [
  * behind the page like distant lights; small, crisp ones run slightly ahead,
  * as if nearer. Positive = slower than the page, negative = faster.
  */
-const depthOf = (size: number) => Math.round((size / 1300 - 0.1) * 1000) / 1000;
+const depthOf = (size: number) => Math.round((size / 820 - 0.16) * 1000) / 1000;
 
 /** Mirror a set of shapes horizontally, so sections using the same set differ. */
 const mirror = (dots: Dot[]) => dots.map((d) => ({ ...d, x: `${(100 - parseFloat(d.x)).toFixed(1)}%`, dx: -d.dx }));
