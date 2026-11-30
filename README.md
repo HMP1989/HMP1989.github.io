@@ -1,98 +1,109 @@
-# Haniye Mirzaei — Personal Resume Site
+# Haniye Mirzaei — Resume Site
 
-A bilingual (English / Persian) personal resume site. Minimal, calm and soft: a lavender scrolling landing page with large numbered sections, gentle fade-up reveals, light parallax and a dark violet skills section.
+A bilingual (English / فارسی) resume site for Haniye Mirzaei, Front-End Developer.
 
-- `/en` — English, left-to-right
-- `/fa` — Persian, right-to-left, Persian digits and Solar Hijri dates
-- `/` — redirects to `/fa` when the browser prefers Persian, otherwise `/en`
+## Live
 
-## Stack
+- English: https://hmp1989.github.io/en/
+- فارسی: https://hmp1989.github.io/fa/
 
-- [Next.js 16](https://nextjs.org) (App Router, statically generated)
-- TypeScript (strict)
-- Tailwind CSS v4
-- Framer Motion: reveals, hero line masks, parallax, timeline fill
-- Lenis: smooth scrolling (turned off for `prefers-reduced-motion`)
-- `next/font`: Poppins for Latin text, Vazirmatn for Persian
+## Screenshots
 
-There are no external images, CDNs or 3D/WebGL. Decorations are plain SVG/CSS.
+<!-- TODO: add a desktop screenshot, e.g. docs/screenshot-desktop.png -->
+<!-- TODO: add a mobile screenshot, e.g. docs/screenshot-mobile.png -->
 
-## Project structure
+| Desktop | Mobile |
+| --- | --- |
+| _coming soon_ | _coming soon_ |
+
+## Features
+
+- **Bilingual:** English (LTR) and Persian with full RTL layout, Persian digits and Solar Hijri dates.
+- **Subtle motion:** reveals, parallax and smooth scrolling with Framer Motion and Lenis. All motion is turned off under `prefers-reduced-motion`.
+- **Visual style:** glassmorphism panels and soft bokeh lights.
+- **Backend-free contact form:** messages are delivered through Web3Forms.
+- **SEO:** sitemap, robots.txt, `hreflang` alternates and Open Graph images for each language.
+- **Responsive and accessible:** semantic landmarks, skip link, visible keyboard focus and decorative elements hidden from assistive tech.
+
+## Tech Stack
+
+- [Next.js](https://nextjs.org) (App Router, static export)
+- TypeScript
+- Tailwind CSS
+- Framer Motion
+- Lenis
+- Web3Forms
+- GitHub Pages
+
+## Project Structure
 
 ```
 src/
-├─ proxy.ts                 # “/” → /en or /fa based on Accept-Language
 ├─ app/
-│  ├─ [locale]/
-│  │  ├─ layout.tsx         # <html lang dir>, fonts, metadata, hreflang, Open Graph
-│  │  ├─ page.tsx           # composes the sections
-│  │  ├─ opengraph-image.tsx
-│  │  └─ not-found.tsx
-│  ├─ globals.css           # design tokens, typography, reduced-motion rules
-│  ├─ sitemap.ts
-│  └─ robots.ts
-├─ components/
-│  ├─ layout/               # Nav, LangSwitch, Loader, Badge
-│  ├─ sections/             # Hero, About, Skills, Experience (+Timeline), Projects, Contact
-│  ├─ ui/                   # Logo, Button, CvButton, Chip, …
-│  ├─ projects/             # ProjectStack (sticky cards), ProjectVisual, AllProjectsDialog
-│  ├─ motion/               # Reveal, MaskLines, Parallax, SmoothScroll, motion tokens
-│  └─ decor/                # Orbs, GlassBrowser, GlassCode (aria-hidden)
-├─ data/
-│  ├─ resume.types.ts       # shared Resume type
-│  ├─ resume.en.ts / resume.fa.ts
-│  ├─ ui.types.ts
-│  └─ ui.en.ts / ui.fa.ts   # interface copy
-├─ hooks/                   # useNavTheme, useScrolled, useBottomOnDark
-└─ lib/                     # i18n, digits, CV lookup, site URL
+│  ├─ [locale]/            # /en and /fa pages, layout, metadata, OG image
+│  ├─ globals.css          # design tokens, typography, reduced-motion rules
+│  ├─ sitemap.ts           # static sitemap
+│  └─ robots.ts            # static robots.txt
+├─ components/             # sections, layout, motion, projects, contact form, decor, ui
+├─ data/                   # all site content, one file per language
+│  ├─ resume.en.ts / resume.fa.ts   # resume content
+│  ├─ ui.en.ts / ui.fa.ts           # interface copy
+│  └─ *.types.ts                    # shared types both languages must satisfy
+├─ hooks/
+└─ lib/
+   ├─ i18n.ts              # locales and direction
+   ├─ digits.ts            # Persian digit formatting
+   ├─ cv.ts                # CV file lookup
+   └─ site.ts              # public site URL
 public/
-├─ logo/hmp-logo.svg        # source logo (also the favicon)
-└─ cv/                      # resume-en.pdf / resume-fa.pdf go here
+├─ index.html              # root language redirect
+├─ projects/               # project screenshots
+└─ cv/                     # downloadable CV files
 ```
 
-All copy lives in `src/data/`. Components never hard-code text.
+All copy lives in `src/data/`; components don't hard-code text.
 
-## Running locally
+## Getting Started
 
 Requires Node.js 20.9 or newer.
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
-npm run lint
-npm run build && npm start
+cp .env.example .env.local   # then add your Web3Forms access key
+npm run dev                  # http://localhost:3000/en/
 ```
 
-## Editing content
-
-- **Resume content:** `src/data/resume.en.ts` and `src/data/resume.fa.ts`. Both must satisfy the `Resume` type. Search for `TODO` to find missing details.
-- **CV files:** add `public/cv/resume-en.pdf` and `public/cv/resume-fa.pdf`. Until they exist, the CV buttons show a disabled “coming soon” state, and the build still passes.
-- **Site URL:** canonical, hreflang and OG URLs use `NEXT_PUBLIC_SITE_URL`. On Vercel they fall back to the production domain automatically.
-
-## Contact form (Web3Forms)
-
-The contact form sends messages through [Web3Forms](https://web3forms.com). It needs one environment variable:
+## Build & Preview
 
 ```bash
-cp .env.example .env.local   # then fill in NEXT_PUBLIC_WEB3FORMS_KEY
+npm run build     # static export to out/
+npx serve out     # preview the exported site locally
 ```
 
-- `.env.local` is git-ignored; never commit the key.
-- **Deploying on Vercel:** add `NEXT_PUBLIC_WEB3FORMS_KEY` under *Project → Settings → Environment Variables* as well, then redeploy. Without it the site still builds, but the form shows an error when sending.
-- As a `NEXT_PUBLIC_` variable the key ends up in the browser bundle. That is expected for Web3Forms access keys, which are made for client-side use.
+## Deployment
 
-## Privacy notes
+The site is deployed manually to GitHub Pages with the [`gh-pages`](https://www.npmjs.com/package/gh-pages) package:
 
-- The site contains no phone number, date of birth or marital status.
-- The site contains no email address either: visitors reach out through the contact form, which is delivered by Web3Forms.
+```bash
+npm run deploy
+```
 
-## Accessibility & motion
+This script:
 
-- Semantic landmarks, a single `h1`, a skip link and visible keyboard focus.
-- All decorative elements are `aria-hidden` and `pointer-events: none`.
-- Only `transform` and `opacity` are animated, with a light blur on reveals.
-- With `prefers-reduced-motion`, the loader, reveals, parallax and Lenis are disabled and content appears immediately.
+1. runs `next build`, which exports the static site to `out/`;
+2. creates `out/.nojekyll`, because GitHub Pages runs Jekyll by default and ignores folders starting with `_` such as `_next/`;
+3. publishes `out/` to the `gh-pages` branch.
+
+GitHub Pages settings: **Source:** Deploy from a branch, **Branch:** `gh-pages` / `(root)`.
+
+Source code and the live site are updated separately. After a change, `git push` updates the code on `main`, and `npm run deploy` updates the live site.
+
+## Notes
+
+- **No middleware:** Next.js middleware doesn't run in a static export, so the root URL (`/`) is handled by `public/index.html`. It detects the browser language and redirects to `/fa/` or `/en/`, with a `<meta refresh>` fallback to `/en/`.
+- **Web3Forms key:** the build reads `NEXT_PUBLIC_WEB3FORMS_KEY` from `.env.local`, which is git-ignored. Web3Forms access keys are public by design and are visible in the site's code. The form is restricted to the site's domain.
+- **Privacy:** the site intentionally lists no email address or phone number; visitors get in touch through the contact form.
 
 ## Built with AI
 
-This site was designed and directed by Haniye Mirzaei and implemented with [Claude Code](https://claude.com/claude-code), Anthropic’s AI coding agent. Haniye then reviewed, refined and tested every part of it. The planning, design decisions and final review were human; much of the implementation was AI-assisted.
+Haniye Mirzaei designed and directed the project. [Claude Code](https://claude.com/claude-code) implemented it, and Haniye reviewed and tested every change. A quality-review agent defined in [`.claude/agents/resume-qa.md`](.claude/agents/resume-qa.md) checks privacy, bilingual consistency and accessibility after each change.
