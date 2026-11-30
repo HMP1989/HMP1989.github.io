@@ -1,13 +1,16 @@
-import { LOGO_PATH, LOGO_RING_PATH, LOGO_RING_WIDTH, LOGO_VIEWBOX } from "./logo-path";
+import { ButterflyParts } from "@/components/decor/Butterfly";
+import { LOGO_LETTERS_PATH, LOGO_PATH, LOGO_RING_PATH, LOGO_RING_WIDTH, LOGO_VIEWBOX } from "./logo-path";
 
 type LogoProps = {
   className?: string;
   /** Accessible name; omit for purely decorative use. */
   title?: string;
+  /** Give the butterfly wings that can beat (class `logo-wings`); used by the loader. */
+  flap?: boolean;
 };
 
 /** Inline HMP logo. Color follows `--logo-color` (defaults to brand violet). */
-export function Logo({ className, title }: LogoProps) {
+export function Logo({ className, title, flap = false }: LogoProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -18,7 +21,14 @@ export function Logo({ className, title }: LogoProps) {
       aria-hidden={title ? undefined : true}
       focusable="false"
     >
-      <path className="logo-mark" fill="var(--logo-color, #4829AA)" fillRule="evenodd" d={LOGO_PATH} />
+      {flap ? (
+        <g className="logo-mark">
+          <path fill="var(--logo-color, #4829AA)" fillRule="evenodd" d={LOGO_LETTERS_PATH} />
+          <ButterflyParts color="var(--logo-color, #4829AA)" wingsClassName="logo-wings" />
+        </g>
+      ) : (
+        <path className="logo-mark" fill="var(--logo-color, #4829AA)" fillRule="evenodd" d={LOGO_PATH} />
+      )}
       <path
         className="logo-ring"
         fill="none"

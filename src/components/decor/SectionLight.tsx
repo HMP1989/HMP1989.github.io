@@ -39,7 +39,6 @@ type Corner = "start" | "end";
 const WHITE = "#ffffff";
 const LILAC = "#cfc6f6";
 const LAVENDER = "#b9a8f5";
-const VIOLET = "#8f74e8";
 const PALE_VIOLET = "#9d84f7";
 
 /** Small deterministic PRNG, so the server and the browser draw the same scene. */

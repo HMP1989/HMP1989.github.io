@@ -35,6 +35,7 @@ export function Loader({ label }: { label: string }) {
 
     const timer = window.setTimeout(
       () => {
+        settleWings(logoRef.current);
         setTarget(measureTarget(logoRef.current));
         setVisible(false);
         setReady(true);
@@ -77,13 +78,29 @@ export function Loader({ label }: { label: string }) {
             transition={{ duration: HANDOFF.duration, ease: EASE, opacity: { duration: 0.9, ease: "easeOut" } }}
           >
             <div className="loader-logo">
-              <Logo className="h-24 w-auto md:h-36" />
+              <Logo flap className="h-24 w-auto md:h-36" />
             </div>
           </motion.div>
         </motion.div>
       )}
     </AnimatePresence>
   );
+}
+
+/**
+ * The wings beat only while the splash is up. When the logo starts flying
+ * into the hero, freeze them where they are and ease them back to fully open,
+ * so the logo lands on the (still) watermark looking exactly like it.
+ */
+function settleWings(logo: HTMLElement | null) {
+  const wings = logo?.querySelector<SVGGElement>(".logo-wings");
+  if (!wings) return;
+  const current = getComputedStyle(wings).transform;
+  wings.style.animation = "none";
+  wings.style.transform = current === "none" ? "" : current;
+  void wings.getBoundingClientRect(); // commit the frozen pose before easing out
+  wings.style.transition = "transform 0.7s cubic-bezier(0.22, 1, 0.36, 1)";
+  wings.style.transform = "none";
 }
 
 type Target = { x: number; y: number; scale: number };

@@ -390,7 +390,8 @@ html[data-loader="skip"] [data-loader-overlay] {
   .hero-ring-orbit {
     display: none;
   }
-  .butterfly-flap {
+  .butterfly-flap,
+  .logo-wings {
     animation: none !important;
   }
 }
@@ -481,6 +482,23 @@ html[data-nav-theme="dark"] .nav-shell[data-scrolled] {
   transform-box: fill-box;
   transform-origin: center;
   animation: loader-mark 0.7s var(--ease-soft) both;
+}
+/* The butterfly in the loader logo beats its wings, a little quicker than the
+   small card butterflies so a full beat fits in the splash; it stops on exit
+   (see settleWings in Loader). Pivot: the body line, at (1235, 502). */
+@keyframes logo-wings {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.72);
+  }
+}
+.logo-wings {
+  transform-box: view-box;
+  transform-origin: 1235px 502px;
+  animation: logo-wings 2.2s ease-in-out 0.4s infinite;
 }
 .loader-logo .logo-ring {
   stroke-dasharray: 1;

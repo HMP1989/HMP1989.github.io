@@ -18,3 +18,6 @@ export const LOGO_BUTTERFLY_PATH = LOGO_PATH.slice(LOGO_PATH.indexOf("M1289.8 54
 
 /** Tight box around the butterfly, in logo coordinates. */
 export const LOGO_BUTTERFLY_VIEWBOX = "1052 154 438 403";
+
+/** The "HMP" letters only: LOGO_PATH without the butterfly. */
+export const LOGO_LETTERS_PATH = LOGO_PATH.slice(0, LOGO_PATH.indexOf("M1289.8 541.0"));
