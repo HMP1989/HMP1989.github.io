@@ -51,9 +51,17 @@ export type UiText = {
       optional: string;
       name: { label: string; placeholder: string };
       email: { label: string; placeholder: string };
+      phone: { label: string; placeholder: string };
+      company: { label: string; placeholder: string };
       subject: { label: string; placeholder: string };
       message: { label: string; placeholder: string };
-      errors: { nameRequired: string; emailRequired: string; emailInvalid: string; messageShort: string };
+      errors: {
+        nameRequired: string;
+        emailRequired: string;
+        emailInvalid: string;
+        phoneInvalid: string;
+        messageShort: string;
+      };
       submit: string;
       sending: string;
       successTitle: string;

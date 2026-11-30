@@ -13,19 +13,27 @@ const ENDPOINT = "https://api.web3forms.com/submit";
 const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MIN_MESSAGE = 10;
+/** Persian (۰-۹) and Arabic-Indic (٠-٩) digits → 0-9, so either can be typed. */
+const latinDigits = (value: string) =>
+  value.replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0)).replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660));
 
-type Values = { name: string; email: string; subject: string; message: string };
+/** Optional; when given: digits with spaces, dashes, dots or brackets, an optional leading +. */
+const PHONE_PATTERN = /^\+?[\d\s\-().]{7,20}$/;
+
+type Values = { name: string; email: string; phone: string; company: string; subject: string; message: string };
 type Field = keyof Values;
 type Errors = Partial<Record<Field, string>>;
 type Status = "idle" | "sending" | "success" | "error";
 
-const EMPTY: Values = { name: "", email: "", subject: "", message: "" };
+const EMPTY: Values = { name: "", email: "", phone: "", company: "", subject: "", message: "" };
 
 function validate(values: Values, t: Labels): Errors {
   const errors: Errors = {};
   if (!values.name.trim()) errors.name = t.errors.nameRequired;
   if (!values.email.trim()) errors.email = t.errors.emailRequired;
   else if (!EMAIL_PATTERN.test(values.email.trim())) errors.email = t.errors.emailInvalid;
+  const phone = latinDigits(values.phone.trim());
+  if (phone && (!PHONE_PATTERN.test(phone) || phone.replace(/\D/g, "").length < 7)) errors.phone = t.errors.phoneInvalid;
   if (values.message.trim().length < MIN_MESSAGE) errors.message = t.errors.messageShort;
   return errors;
 }
@@ -68,7 +76,7 @@ export function ContactForm({ t }: { t: Labels }) {
 
     const found = validate(values, t);
     setErrors(found);
-    setTouched({ name: true, email: true, subject: true, message: true });
+    setTouched({ name: true, email: true, phone: true, company: true, subject: true, message: true });
     const firstInvalid = (Object.keys(found) as Field[])[0];
     if (firstInvalid) {
       formRef.current?.querySelector<HTMLElement>(`[name="${firstInvalid}"]`)?.focus();
@@ -94,6 +102,8 @@ export function ContactForm({ t }: { t: Labels }) {
           from_name: "Resume Website",
           name: values.name.trim(),
           email: values.email.trim(),
+          phone: latinDigits(values.phone.trim()),
+          company: values.company.trim(),
           topic: values.subject.trim(),
           message: values.message.trim(),
           botcheck: false,
@@ -185,6 +195,33 @@ export function ContactForm({ t }: { t: Labels }) {
                 onBlur={() => blur("email")}
                 autoComplete="email"
                 required
+              />
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2">
+              <Input
+                id={`${id}-phone`}
+                name="phone"
+                type="tel"
+                dir="ltr"
+                label={t.phone.label}
+                hint={t.optional}
+                placeholder={t.phone.placeholder}
+                value={values.phone}
+                error={touched.phone ? errors.phone : undefined}
+                onChange={(v) => update("phone", v)}
+                onBlur={() => blur("phone")}
+                autoComplete="tel"
+              />
+              <Input
+                id={`${id}-company`}
+                name="company"
+                label={t.company.label}
+                hint={t.optional}
+                placeholder={t.company.placeholder}
+                value={values.company}
+                onChange={(v) => update("company", v)}
+                autoComplete="organization"
               />
             </div>
 
