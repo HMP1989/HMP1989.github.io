@@ -1,18 +1,14 @@
 import { SectionLight } from "@/components/decor/SectionLight";
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
-import { CvButton } from "@/components/ui/CvButton";
-import { EmailButton } from "@/components/ui/EmailButton";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/icons";
 import { Logo } from "@/components/ui/Logo";
 import type { Resume } from "@/data/resume.types";
 import type { UiText } from "@/data/ui.types";
-import type { CvLink } from "@/lib/cv";
-import { encodeEmail } from "@/lib/email";
 
-type ContactProps = { resume: Resume; ui: UiText; cv: CvLink; year: string };
+type ContactProps = { resume: Resume; ui: UiText; year: string };
 
-export function Contact({ resume, ui, cv, year }: ContactProps) {
+export function Contact({ resume, ui, year }: ContactProps) {
   const socials = [
     { ...resume.socials.github, icon: <GitHubIcon className="size-4" /> },
     ...(resume.socials.linkedin
@@ -24,26 +20,18 @@ export function Contact({ resume, ui, cv, year }: ContactProps) {
     <footer
       id="contact"
       aria-labelledby="contact-title"
-      className="relative isolate overflow-hidden pt-28 pb-28 md:pt-36"
+      className="relative isolate overflow-hidden pt-20 pb-28 md:pt-28"
     >
       <SectionLight variant="footer" />
 
       <Container>
-        <Reveal>
-          <h2 id="contact-title" className="type-hero max-w-[18ch] text-[clamp(36px,5vw,84px)]">
-            {ui.contact.title}
-          </h2>
-        </Reveal>
-        <Reveal index={1} className="mt-6 max-w-[48ch]">
-          <p className="type-body">{ui.contact.text}</p>
-        </Reveal>
+        {/* The email button lives in the hero and the header; the footer keeps
+            the other channels and the colophon. */}
+        <h2 id="contact-title" className="sr-only">
+          {ui.nav.contact}
+        </h2>
 
-        <Reveal index={2} className="mt-10 flex flex-wrap items-center gap-3">
-          <EmailButton encoded={encodeEmail(resume.email)} label={ui.actions.emailMe} />
-          <CvButton cv={cv} label={ui.actions.downloadCv} />
-        </Reveal>
-
-        <div className="mt-20 grid gap-10 border-t border-ink/10 pt-10 md:grid-cols-12">
+        <div className="grid gap-10 md:grid-cols-12">
           <Reveal className="md:col-span-4">
             <h3 className="type-eyebrow mb-4">{ui.contact.elsewhere}</h3>
             <ul className="flex flex-wrap gap-5">

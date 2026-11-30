@@ -24,7 +24,6 @@ export const uiFa: UiText = {
   },
   langSwitch: { label: "EN", ariaLabel: "English version" },
   actions: {
-    getInTouch: "در تماس باشیم",
     downloadCv: "دریافت رزومه",
     emailMe: "ارسال ایمیل",
     visit: "مشاهده‌ی سایت",
@@ -38,8 +37,6 @@ export const uiFa: UiText = {
     projects: "پروژه‌های منتخب",
   },
   contact: {
-    title: "بیایید با هم چیزی آرام و زیبا بسازیم.",
-    text: "برای موقعیت‌های شغلی جدید و همکاری پروژه‌ای آماده‌ام. ساده‌ترین راه ارتباط، ایمیل است.",
     elsewhere: "شبکه‌ها",
   },
   builtWith: { title: "این سایت چطور ساخته شد", stackLabel: "تکنولوژی‌ها" },

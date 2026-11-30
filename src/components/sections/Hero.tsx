@@ -2,12 +2,13 @@ import { HeroLight } from "@/components/decor/HeroLight";
 import { SectionLight } from "@/components/decor/SectionLight";
 import { MaskLines } from "@/components/motion/MaskLines";
 import { Reveal } from "@/components/motion/Reveal";
-import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { CvButton } from "@/components/ui/CvButton";
+import { EmailButton } from "@/components/ui/EmailButton";
 import type { Resume } from "@/data/resume.types";
 import type { UiText } from "@/data/ui.types";
 import type { CvLink } from "@/lib/cv";
+import { encodeEmail } from "@/lib/email";
 
 type HeroProps = { resume: Resume; ui: UiText; cv: CvLink };
 
@@ -32,7 +33,7 @@ export function Hero({ resume, ui, cv }: HeroProps) {
         </Reveal>
 
         <Reveal onReady delay={0.45} className="mt-10 flex flex-wrap items-center justify-center gap-3">
-          <ButtonLink href="#contact">{ui.actions.getInTouch}</ButtonLink>
+          <EmailButton encoded={encodeEmail(resume.email)} label={ui.actions.emailMe} />
           <CvButton cv={cv} label={ui.actions.downloadCv} />
         </Reveal>
       </Container>

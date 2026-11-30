@@ -9,6 +9,7 @@ import { ReadyProvider } from "@/components/motion/ReadyProvider";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { getContent } from "@/data";
 import { getCv } from "@/lib/cv";
+import { encodeEmail } from "@/lib/email";
 import { dirOf, isLocale, locales, ogLocale, otherLocale } from "@/lib/i18n";
 import { siteUrl } from "@/lib/site";
 import "../globals.css";
@@ -75,7 +76,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
-  const { ui } = getContent(locale);
+  const { ui, resume } = getContent(locale);
 
   return (
     <html lang={locale} dir={dirOf(locale)} className={`${poppins.variable} ${vazirmatn.variable}`} suppressHydrationWarning>
@@ -99,6 +100,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             items={getNavItems(ui)}
             otherLocale={otherLocale(locale)}
             cv={getCv(locale)}
+            email={encodeEmail(resume.email)}
             labels={{
               home: ui.a11y.homeLink,
               primaryNav: ui.a11y.primaryNav,
@@ -107,6 +109,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
               langLabel: ui.langSwitch.label,
               langAria: ui.langSwitch.ariaLabel,
               downloadCv: ui.actions.downloadCv,
+              emailMe: ui.actions.emailMe,
             }}
           />
           {children}

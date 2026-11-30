@@ -5,7 +5,7 @@ export const resumeEn: Resume = {
   title: "Front-End Developer",
   location: "Tehran, Iran",
   intro:
-    "I design and build calm, responsive, user-focused websites — from Figma to production.",
+    "I turn Figma designs into fast, responsive, user-focused websites, and use AI tools to take them to launch faster without cutting corners.",
   summary:
     "Front-End Developer with 5+ years of experience designing and building modern, responsive, user-focused websites. Contributed to 25+ corporate and international projects for clients in the US, Canada, Italy and Turkey. I enjoy working in teams, keep learning, and use AI tools to ship faster without compromising quality.",
   email: { user: "", domain: "", tld: "" },
@@ -91,7 +91,7 @@ export const resumeEn: Resume = {
       year: 2025,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "React", "Django"],
       description:
-        "Website for Derakht Danesh school with three sections: preschool, girls’ primary and boys’ primary. A modern, well-organized custom theme that presents the school and its services, plus a smart pre-registration form with status tracking.",
+        "Website for Derakht Danesh school with three sections: preschool, girls’ primary and boys’ primary. A modern, well-organized custom theme that presents the school and its services, plus a smart pre-registration form with status tracking. I collaborated on building this project.",
       url: "https://derakhtdanesh.com/",
     },
     {
@@ -105,7 +105,7 @@ export const resumeEn: Resume = {
       year: 2024,
       tech: ["Next.js", "TypeScript", "Tailwind CSS", "Python"],
       description:
-        "A modern, automated online store for phone cases and accessories. Products sync automatically every 12 hours, and each order is placed directly on the supplier’s site after checkout. I collaborated on the build.",
+        "A modern, automated online store for phone cases and accessories. Products sync automatically every 12 hours, and each order is placed directly on the supplier’s site after checkout. I collaborated on building this project.",
       url: "https://www.avitacase.com/",
     },
     {
@@ -116,9 +116,9 @@ export const resumeEn: Resume = {
       name: "qinvest",
       kind: "website-panel",
       country: "Canada",
-      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "React"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "React", "Redux", "Ant Design"],
       description:
-        "Built the landing page and the interactive parts of the web app.",
+        "The landing page and interactive parts of the web app for Qinvest, an investment platform in Canada. I collaborated on building this project.",
       url: "https://app.qinvest.biz/",
     },
     {
@@ -129,9 +129,9 @@ export const resumeEn: Resume = {
       name: "euexpress",
       kind: "website-panel",
       country: "Italy",
-      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "React"],
+      tech: ["HTML", "CSS", "JavaScript", "React"],
       description:
-        "A responsive landing page plus interactive components for the web app.",
+        "The responsive landing page and interactive parts of the web app for euExpress, an air-freight company in Italy. I collaborated on building this project.",
       url: "https://www.euexpress.it/",
     },
     {
@@ -143,9 +143,9 @@ export const resumeEn: Resume = {
       via: "Twelfthdream",
       country: "Canada",
       year: 2021,
-      tech: ["WordPress", "React", "Redux", "PHP", "HTML", "CSS", "JavaScript"],
+      tech: ["WordPress", "React", "Redux", "Ant Design", "PHP", "HTML", "CSS", "JavaScript"],
       description:
-        "A startup that helps businesses collect genuine customer reviews on platforms like Google, BBB, Facebook and Yelp. I developed its website and panel, a great team experience.",
+        "A startup that helps businesses collect genuine customer reviews on platforms like Google, BBB, Facebook and Yelp. I collaborated on building its website and panel, a great team experience.",
       url: "https://www.upperly.net/",
     },
     {
@@ -384,7 +384,7 @@ export const resumeEn: Resume = {
       year: 2023,
       tech: ["React", "Django"],
       description:
-        "A platform for managing global freight shipping, built at the international company Twelfthdream. As part of the team, I implemented several of its key pages.",
+        "A platform for managing global freight shipping, built at the international company Twelfthdream. I collaborated on building this project and implemented several of its key pages.",
     },
     {
       // TODO: url
@@ -410,7 +410,7 @@ export const resumeEn: Resume = {
       year: 2023,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "A platform that showcases Insanustu’s projects, a reference for the company’s portfolio.",
+        "Website for Roundium, a studio that builds digital products and brands, now focused on custom AI products, fast prototypes and MVPs.",
       url: "https://roundium.com/",
     },
     {
@@ -440,8 +440,9 @@ export const resumeEn: Resume = {
       url: "https://www.insanustu.co/",
     },
     {
+      // limancare.com is now a later rebuild (Next.js, hair-transplant quotes) by others; screenshots are from the design archive of this version.
       id: "limancare",
-      screens: { desktop: "/projects/limancare-desktop.jpg", mobile: "/projects/limancare-mobile.jpg" },
+      screens: { desktop: "/projects/limancare-desktop-v2.jpg", mobile: "/projects/limancare-mobile-v2.jpg" },
       name: "Limancare",
       kind: "website",
       via: "Insanustu",
@@ -450,7 +451,6 @@ export const resumeEn: Resume = {
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "A smart platform connecting patients, doctors and clinics, where users can easily book appointments and find experienced specialists.",
-      url: "https://limancare.com/",
     },
     {
       // TODO: url; via (Chatr Nili or Twelfthdream?)
@@ -488,7 +488,7 @@ export const resumeEn: Resume = {
       year: 2023,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "A news website on a custom theme that delivers daily news to a large readership with a user-focused design.",
+        "A news website on a customized WordPress news theme that delivers daily news to a large readership with a user-focused design.",
       url: "https://eghtesadazad.com/",
     },
     {
@@ -541,7 +541,7 @@ export const resumeEn: Resume = {
       year: 2021,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "React"],
       description:
-        "A startup offering a points-and-rewards system that boosts employee engagement and motivation. I built the landing page and developed the user panel.",
+        "A startup offering a points-and-rewards system that boosts employee engagement and motivation. I collaborated on building this project, on its landing page and user panel.",
     },
     {
       id: "aflak-electric",
@@ -551,7 +551,7 @@ export const resumeEn: Resume = {
       via: "Chatr Nili",
       country: "Iran",
       year: 2021,
-      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "WooCommerce"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "WooCommerce", "Elementor"],
       description:
         "Website for Aflak Electric Khorasan, a cable manufacturer, showcasing its achievements, products and global reach. Built as part of the Chatr Nili team.",
       url: "https://aflakelectric.com/",

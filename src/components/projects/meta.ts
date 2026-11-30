@@ -24,6 +24,17 @@ export const byLinkThenStack = (a: Project, b: Project) =>
   stackRank(a) - stackRank(b) ||
   (b.year ?? 0) - (a.year ?? 0);
 
+/**
+ * Wraps a sort so the given ids come first, in exactly that order; every
+ * other project follows, sorted by `rest`.
+ */
+export const pinnedFirst =
+  (ids: readonly string[], rest: (a: Project, b: Project) => number) => (a: Project, b: Project) => {
+    const pa = ids.indexOf(a.id), pb = ids.indexOf(b.id);
+    if (pa !== -1 || pb !== -1) return (pa === -1 ? Infinity : pa) - (pb === -1 ? Infinity : pb);
+    return rest(a, b);
+  };
+
 /** "Website & panel · Freelance · Iran", skipping any missing parts. Years are not shown. */
 export function projectMeta(project: Project, kinds: KindLabels) {
   return [kinds[project.kind], project.via, project.country].filter(Boolean).join(" · ");

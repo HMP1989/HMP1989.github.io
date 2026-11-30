@@ -24,7 +24,6 @@ export const uiEn: UiText = {
   },
   langSwitch: { label: "Fa", ariaLabel: "نسخه‌ی فارسی" },
   actions: {
-    getInTouch: "Get in touch",
     downloadCv: "Download CV",
     emailMe: "Email me",
     visit: "Visit site",
@@ -38,8 +37,6 @@ export const uiEn: UiText = {
     projects: "Selected projects",
   },
   contact: {
-    title: "Let’s build something calm and beautiful together.",
-    text: "Open to new roles and freelance collaborations. The easiest way to reach me is by email.",
     elsewhere: "Elsewhere",
   },
   builtWith: { title: "How this site was built", stackLabel: "Stack" },

@@ -5,7 +5,7 @@ export const resumeFa: Resume = {
   title: "توسعه‌دهنده فرانت‌اند",
   location: "تهران، ایران",
   intro:
-    "وب‌سایت‌هایی آرام، واکنش‌گرا و کاربرمحور طراحی و پیاده‌سازی می‌کنم؛ از فیگما تا انتشار نهایی.",
+    "طرح‌های فیگما را به وب‌سایت‌هایی سریع، واکنش‌گرا و کاربرمحور تبدیل می‌کنم و با کمک ابزارهای هوش مصنوعی، کار را سریع‌تر و دقیق‌تر تا انتشار نهایی پیش می‌برم.",
   summary:
     "توسعه‌دهنده فرانت‌اند با بیش از ۵ سال تجربه در طراحی و پیاده‌سازی وب‌سایت‌های مدرن، واکنش‌گرا و کاربرمحور. مشارکت در توسعه بیش از ۲۵ پروژه شرکتی و بین‌المللی برای مشتریانی از آمریکا، کانادا، ایتالیا و ترکیه. علاقه‌مند به کار تیمی و یادگیری مداوم، و استفاده از ابزارهای هوش مصنوعی برای افزایش سرعت توسعه بدون افت کیفیت.",
   email: { user: "", domain: "", tld: "" },
@@ -91,7 +91,7 @@ export const resumeFa: Resume = {
       year: 2025,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "React", "Django"],
       description:
-        "وب‌سایت مدرسه‌ی درخت دانش با سه بخش پیش‌دبستان، دبستان دخترانه و دبستان پسرانه؛ با قالبی اختصاصی، مدرن و منظم برای معرفی بهتر خدمات و محیط آموزشی، به‌همراه فرم پیش‌ثبت‌نام هوشمند با امکان پیگیری وضعیت.",
+        "وب‌سایت مدرسه‌ی درخت دانش با سه بخش پیش‌دبستان، دبستان دخترانه و دبستان پسرانه؛ با قالبی اختصاصی، مدرن و منظم برای معرفی بهتر خدمات و محیط آموزشی، به‌همراه فرم پیش‌ثبت‌نام هوشمند با امکان پیگیری وضعیت. همکاری در ایجاد این پروژه.",
       url: "https://derakhtdanesh.com/",
     },
     {
@@ -105,7 +105,7 @@ export const resumeFa: Resume = {
       year: 2024,
       tech: ["Next.js", "TypeScript", "Tailwind CSS", "Python"],
       description:
-        "فروشگاه اینترنتی مدرن و خودکار برای فروش قاب و لوازم جانبی موبایل. محصولات هر ۱۲ ساعت به‌صورت خودکار به‌روز می‌شوند و سفارش پس از خرید مستقیم در سایت مرجع ثبت می‌شود. در توسعه‌ی این پروژه همکاری کردم.",
+        "فروشگاه اینترنتی مدرن و خودکار برای فروش قاب و لوازم جانبی موبایل. محصولات هر ۱۲ ساعت به‌صورت خودکار به‌روز می‌شوند و سفارش پس از خرید مستقیم در سایت مرجع ثبت می‌شود. همکاری در ایجاد این پروژه.",
       url: "https://www.avitacase.com/",
     },
     {
@@ -116,9 +116,9 @@ export const resumeFa: Resume = {
       name: "qinvest",
       kind: "website-panel",
       country: "کانادا",
-      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "React"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "React", "Redux", "Ant Design"],
       description:
-        "طراحی و پیاده‌سازی لندینگ‌پیج و بخش‌های تعاملی وب‌اپلیکیشن.",
+        "لندینگ‌پیج و بخش‌های تعاملی وب‌اپلیکیشن Qinvest، پلتفرم سرمایه‌گذاری در کانادا. همکاری در ایجاد این پروژه.",
       url: "https://app.qinvest.biz/",
     },
     {
@@ -129,9 +129,9 @@ export const resumeFa: Resume = {
       name: "euexpress",
       kind: "website-panel",
       country: "ایتالیا",
-      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "React"],
+      tech: ["HTML", "CSS", "JavaScript", "React"],
       description:
-        "لندینگ‌پیج واکنش‌گرا به‌همراه کامپوننت‌های تعاملی برای وب‌اپلیکیشن.",
+        "لندینگ‌پیج واکنش‌گرا و بخش‌های تعاملی وب‌اپلیکیشن euExpress، شرکت حمل‌ونقل هوایی بار در ایتالیا. همکاری در ایجاد این پروژه.",
       url: "https://www.euexpress.it/",
     },
     {
@@ -143,9 +143,9 @@ export const resumeFa: Resume = {
       via: "Twelfthdream",
       country: "کانادا",
       year: 2021,
-      tech: ["WordPress", "React", "Redux", "PHP", "HTML", "CSS", "JavaScript"],
+      tech: ["WordPress", "React", "Redux", "Ant Design", "PHP", "HTML", "CSS", "JavaScript"],
       description:
-        "استارتاپی برای ثبت نظرات واقعی مشتریان در پلتفرم‌هایی مثل گوگل، BBB، فیس‌بوک و Yelp. توسعه‌ی وب‌سایت و پنل آن با من بود؛ تجربه‌ای عالی از کار تیمی.",
+        "استارتاپی برای ثبت نظرات واقعی مشتریان در پلتفرم‌هایی مثل گوگل، BBB، فیس‌بوک و Yelp. همکاری در ایجاد وب‌سایت و پنل آن؛ تجربه‌ای عالی از کار تیمی.",
       url: "https://www.upperly.net/",
     },
     {
@@ -384,7 +384,7 @@ export const resumeFa: Resume = {
       year: 2023,
       tech: ["React", "Django"],
       description:
-        "پلتفرم تخصصی مدیریت حمل‌ونقل جهانی بار که در شرکت بین‌المللی Twelfthdream توسعه داده شد. به‌عنوان عضوی از تیم، پیاده‌سازی بخشی از صفحات کلیدی آن با من بود.",
+        "پلتفرم تخصصی مدیریت حمل‌ونقل جهانی بار که در شرکت بین‌المللی Twelfthdream توسعه داده شد. همکاری در ایجاد این پروژه و پیاده‌سازی بخشی از صفحات کلیدی آن.",
     },
     {
       // TODO: url
@@ -410,7 +410,7 @@ export const resumeFa: Resume = {
       year: 2023,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "پلتفرمی برای نمایش پروژه‌های Insanustu و مرجعی از نمونه‌کارهای این شرکت.",
+        "وب‌سایت Roundium، استودیویی برای ساخت محصولات دیجیتال و برند که امروز روی محصولات اختصاصی هوش مصنوعی، نمونه‌های اولیه‌ی سریع و MVP تمرکز دارد.",
       url: "https://roundium.com/",
     },
     {
@@ -440,8 +440,9 @@ export const resumeFa: Resume = {
       url: "https://www.insanustu.co/",
     },
     {
+      // limancare.com is now a later rebuild (Next.js, hair-transplant quotes) by others; screenshots are from the design archive of this version.
       id: "limancare",
-      screens: { desktop: "/projects/limancare-desktop.jpg", mobile: "/projects/limancare-mobile.jpg" },
+      screens: { desktop: "/projects/limancare-desktop-v2.jpg", mobile: "/projects/limancare-mobile-v2.jpg" },
       name: "Limancare",
       kind: "website",
       via: "Insanustu",
@@ -450,7 +451,6 @@ export const resumeFa: Resume = {
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "پلتفرمی هوشمند میان بیماران، پزشکان و کلینیک‌ها؛ کاربران به‌راحتی نوبت رزرو می‌کنند و متخصصان باتجربه را پیدا می‌کنند.",
-      url: "https://limancare.com/",
     },
     {
       // TODO: url; via (Chatr Nili or Twelfthdream?)
@@ -488,7 +488,7 @@ export const resumeFa: Resume = {
       year: 2023,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "وب‌سایت خبری با قالبی اختصاصی که اخبار روز را با طراحی کاربرمحور به مخاطبان زیادی می‌رساند.",
+        "وب‌سایت خبری روی قالب خبری سفارشی‌سازی‌شده‌ی وردپرس که اخبار روز را با طراحی کاربرمحور به مخاطبان زیادی می‌رساند.",
       url: "https://eghtesadazad.com/",
     },
     {
@@ -541,7 +541,7 @@ export const resumeFa: Resume = {
       year: 2021,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "React"],
       description:
-        "استارتاپی برای سیستم امتیاز و پاداش کارمندان که مشارکت و انگیزه‌ی آن‌ها را بالا می‌برد. ساخت لندینگ‌پیج و توسعه‌ی پنل کاربری با من بود.",
+        "استارتاپی برای سیستم امتیاز و پاداش کارمندان که مشارکت و انگیزه‌ی آن‌ها را بالا می‌برد. همکاری در ایجاد این پروژه، در بخش لندینگ‌پیج و پنل کاربری.",
     },
     {
       id: "aflak-electric",
@@ -551,7 +551,7 @@ export const resumeFa: Resume = {
       via: "چترنیلی",
       country: "ایران",
       year: 2021,
-      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "WooCommerce"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "WooCommerce", "Elementor"],
       description:
         "وب‌سایت گروه افلاک الکتریک خراسان، تولیدکننده‌ی کابل، برای نمایش دستاوردها، محصولات و حضور جهانی این شرکت؛ به‌عنوان بخشی از تیم چترنیلی.",
       url: "https://aflakelectric.com/",

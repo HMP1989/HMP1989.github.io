@@ -31,7 +31,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         <Experience resume={resume} ui={ui} locale={locale} />
         <Projects resume={resume} ui={ui} locale={locale} />
       </main>
-      <Contact resume={resume} ui={ui} cv={cv} year={yearFor(locale)} />
+      <Contact resume={resume} ui={ui} year={yearFor(locale)} />
     </>
   );
 }

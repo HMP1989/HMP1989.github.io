@@ -29,7 +29,6 @@ export type UiText = {
     ariaLabel: string;
   };
   actions: {
-    getInTouch: string;
     downloadCv: string;
     emailMe: string;
     visit: string;
@@ -45,8 +44,6 @@ export type UiText = {
     projects: string;
   };
   contact: {
-    title: string;
-    text: string;
     elsewhere: string;
   };
   builtWith: {

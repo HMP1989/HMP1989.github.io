@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/ui/Logo";
-import { DownloadIcon } from "@/components/ui/icons";
+import { DownloadIcon, MailIcon } from "@/components/ui/icons";
 import { EASE } from "@/components/motion/tokens";
 import { useNavTheme } from "@/hooks/useNavTheme";
 import { useScrolled } from "@/hooks/useScrolled";
@@ -16,6 +16,8 @@ type NavProps = {
   items: NavItem[];
   otherLocale: Locale;
   cv: CvLink;
+  /** Address from `encodeEmail`; decoded only on click. */
+  email: string;
   labels: {
     home: string;
     primaryNav: string;
@@ -24,10 +26,11 @@ type NavProps = {
     langLabel: string;
     langAria: string;
     downloadCv: string;
+    emailMe: string;
   };
 };
 
-export function Nav({ items, otherLocale, cv, labels }: NavProps) {
+export function Nav({ items, otherLocale, cv, email, labels }: NavProps) {
   useNavTheme();
   const scrolled = useScrolled();
   const [open, setOpen] = useState(false);
@@ -62,6 +65,20 @@ export function Nav({ items, otherLocale, cv, labels }: NavProps) {
     </a>
   ) : null;
 
+  // Always reachable from the header, wherever the visitor is on the page.
+  const emailLink = (
+    <button
+      type="button"
+      onClick={() => {
+        window.location.href = `mailto:${[...atob(email)].reverse().join("")}`;
+      }}
+      className="inline-flex h-9 items-center gap-2 rounded-full bg-[var(--nav-fg)] px-4 text-[13px] font-medium text-[var(--nav-bg-contrast)] transition-[background-color,color,opacity] duration-600 ease-soft hover:opacity-85"
+    >
+      <MailIcon className="size-4" />
+      {labels.emailMe}
+    </button>
+  );
+
   return (
     <header
       data-scrolled={scrolled || undefined}
@@ -93,6 +110,7 @@ export function Nav({ items, otherLocale, cv, labels }: NavProps) {
 
         <div className="hidden items-center gap-3 lg:flex rtl:flex-row-reverse">
           <LangSwitch target={otherLocale} label={labels.langLabel} ariaLabel={labels.langAria} />
+          {emailLink}
           {cvLink}
         </div>
 
@@ -149,6 +167,7 @@ export function Nav({ items, otherLocale, cv, labels }: NavProps) {
                 ariaLabel={labels.langAria}
                 onNavigate={() => setOpen(false)}
               />
+              {emailLink}
               {cvLink}
             </div>
           </motion.div>
