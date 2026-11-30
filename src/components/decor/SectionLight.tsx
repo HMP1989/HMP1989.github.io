@@ -104,6 +104,13 @@ const FOOTER_DOTS = scatter(77, [WHITE, LILAC, LAVENDER], [
   { count: 4, size: [70, 160], opacity: [0.16, 0.3], shapes: MIX },
 ]);
 
+/**
+ * Scroll parallax per shape (see LightParallax). Large, soft shapes lag
+ * behind the page like distant lights; small, crisp ones run slightly ahead,
+ * as if nearer. Positive = slower than the page, negative = faster.
+ */
+const depthOf = (size: number) => Math.round((size / 1300 - 0.1) * 1000) / 1000;
+
 /** Mirror a set of shapes horizontally, so sections using the same set differ. */
 const mirror = (dots: Dot[]) => dots.map((d) => ({ ...d, x: `${(100 - parseFloat(d.x)).toFixed(1)}%`, dx: -d.dx }));
 
@@ -205,6 +212,7 @@ export function SectionLight({ variant, corner = "start", flip = false }: Sectio
   return (
     <div
       aria-hidden="true"
+      data-section-light=""
       className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       style={{ background }}
     >
@@ -248,6 +256,7 @@ export function SectionLight({ variant, corner = "start", flip = false }: Sectio
                 animationDelay: `${d.delay}s`,
                 "--dx": `${d.dx}px`,
                 "--dy": `${d.dy}px`,
+                "--depth": depthOf(d.size),
               } as CSSProperties
             }
           >

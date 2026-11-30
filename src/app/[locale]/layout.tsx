@@ -6,6 +6,7 @@ import { Loader, loaderBootScript } from "@/components/layout/Loader";
 import { Nav } from "@/components/layout/Nav";
 import { getNavItems } from "@/components/layout/nav-items";
 import { ReadyProvider } from "@/components/motion/ReadyProvider";
+import { LightParallax } from "@/components/motion/LightParallax";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { getContent } from "@/data";
 import { getCv } from "@/lib/cv";
@@ -95,6 +96,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <ReadyProvider>
           <Loader label={ui.a11y.loading} />
           <SmoothScroll />
+          <LightParallax />
           <Nav
             items={getNavItems(ui)}
             otherLocale={otherLocale(locale)}

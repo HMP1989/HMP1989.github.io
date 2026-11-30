@@ -284,8 +284,12 @@ html[data-nav-theme="dark"] {
   position: absolute;
   border-radius: 9999px;
   pointer-events: none;
-  will-change: transform;
+  will-change: transform, translate;
   animation: bokeh-float 24s ease-in-out infinite;
+  /* Scroll parallax on top of the float: --light-shift is set per section
+     by LightParallax, --depth per shape. `translate` stays independent of
+     the animated `transform`. */
+  translate: 0 calc(var(--light-shift, 0px) * var(--depth, 0));
 }
 
 /* Hero: a point of light travelling along the big logo ring. */
