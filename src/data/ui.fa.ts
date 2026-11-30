@@ -25,7 +25,7 @@ export const uiFa: UiText = {
   langSwitch: { label: "EN", ariaLabel: "English version" },
   actions: {
     downloadCv: "دریافت رزومه",
-    emailMe: "ارسال ایمیل",
+    contactMe: "تماس با من",
     visit: "مشاهده‌ی سایت",
   },
   hero: { scroll: "اسکرول" },

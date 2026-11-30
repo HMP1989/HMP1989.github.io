@@ -5,16 +5,6 @@ export type Link = {
   href: string;
 };
 
-/**
- * Email pieces. Never pass this to a client component: run it through
- * `encodeEmail` (src/lib/email.ts) so only an encoded string reaches the HTML.
- */
-export type ObfuscatedEmail = {
-  user: string;
-  domain: string;
-  tld: string;
-};
-
 export type SkillGroup = {
   id: string;
   title: string;
@@ -81,7 +71,6 @@ export type Resume = {
   /** Short paragraph under the hero headline. */
   intro: string;
   summary: string;
-  email: ObfuscatedEmail;
   socials: {
     github: Link;
     /** `null` until a profile URL is provided. */

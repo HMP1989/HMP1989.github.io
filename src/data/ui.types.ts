@@ -30,7 +30,7 @@ export type UiText = {
   };
   actions: {
     downloadCv: string;
-    emailMe: string;
+    contactMe: string;
     visit: string;
   };
   hero: {

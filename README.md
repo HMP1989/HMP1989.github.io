@@ -34,7 +34,7 @@ src/
 ├─ components/
 │  ├─ layout/               # Nav, LangSwitch, Loader, Badge
 │  ├─ sections/             # Hero, About, Skills, Experience (+Timeline), Projects, Contact
-│  ├─ ui/                   # Logo, Button, CvButton, EmailButton, Chip, …
+│  ├─ ui/                   # Logo, Button, CvButton, Chip, …
 │  ├─ projects/             # ProjectStack (sticky cards), ProjectVisual, AllProjectsDialog
 │  ├─ motion/               # Reveal, MaskLines, Parallax, SmoothScroll, motion tokens
 │  └─ decor/                # Orbs, GlassBrowser, GlassCode (aria-hidden)
@@ -72,7 +72,7 @@ npm run build && npm start
 ## Privacy notes
 
 - The site contains no phone number, date of birth or marital status.
-- The email address never appears in the HTML, not even in pieces: the server sends only a reversed, base64-encoded string, and the `mailto:` link is decoded when the visitor clicks. This deters simple scrapers, not determined ones.
+- The site contains no email address either: visitors reach out through the contact form, which is delivered by Web3Forms.
 
 ## Accessibility & motion
 

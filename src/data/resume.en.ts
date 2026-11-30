@@ -8,7 +8,6 @@ export const resumeEn: Resume = {
     "I turn Figma designs into fast, responsive, user-focused websites, and use AI tools to take them to launch faster without cutting corners.",
   summary:
     "Front-End Developer with 5+ years of experience designing and building modern, responsive, user-focused websites. Contributed to 25+ corporate and international projects for clients in the US, Canada, Italy and Turkey. I enjoy working in teams, keep learning, and use AI tools to ship faster without compromising quality.",
-  email: { user: "", domain: "", tld: "" },
   socials: {
     github: { label: "GitHub", href: "https://github.com/HMP1989" },
     // TODO: add LinkedIn profile URL, e.g. { label: "LinkedIn", href: "https://www.linkedin.com/in/..." }

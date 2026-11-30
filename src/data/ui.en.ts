@@ -25,7 +25,7 @@ export const uiEn: UiText = {
   langSwitch: { label: "Fa", ariaLabel: "نسخه‌ی فارسی" },
   actions: {
     downloadCv: "Download CV",
-    emailMe: "Email me",
+    contactMe: "Contact me",
     visit: "Visit site",
   },
   hero: { scroll: "Scroll" },
