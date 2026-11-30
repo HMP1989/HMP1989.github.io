@@ -1,5 +1,6 @@
 "use client";
 
+import { MotionConfig } from "framer-motion";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
 type ReadyState = { ready: boolean; setReady: (value: boolean) => void };
@@ -19,6 +20,8 @@ const isVisible = () => typeof document === "undefined" || document.visibilitySt
  * - Animations never start in a hidden tab: a page opened in the background
  *   waits until it is shown. Motion values started while hidden can stall
  *   (rAF is paused), which left the hero title stuck at translateY(100%).
+ * - `MotionConfig reducedMotion="user"` makes every Framer Motion transform
+ *   instant for visitors who prefer reduced motion (opacity still fades).
  */
 export function ReadyProvider({ children }: { children: ReactNode }) {
   const [requested, setRequested] = useState(false);
@@ -47,9 +50,11 @@ export function ReadyProvider({ children }: { children: ReactNode }) {
   if (requested && visible && !released) setReleased(true);
 
   return (
-    <ReadyContext.Provider value={{ ready: released, setReady: setRequested }}>
-      {children}
-    </ReadyContext.Provider>
+    <MotionConfig reducedMotion="user">
+      <ReadyContext.Provider value={{ ready: released, setReady: setRequested }}>
+        {children}
+      </ReadyContext.Provider>
+    </MotionConfig>
   );
 }
 
