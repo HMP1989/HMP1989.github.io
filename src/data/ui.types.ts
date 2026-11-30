@@ -45,6 +45,23 @@ export type UiText = {
   };
   contact: {
     elsewhere: string;
+    form: {
+      title: string;
+      intro: string;
+      optional: string;
+      name: { label: string; placeholder: string };
+      email: { label: string; placeholder: string };
+      subject: { label: string; placeholder: string };
+      message: { label: string; placeholder: string };
+      errors: { nameRequired: string; emailRequired: string; emailInvalid: string; messageShort: string };
+      submit: string;
+      sending: string;
+      successTitle: string;
+      successText: string;
+      sendAnother: string;
+      errorText: string;
+      retry: string;
+    };
   };
   builtWith: {
     title: string;

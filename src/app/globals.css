@@ -338,6 +338,77 @@ html[data-nav-theme="dark"] {
   animation: butterfly-flap 4s ease-in-out infinite;
 }
 
+/* Contact form: minimal fields on the glass card. Focus turns the border
+   violet with a very soft glow. */
+.form-field {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid rgba(72, 41, 170, 0.16);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.6;
+  outline: none;
+  transition:
+    border-color 0.3s var(--ease-soft),
+    box-shadow 0.3s var(--ease-soft),
+    background-color 0.3s var(--ease-soft);
+}
+textarea.form-field {
+  resize: vertical;
+  min-height: 140px;
+}
+/* The email field is LTR even on the Persian page; while it is empty, its
+   Persian placeholder still reads from the right like the other fields. */
+:lang(fa) .form-field[dir="ltr"]:placeholder-shown {
+  direction: rtl;
+}
+.form-field::placeholder {
+  color: rgba(74, 69, 104, 0.6);
+}
+.form-field:hover {
+  border-color: rgba(72, 41, 170, 0.28);
+}
+.form-field:focus,
+.form-field:focus-visible {
+  border-color: #5b3bd1;
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 0 0 4px rgba(91, 59, 209, 0.12);
+}
+.form-field[aria-invalid="true"] {
+  border-color: #b4235a;
+}
+.form-field[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 4px rgba(180, 35, 90, 0.12);
+}
+.form-error {
+  color: #a11d4f;
+  font-size: 13px;
+}
+.form-alert {
+  padding: 12px 16px;
+  border: 1px solid rgba(180, 35, 90, 0.25);
+  border-radius: 14px;
+  background: rgba(255, 240, 245, 0.7);
+  color: #8f1a45;
+  font-size: 14px;
+}
+.form-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 9999px;
+  animation: form-spin 0.8s linear infinite;
+}
+@keyframes form-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* Film grain over the hero and skills lights. */
 .grain {
   opacity: 0.05;
