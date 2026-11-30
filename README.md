@@ -19,10 +19,10 @@ A bilingual (English / فارسی) resume site for Haniye Mirzaei, Front-End Dev
 ## Features
 
 - **Bilingual:** English (LTR) and Persian with full RTL layout, Persian digits and Solar Hijri dates.
-- **Subtle motion:** reveals, parallax and smooth scrolling with Framer Motion and Lenis. All motion is turned off under `prefers-reduced-motion`.
+- **Subtle motion:** reveals, parallax and smooth scrolling with Framer Motion and Lenis. With `prefers-reduced-motion`, movement is switched off and content appears without sliding (only soft fades remain).
 - **Visual style:** glassmorphism panels and soft bokeh lights.
 - **Backend-free contact form:** messages are delivered through Web3Forms.
-- **SEO:** sitemap, robots.txt, `hreflang` alternates and Open Graph images for each language.
+- **SEO:** sitemap, robots.txt, `hreflang` alternates and Open Graph tags for each language, with a shared preview image.
 - **Responsive and accessible:** semantic landmarks, skip link, visible keyboard focus and decorative elements hidden from assistive tech.
 
 ## Tech Stack
@@ -40,7 +40,8 @@ A bilingual (English / فارسی) resume site for Haniye Mirzaei, Front-End Dev
 ```
 src/
 ├─ app/
-│  ├─ [locale]/            # /en and /fa pages, layout, metadata, OG image
+│  ├─ [locale]/            # /en and /fa pages, layout and metadata
+│  ├─ global-not-found.tsx # bilingual 404, exported as out/404.html
 │  ├─ globals.css          # design tokens, typography, reduced-motion rules
 │  ├─ sitemap.ts           # static sitemap
 │  └─ robots.ts            # static robots.txt
@@ -54,11 +55,14 @@ src/
    ├─ i18n.ts              # locales and direction
    ├─ digits.ts            # Persian digit formatting
    ├─ cv.ts                # CV file lookup
+   ├─ fonts.ts             # Poppins and Vazirmatn via next/font
    └─ site.ts              # public site URL
 public/
 ├─ index.html              # root language redirect
+├─ og.png                  # Open Graph preview image
+├─ logo/                   # logo, also used as the favicon
 ├─ projects/               # project screenshots
-└─ cv/                     # downloadable CV files
+└─ cv/                     # place for CV PDFs (empty for now; the CV button stays hidden until they exist)
 ```
 
 All copy lives in `src/data/`; components don't hard-code text.
@@ -77,7 +81,7 @@ npm run dev                  # http://localhost:3000/en/
 
 ```bash
 npm run build     # static export to out/
-npx serve out     # preview the exported site locally
+npm run preview   # serve out/ locally (npx serve out)
 ```
 
 ## Deployment
@@ -101,6 +105,8 @@ Source code and the live site are updated separately. After a change, `git push`
 ## Notes
 
 - **No middleware:** Next.js middleware doesn't run in a static export, so the root URL (`/`) is handled by `public/index.html`. It detects the browser language and redirects to `/fa/` or `/en/`, with a `<meta refresh>` fallback to `/en/`.
+- **404 page:** GitHub Pages serves `out/404.html` for unknown URLs. It is generated from `src/app/global-not-found.tsx` (enabled with `experimental.globalNotFound`), so it shows the site's own bilingual page.
+- **Open Graph image:** a static `public/og.png` rather than a generated route, because GitHub Pages picks the `Content-Type` from the file extension.
 - **Web3Forms key:** the build reads `NEXT_PUBLIC_WEB3FORMS_KEY` from `.env.local`, which is git-ignored. Web3Forms access keys are public by design and are visible in the site's code. The form is restricted to the site's domain.
 - **Privacy:** the site intentionally lists no email address or phone number; visitors get in touch through the contact form.
 
