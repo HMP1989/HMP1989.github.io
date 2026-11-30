@@ -321,6 +321,23 @@ html[data-nav-theme="dark"] {
   will-change: transform;
 }
 
+/* The small butterfly on the glass code cards: a slow, soft wing beat. The
+   squash is applied around the body, which sits at (1225, 470) in logo units. */
+@keyframes butterfly-flap {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.6);
+  }
+}
+.butterfly-flap {
+  transform-box: view-box;
+  transform-origin: 1225px 470px;
+  animation: butterfly-flap 3.2s ease-in-out infinite;
+}
+
 /* Film grain over the hero and skills lights. */
 .grain {
   opacity: 0.05;
@@ -372,6 +389,9 @@ html[data-loader="skip"] [data-loader-overlay] {
   }
   .hero-ring-orbit {
     display: none;
+  }
+  .butterfly-flap {
+    animation: none !important;
   }
 }
 

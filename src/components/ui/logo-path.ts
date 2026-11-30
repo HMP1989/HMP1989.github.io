@@ -12,3 +12,9 @@ export const LOGO_RING_PATH = "M1384.1 561.2A660.0 660.0 0 1 1 1118.8 178.7";
 export const LOGO_RING_WIDTH = 32;
 
 export const LOGO_VIEWBOX = "9 -35 1514 1514";
+
+/** Just the butterfly from LOGO_PATH (its last three sub-paths), for small decorative use. */
+export const LOGO_BUTTERFLY_PATH = LOGO_PATH.slice(LOGO_PATH.indexOf("M1289.8 541.0"));
+
+/** Tight box around the butterfly, in logo coordinates. */
+export const LOGO_BUTTERFLY_VIEWBOX = "1052 154 438 403";

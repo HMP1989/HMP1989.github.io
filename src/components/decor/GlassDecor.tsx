@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Parallax } from "@/components/motion/Parallax";
+import { Butterfly } from "./Butterfly";
 
 /* Floating code-themed glass pieces that add depth to the sections. All are
    decorative, hidden from assistive tech and shown on large screens only. */
@@ -14,11 +15,17 @@ function Float({ className, speed, children }: DecorProps & { speed: number; chi
   );
 }
 
+/** The logo's butterfly resting on a card's top-right corner. */
+function CornerButterfly({ color }: { color?: string }) {
+  return <Butterfly color={color} className="absolute -top-5 -right-4 size-11 rotate-[8deg]" />;
+}
+
 /** A tiny terminal for the dark skills section. */
 export function GlassTerminal({ className }: DecorProps) {
   return (
     <Float className={className} speed={0.8}>
       <div dir="ltr" lang="en" className="glass w-[300px] rounded-[22px] p-5 font-mono text-[14px] leading-7 opacity-90">
+        <CornerButterfly color="#cfc6f6" />
         <div className="mb-3 flex gap-1.5">
           <span className="size-2.5 rounded-full bg-white/30" />
           <span className="size-2.5 rounded-full bg-white/20" />
@@ -38,6 +45,7 @@ export function GlassCareer({ className, since }: DecorProps & { since: number }
   return (
     <Float className={className} speed={-0.8}>
       <div dir="ltr" lang="en" className="glass w-[290px] rounded-[22px] px-6 py-5 font-mono text-[14px] leading-7 opacity-90">
+        <CornerButterfly />
         <p>
           <span className="text-brand/45">const </span>
           <span className="text-brand/80">career</span>
@@ -68,6 +76,7 @@ export function GlassTree({ className, names, more }: DecorProps & { names: stri
   return (
     <Float className={className} speed={0.8}>
       <div dir="ltr" lang="en" className="glass w-[270px] rounded-[22px] px-6 py-5 font-mono text-[14px] leading-7 opacity-90">
+        <CornerButterfly />
         <p className="text-brand/80">projects/</p>
         {names.map((name, i) => (
           <p key={name} className="text-ink/55">
