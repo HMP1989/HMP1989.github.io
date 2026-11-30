@@ -11,7 +11,7 @@ export function GlassCode({ className }: { className?: string }) {
           lang="en"
           className="glass rounded-[22px] px-7 py-5 font-mono text-[17px] leading-7 opacity-90"
         >
-          <Butterfly className="absolute -top-[36px] -right-[14px] size-11" />
+          <Butterfly className="absolute -top-[30px] -right-[11px] size-[38px]" />
           <span className="text-brand/45">{"<"}</span>
           <span className="text-brand/75">Haniye</span>
           <span className="text-brand/45">{" />"}</span>

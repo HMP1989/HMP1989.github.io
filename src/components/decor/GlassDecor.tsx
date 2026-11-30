@@ -17,7 +17,7 @@ function Float({ className, speed, children }: DecorProps & { speed: number; chi
 
 /** The logo's butterfly perched on the rounded top-right corner of the card's border. */
 function CornerButterfly({ color }: { color?: string }) {
-  return <Butterfly color={color} className="absolute -top-[36px] -right-[14px] size-11" />;
+  return <Butterfly color={color} className="absolute -top-[30px] -right-[11px] size-[38px]" />;
 }
 
 /** A tiny terminal for the dark skills section. */
