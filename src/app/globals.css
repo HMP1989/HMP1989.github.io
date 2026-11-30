@@ -270,16 +270,6 @@ html[data-nav-theme="dark"] {
   }
 }
 
-@keyframes breathe {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.03);
-  }
-}
-
 .bokeh {
   position: absolute;
   border-radius: 9999px;
@@ -422,10 +412,6 @@ textarea.form-field {
 
 .animate-float-soft {
   animation: float-soft 2.8s ease-in-out infinite;
-}
-
-.animate-breathe {
-  animation: breathe 2.4s ease-in-out infinite;
 }
 
 /* Loader is skipped when the visitor already saw it this session

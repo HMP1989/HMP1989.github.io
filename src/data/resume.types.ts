@@ -29,7 +29,6 @@ export type Education = {
   period: string;
 };
 
-/** A screenshot shown on a featured project card (files live in /public/projects). */
 /** Homepage screenshots in /public/projects, shown inside the card's browser and phone frames. */
 export type ProjectScreens = {
   /** 1440×900 viewport. */

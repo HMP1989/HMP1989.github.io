@@ -85,7 +85,6 @@ export type UiText = {
     /** Modal title. */
     allTitle: string;
     close: string;
-    /** Shown in place of the link when a project has no working url. */
     /** Labels for each ProjectKind. */
     kinds: Record<ProjectKind, string>;
   };

@@ -64,7 +64,7 @@ type StackCardProps = {
   project: Project;
   index: number;
   total: number;
-  /** Kind, via, country and year on one line. */
+  /** Kind, via and country on one line. */
   meta: string;
   labels: Labels;
   progress: MotionValue<number>;
