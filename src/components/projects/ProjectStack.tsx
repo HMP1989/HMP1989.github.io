@@ -13,7 +13,7 @@ import { ProjectVisual } from "./ProjectVisual";
 const BACKGROUNDS = ["#f8f6fe", "#f0ecfd", "#e8e2fc", "#e0d8fb", "#d8cefa", "#d0c4f8"] as const;
 
 /** Must match the media query that enables sticky stacking in globals.css. */
-const STACK_QUERY = "(min-width: 768px) and (min-height: 680px)";
+const STACK_QUERY = "(min-width: 1024px) and (min-height: 680px)";
 
 type Labels = { visit: string; newTab: string; kinds: KindLabels };
 type ProjectStackProps = { projects: Project[]; labels: Labels };
@@ -33,7 +33,7 @@ function useMatches(query: string) {
 /**
  * Featured projects as folder-like cards that stick under the nav and slide
  * over one another while scrolling. Each card's tab stays visible beside the
- * others. Below md, or on short screens, they are a plain vertical list.
+ * others. Below lg, or on short screens, they are a plain vertical list.
  */
 export function ProjectStack({ projects, labels }: ProjectStackProps) {
   const listRef = useRef<HTMLOListElement>(null);

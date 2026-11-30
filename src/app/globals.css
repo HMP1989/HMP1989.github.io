@@ -688,9 +688,10 @@ html[data-nav-theme="dark"] .nav-shell[data-scrolled] {
   }
 }
 
-/* Sticky stacking only where a whole card fits on screen; otherwise the
-   cards stay a plain list so nothing is hidden under the next card. */
-@media (min-width: 768px) and (min-height: 680px) {
+/* Sticky stacking only where a whole card fits on screen: from lg, where the
+   card is two columns. Below that the single-column card is taller than most
+   tablet screens, so the cards stay a plain list and nothing is hidden. */
+@media (min-width: 1024px) and (min-height: 680px) {
   .project-stack {
     --tab-w: min(184px, calc((100% - 56px - (var(--count) - 1) * var(--tab-gap)) / var(--count)));
     gap: 0;
@@ -709,11 +710,6 @@ html[data-nav-theme="dark"] .nav-shell[data-scrolled] {
     max-width: none;
     padding-inline: 10px;
   }
-  .project-stack-card {
-    min-height: min(420px, calc(100svh - var(--stack-top) - var(--tab-h) - 40px));
-  }
-}
-@media (min-width: 1024px) and (min-height: 680px) {
   .project-stack-card {
     min-height: min(560px, calc(100svh - var(--stack-top) - var(--tab-h) - 40px));
   }
