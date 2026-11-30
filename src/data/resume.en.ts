@@ -5,9 +5,9 @@ export const resumeEn: Resume = {
   title: "Front-End Developer",
   location: "Tehran, Iran",
   intro:
-    "I turn Figma designs into fast, responsive, user-focused websites, and use AI tools to take them to launch faster without cutting corners.",
+    "I turn Figma designs into fast, responsive, user-focused websites, using AI tools to bring them to launch faster and with greater precision.",
   summary:
-    "Front-End Developer with 5+ years of experience designing and building modern, responsive, user-focused websites. Contributed to 25+ corporate and international projects for clients in the US, Canada, Italy and Turkey. I enjoy working in teams, keep learning, and use AI tools to ship faster without compromising quality.",
+    "Front-End Developer with over five years of experience developing modern, responsive, user-focused websites, and a contributor to more than 25 corporate and international projects for clients in the US, Canada, Italy and Turkey. I value teamwork and continuous learning, and I use AI tools to accelerate development without compromising quality.",
   socials: {
     github: { label: "GitHub", href: "https://github.com/HMP1989" },
     // TODO: add LinkedIn profile URL, e.g. { label: "LinkedIn", href: "https://www.linkedin.com/in/..." }
@@ -53,7 +53,7 @@ export const resumeEn: Resume = {
       highlights: [
         "Built reusable React components and implemented websites with React, Next.js and WordPress from Figma and Adobe XD designs.",
         "Developed responsive WordPress themes and custom templates with HTML, CSS and JavaScript based on client business needs.",
-        "Worked with the UI/UX team to improve usability and interface quality.",
+        "Worked closely with the UI/UX team to improve usability and interface quality.",
       ],
       visible: true,
     },
@@ -64,9 +64,9 @@ export const resumeEn: Resume = {
       location: "Tehran",
       period: "Jun 2020 – Apr 2021",
       highlights: [
-        "Started as an intern for 3 months, then joined as a Junior Front-End Developer.",
+        "Started with a three-month internship and then continued as a Junior Front-End Developer.",
         "Built and optimized website interfaces with HTML, CSS and JavaScript.",
-        "Collaborated closely with UI/UX designers; wrote clean, documented, maintainable code.",
+        "Collaborated closely with UI/UX designers and wrote clean, well-documented, maintainable code.",
       ],
       visible: true,
     },
@@ -634,7 +634,7 @@ export const resumeEn: Resume = {
     },
   ],
   builtWith: {
-    text: "Designed and directed by me, implemented with Claude Code (AI), then reviewed, refined and tested by me.",
+    text: "I designed and directed this project; it was implemented with Claude Code (AI), and I personally reviewed, refined and tested the final result.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
   },
 };
