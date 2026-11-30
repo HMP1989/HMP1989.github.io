@@ -26,13 +26,13 @@ function currentSectionId(): string | null {
 export function LangSwitch({ target, label, ariaLabel, className, onNavigate }: LangSwitchProps) {
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
     const id = currentSectionId();
-    if (id && id !== "top") event.currentTarget.href = `/${target}#${id}`;
+    if (id && id !== "top") event.currentTarget.href = `/${target}/#${id}`;
     onNavigate?.();
   };
 
   return (
     <a
-      href={`/${target}`}
+      href={`/${target}/`}
       hrefLang={target}
       lang={target}
       // The accessible name starts with the visible label (WCAG 2.5.3).

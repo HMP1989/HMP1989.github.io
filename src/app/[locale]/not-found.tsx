@@ -23,10 +23,10 @@ export default function NotFound() {
           </span>
         </h1>
         <p className="mt-8 flex justify-center gap-6 text-[15px] font-medium text-brand">
-          <Link href="/en" className="link-underline" lang="en" dir="ltr">
+          <Link href="/en/" className="link-underline" lang="en" dir="ltr">
             {uiEn.notFound.home}
           </Link>
-          <Link href="/fa" className="link-underline" lang="fa" dir="rtl">
+          <Link href="/fa/" className="link-underline" lang="fa" dir="rtl">
             {uiFa.notFound.home}
           </Link>
         </p>
