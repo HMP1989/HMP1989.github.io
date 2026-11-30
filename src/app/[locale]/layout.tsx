@@ -42,6 +42,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const { ui, resume } = getContent(locale);
+  // Static PNG (with a file extension) so GitHub Pages serves it as image/png.
+  const ogImage = { url: "/og.png", width: 1200, height: 630, alt: `${resume.name} — ${resume.title}` };
 
   return {
     metadataBase: new URL(siteUrl),
@@ -61,11 +63,13 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
       siteName: resume.name,
       locale: ogLocale[locale],
       alternateLocale: ogLocale[otherLocale(locale)],
+      images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
       title: ui.meta.title,
       description: ui.meta.description,
+      images: [ogImage],
     },
     icons: { icon: { url: "/logo/hmp-logo.svg", type: "image/svg+xml" } },
     formatDetection: { telephone: false, email: false, address: false },
