@@ -340,6 +340,41 @@ export const resumeFa: Resume = {
         "وب‌سایت حقوقی گروه وکلای میثاق با تمرکز بر قراردادها. کار را از طراحی شروع کردم و آن را بدون هیچ صفحه‌سازی و تماماً با کدنویسی به قالبی اختصاصی تبدیل کردم تا بهترین عملکرد را داشته باشد.",
     },
     {
+      id: "list-of-books",
+      screens: { desktop: "/projects/list-of-books-desktop.jpg", mobile: "/projects/list-of-books-mobile.jpg" },
+      name: "List of Books",
+      kind: "app",
+      via: "پروژه‌ی تمرینی",
+      year: 2025,
+      practice: true,
+      tech: [
+        "React",
+        "Vite",
+        "JavaScript",
+        "React Bootstrap",
+        "React Toastify",
+        "uuid",
+        "HTML",
+        "CSS",
+      ],
+      description:
+        "اپلیکیشن واکنش‌گرای React (ساخته‌شده با Vite) برای مدیریت فهرست کتاب‌ها، با استفاده از React Bootstrap، react-toastify و uuid و ذخیره‌ی داده‌ها در localStorage.",
+      url: "https://hmp1989.github.io/list-of-books/",
+    },
+    {
+      id: "todolist",
+      screens: { desktop: "/projects/todolist-desktop.jpg", mobile: "/projects/todolist-mobile.jpg" },
+      name: "To-Do List",
+      kind: "app",
+      via: "پروژه‌ی تمرینی",
+      year: 2025,
+      practice: true,
+      tech: ["React", "Vite", "JavaScript", "Tailwind CSS", "uuid", "HTML", "CSS"],
+      description:
+        "اپلیکیشن ساده و واکنش‌گرای مدیریت کارها (To-Do) ساخته‌شده با React (Vite) و Tailwind CSS.",
+      url: "https://hmp1989.github.io/todolist/",
+    },
+    {
       // TODO: country, url
       id: "rw-navigator",
       screens: { desktop: "/projects/rw-navigator-desktop.jpg", mobile: "/projects/rw-navigator-mobile.jpg" },

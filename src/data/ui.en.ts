@@ -54,6 +54,7 @@ export const uiEn: UiText = {
       panel: "User panel",
       "website-panel": "Website & panel",
       theme: "WordPress theme",
+      app: "Web app",
     },
   },
   notFound: { title: "Page not found", home: "Home" },

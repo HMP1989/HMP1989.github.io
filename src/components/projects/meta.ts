@@ -11,12 +11,16 @@ const stackRank = (project: Project) => {
 };
 
 /**
- * Order for the all-projects list: projects with a live link first, the rest
- * after. Within each group React projects lead and WordPress ones come last,
- * then newest first (no year goes last); ties keep their data order.
+ * Order for the all-projects list: client projects with a live link first,
+ * then practice projects, then the rest. Within each group React projects
+ * lead and WordPress ones come last, then newest first (no year goes last);
+ * ties keep their data order.
  */
+/** 0 = client work with a link, 1 = practice project, 2 = no link. */
+const linkRank = (project: Project) => (project.practice ? 1 : project.url ? 0 : 2);
+
 export const byLinkThenStack = (a: Project, b: Project) =>
-  Number(Boolean(b.url)) - Number(Boolean(a.url)) ||
+  linkRank(a) - linkRank(b) ||
   stackRank(a) - stackRank(b) ||
   (b.year ?? 0) - (a.year ?? 0);
 

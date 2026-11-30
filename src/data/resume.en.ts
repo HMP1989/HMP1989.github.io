@@ -340,6 +340,41 @@ export const resumeEn: Resume = {
         "A legal website for the Misagh law group, focused on contracts. I started from the design and turned it into a custom theme, hand-coded without any page builder for the best performance.",
     },
     {
+      id: "list-of-books",
+      screens: { desktop: "/projects/list-of-books-desktop.jpg", mobile: "/projects/list-of-books-mobile.jpg" },
+      name: "List of Books",
+      kind: "app",
+      via: "Practice project",
+      year: 2025,
+      practice: true,
+      tech: [
+        "React",
+        "Vite",
+        "JavaScript",
+        "React Bootstrap",
+        "React Toastify",
+        "uuid",
+        "HTML",
+        "CSS",
+      ],
+      description:
+        "A responsive React app (built with Vite) for managing a list of books, using React Bootstrap, react-toastify and uuid, with data persistence via localStorage.",
+      url: "https://hmp1989.github.io/list-of-books/",
+    },
+    {
+      id: "todolist",
+      screens: { desktop: "/projects/todolist-desktop.jpg", mobile: "/projects/todolist-mobile.jpg" },
+      name: "To-Do List",
+      kind: "app",
+      via: "Practice project",
+      year: 2025,
+      practice: true,
+      tech: ["React", "Vite", "JavaScript", "Tailwind CSS", "uuid", "HTML", "CSS"],
+      description:
+        "A simple and responsive to-do app built with React (Vite) and Tailwind CSS.",
+      url: "https://hmp1989.github.io/todolist/",
+    },
+    {
       // TODO: country, url
       id: "rw-navigator",
       screens: { desktop: "/projects/rw-navigator-desktop.jpg", mobile: "/projects/rw-navigator-mobile.jpg" },

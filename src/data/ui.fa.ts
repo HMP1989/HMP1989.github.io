@@ -54,6 +54,7 @@ export const uiFa: UiText = {
       panel: "پنل کاربری",
       "website-panel": "وب‌سایت و پنل",
       theme: "قالب وردپرس",
+      app: "وب‌اپلیکیشن",
     },
   },
   notFound: { title: "صفحه پیدا نشد", home: "خانه" },

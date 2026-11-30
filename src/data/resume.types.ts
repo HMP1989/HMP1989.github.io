@@ -51,7 +51,7 @@ export type ProjectScreens = {
 };
 
 /** What was built: a public website, a user panel, both, or a WordPress theme. */
-export type ProjectKind = "website" | "panel" | "website-panel" | "theme";
+export type ProjectKind = "website" | "panel" | "website-panel" | "theme" | "app";
 
 export type Project = {
   id: string;
@@ -68,6 +68,8 @@ export type Project = {
   url?: string;
   /** Shown as a stacked card in the Projects section (max. 6, needs a working url). */
   featured?: boolean;
+  /** A personal practice project: listed after the client work that has a link. */
+  practice?: boolean;
   /** Screenshots for the featured card. Without them the frames show an empty glass mockup. */
   screens?: ProjectScreens;
 };
