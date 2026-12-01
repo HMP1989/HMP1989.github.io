@@ -425,9 +425,8 @@ export const resumeFa: Resume = {
       url: "https://www.insanustu.co/",
     },
     {
-      // limancare.com is now a later rebuild (Next.js, hair-transplant quotes) by others; screenshots are from the design archive of this version.
       id: "limancare",
-      screens: { desktop: "/projects/limancare-desktop-v2.webp", mobile: "/projects/limancare-mobile-v2.webp" },
+      screens: { desktop: "/projects/limancare-desktop.webp", mobile: "/projects/limancare-mobile.webp" },
       name: "Limancare",
       kind: "website",
       via: "Insanustu",
@@ -436,6 +435,7 @@ export const resumeFa: Resume = {
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
         "پلتفرمی هوشمند که بیماران را به پزشکان و کلینیک‌ها وصل می‌کند تا متخصصان باتجربه را پیدا کنند و به‌آسانی نوبت بگیرند.",
+      url: "https://limancare.com/",
     },
     {
       // TODO: url; via (Chatr Nili or Twelfthdream?)
