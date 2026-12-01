@@ -75,9 +75,9 @@ export const resumeEn: Resume = {
       via: "Chatr Nili",
       country: "Iran",
       year: 2025,
-      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "React", "Django"],
+      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "Django"],
       description:
-        "A website for Derakht Danesh school that brings its preschool, girls’ primary and boys’ primary sections together. Its clean, modern custom theme introduces the school’s services and learning environment, and a smart pre-registration form lets parents follow their application’s status. I helped build it as part of the team.",
+        "A website for Derakht Danesh school that brings its preschool, girls’ primary and boys’ primary sections together. Its clean, modern custom theme introduces the school’s services and learning environment, and a smart pre-registration form lets parents follow their application’s status. I worked on its website.",
       url: "https://derakhtdanesh.com/",
     },
     {
@@ -104,7 +104,7 @@ export const resumeEn: Resume = {
       country: "Canada",
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "React", "Redux", "Ant Design"],
       description:
-        "Qinvest is an investment platform in Canada; my part covered its landing page and the interactive sections of the web app.",
+        "Qinvest is an investment platform in Canada; my part covered its landing page and the interactive sections of the web app. I worked on it as part of the development team.",
       url: "https://app.qinvest.biz/",
     },
     {
@@ -117,7 +117,7 @@ export const resumeEn: Resume = {
       country: "Italy",
       tech: ["HTML", "CSS", "JavaScript", "React"],
       description:
-        "euExpress is an air-freight company in Italy; my part covered its responsive landing page and the interactive sections of the web app.",
+        "euExpress is an air-freight company in Italy; my part covered its responsive landing page and the interactive sections of the web app. I contributed to it as part of the team.",
       url: "https://www.euexpress.it/",
     },
     {
