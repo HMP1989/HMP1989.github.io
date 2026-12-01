@@ -25,9 +25,14 @@ export function ProjectVisual({ project, alt }: ProjectVisualProps) {
   const screens = project.screens;
 
   return (
-    <div aria-hidden={screens ? undefined : true} className="relative h-full min-h-[320px] select-none text-brand">
-      {/* Browser window */}
-      <div dir="ltr" className="glass absolute inset-x-0 top-0 rounded-2xl p-4 shadow-[0_30px_60px_-34px_rgba(13,11,26,0.45)]">
+    <div
+      aria-hidden={screens ? undefined : true}
+      className="relative select-none text-brand lg:h-full lg:min-h-[320px]"
+    >
+      {/* Browser window. Below lg it sits in the flow, so the box grows with
+          the screenshot instead of overflowing a fixed height; from lg it is
+          laid over the card's right column. */}
+      <div dir="ltr" className="glass relative rounded-2xl p-4 lg:absolute lg:inset-x-0 lg:top-0 shadow-[0_30px_60px_-34px_rgba(13,11,26,0.45)]">
         <div aria-hidden="true" className="flex items-center gap-1.5">
           <span className="size-2.5 rounded-full bg-current/30" />
           <span className="size-2.5 rounded-full bg-current/20" />
