@@ -72,8 +72,6 @@ export type Resume = {
   summary: string;
   socials: {
     github: Link;
-    /** `null` until a profile URL is provided. */
-    linkedin: Link | null;
   };
   skills: SkillGroup[];
   experience: Experience[];

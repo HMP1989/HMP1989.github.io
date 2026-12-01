@@ -10,8 +10,6 @@ export const resumeEn: Resume = {
     "Front-End Developer with over five years of experience developing modern, responsive, user-focused websites, and a contributor to more than 25 corporate and international projects for clients in the US, Canada, Italy and Turkey. I value teamwork and continuous learning, and I use AI tools to accelerate development without compromising quality.",
   socials: {
     github: { label: "GitHub", href: "https://github.com/HMP1989" },
-    // TODO: add LinkedIn profile URL, e.g. { label: "LinkedIn", href: "https://www.linkedin.com/in/..." }
-    linkedin: null,
   },
   skills: [
     {

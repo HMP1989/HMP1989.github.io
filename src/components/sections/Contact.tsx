@@ -2,7 +2,7 @@ import { ContactForm } from "@/components/contact/ContactForm";
 import { SectionLight } from "@/components/decor/SectionLight";
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
-import { GitHubIcon, LinkedInIcon } from "@/components/ui/icons";
+import { GitHubIcon } from "@/components/ui/icons";
 import { Logo } from "@/components/ui/Logo";
 import type { Resume } from "@/data/resume.types";
 import type { UiText } from "@/data/ui.types";
@@ -10,12 +10,7 @@ import type { UiText } from "@/data/ui.types";
 type ContactProps = { resume: Resume; ui: UiText; year: string };
 
 export function Contact({ resume, ui, year }: ContactProps) {
-  const socials = [
-    { ...resume.socials.github, icon: <GitHubIcon className="size-4" /> },
-    ...(resume.socials.linkedin
-      ? [{ ...resume.socials.linkedin, icon: <LinkedInIcon className="size-4" /> }]
-      : []),
-  ];
+  const socials = [{ ...resume.socials.github, icon: <GitHubIcon className="size-4" /> }];
 
   return (
     <footer
