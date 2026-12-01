@@ -7,8 +7,8 @@ type ReadyState = { ready: boolean; setReady: (value: boolean) => void };
 
 const ReadyContext = createContext<ReadyState>({ ready: true, setReady: () => {} });
 
-/** Hero animations start even if the loader never reports back. */
-const FALLBACK_MS = 1500;
+/** Hero animations start even if the loader never reports back (matches the CSS loader failsafe). */
+const FALLBACK_MS = 4600;
 
 const isVisible = () => typeof document === "undefined" || document.visibilityState === "visible";
 

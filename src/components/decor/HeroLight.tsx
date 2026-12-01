@@ -1,19 +1,27 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, useTransform } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { useReady } from "@/components/motion/ReadyProvider";
 import { EASE } from "@/components/motion/tokens";
-import { HANDOFF, HERO_MARK_ATTR } from "@/components/motion/handoff";
+import {
+  HANDOFF,
+  HERO_MARK_ATTR,
+  flight,
+  handoffTime,
+  logoOpacityAt,
+  markIntro,
+  travelAt,
+} from "@/components/motion/handoff";
 import { LOGO_PATH, LOGO_RING_PATH, LOGO_RING_WIDTH, LOGO_VIEWBOX } from "@/components/ui/logo-path";
 
 /**
  * Hero background, two layers on top of SectionLight:
  *
- * 1. The whole logo as a huge, very faint watermark behind the headline. The
- *    loader's own logo grows and fades into exactly this spot (see Loader),
- *    and the watermark takes over the moment it lands. Then a point of light
- *    starts travelling along the ring.
+ * 1. The whole logo as a huge, very faint watermark behind the headline. It
+ *    takes over from the loader's logo mid-flight, at the same size, place
+ *    and opacity, and finishes the flight itself behind the text (see
+ *    handoff.ts). Then a point of light starts travelling along the ring.
  * 2. A lamp behind the curtain: a soft glow that lazily follows the pointer
  *    (desktop with a mouse only; it stays put for touch and reduced motion).
  *
@@ -42,9 +50,20 @@ const FOLLOW = 0.06;
 export function HeroLight() {
   const { ready } = useReady();
   const reduce = useReducedMotion();
-  // On repeat visits there is no loader to hand over from: just fade in.
-  const handoff = ready && !reduce && document.documentElement.dataset.loader !== "skip";
-  const landAt = handoff ? HANDOFF.duration : 0;
+  // `ready` fires at HANDOFF.textAt during a flight; the logo lands a little later.
+  const landAt = ready && flight.from ? (1 - HANDOFF.textAt) * HANDOFF.duration : 0;
+
+  // Same clock as the loader logo: hidden until the swap, then it carries on
+  // from exactly where the loader logo was.
+  const x = useTransform(handoffTime, (t) => backFrom("cx", t));
+  const y = useTransform(handoffTime, (t) => backFrom("cy", t));
+  const scale = useTransform(handoffTime, (t) => {
+    const { from, to } = flight;
+    return from && to ? from.width / to.width + (1 - from.width / to.width) * travelAt(t) : 1;
+  });
+  const opacity = useTransform([handoffTime, markIntro], ([t, intro]: number[]) =>
+    t >= HANDOFF.swapAt ? logoOpacityAt(t) * intro : 0,
+  );
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
@@ -65,16 +84,6 @@ export function HeroLight() {
               <path key={width} d={LOGO_RING_PATH} stroke={`rgba(255,255,255,${alpha})`} strokeWidth={width} />
             ))}
           </motion.g>
-          {/* The logo itself, as in the loader but very faint. With a loader it
-              appears the instant the loader's logo lands on it. */}
-          <motion.g
-            initial={reduce ? false : { opacity: 0 }}
-            animate={ready || reduce ? { opacity: HANDOFF.markOpacity } : undefined}
-            transition={handoff ? { duration: 0.05, delay: landAt - 0.05 } : { duration: 1.2, ease: EASE }}
-          >
-            <path d={LOGO_PATH} fill="#4829aa" fillRule="evenodd" />
-            <path d={LOGO_RING_PATH} stroke="#4829aa" strokeWidth={LOGO_RING_WIDTH} />
-          </motion.g>
           {/* A point of light travelling along the ring, soft halo first.
               It fades in only after the logo has finished growing. */}
           <motion.g
@@ -94,9 +103,27 @@ export function HeroLight() {
             ))}
           </motion.g>
         </svg>
+        {/* The logo itself, as in the loader but very faint. Its own layer so
+            it can carry the flight transform without moving the glow. */}
+        <motion.svg
+          viewBox={LOGO_VIEWBOX}
+          className="absolute inset-0 size-full overflow-visible"
+          fill="none"
+          strokeLinecap="round"
+          style={{ x, y, scale, opacity }}
+        >
+          <path d={LOGO_PATH} fill="#4829aa" fillRule="evenodd" />
+          <path d={LOGO_RING_PATH} stroke="#4829aa" strokeWidth={LOGO_RING_WIDTH} />
+        </motion.svg>
       </div>
     </div>
   );
+}
+
+/** Offset of the watermark back towards the loader logo, along one axis, at clock `t`. */
+function backFrom(axis: "cx" | "cy", t: number) {
+  const { from, to } = flight;
+  return from && to ? (from[axis] - to[axis]) * (1 - travelAt(t)) : 0;
 }
 
 /** Soft glow that eases towards the pointer while the hero is on screen. */
