@@ -1,7 +1,8 @@
 import Image from "next/image";
 import type { Project } from "@/data/resume.types";
+import type { ScreenAltLabels } from "./meta";
 
-type ProjectVisualProps = { project: Project };
+type ProjectVisualProps = { project: Project; alt: ScreenAltLabels };
 
 const hostOf = (url?: string) => {
   if (!url) return "";
@@ -16,17 +17,18 @@ const hostOf = (url?: string) => {
  * Right-hand visual of a featured project card: a glass browser window with a
  * phone in front of it. With screenshots (`project.screens`) the frames show
  * the live site on desktop and mobile; without them, an empty glass mockup.
- * Decorative: the card's own text already names and describes the project.
+ * The screenshots carry alt text; the frames around them (and the whole
+ * mockup when there are no screenshots) are hidden from assistive tech.
  */
-export function ProjectVisual({ project }: ProjectVisualProps) {
+export function ProjectVisual({ project, alt }: ProjectVisualProps) {
   const host = hostOf(project.url);
   const screens = project.screens;
 
   return (
-    <div aria-hidden="true" className="relative h-full min-h-[320px] select-none text-brand">
+    <div aria-hidden={screens ? undefined : true} className="relative h-full min-h-[320px] select-none text-brand">
       {/* Browser window */}
       <div dir="ltr" className="glass absolute inset-x-0 top-0 rounded-2xl p-4 shadow-[0_30px_60px_-34px_rgba(13,11,26,0.45)]">
-        <div className="flex items-center gap-1.5">
+        <div aria-hidden="true" className="flex items-center gap-1.5">
           <span className="size-2.5 rounded-full bg-current/30" />
           <span className="size-2.5 rounded-full bg-current/20" />
           <span className="size-2.5 rounded-full bg-current/12" />
@@ -41,7 +43,7 @@ export function ProjectVisual({ project }: ProjectVisualProps) {
           >
             <Image
               src={screens.desktop}
-              alt=""
+              alt={alt.desktop}
               fill
               sizes="(min-width: 1024px) 560px, 90vw"
               className="object-cover object-top"
@@ -72,12 +74,12 @@ export function ProjectVisual({ project }: ProjectVisualProps) {
           desktop screenshot behind it. Skipped when only a desktop shot exists. */}
       {(!screens || screens.mobile) && (
         <div dir="ltr" className="phone-frame absolute end-[6%] -bottom-6 w-[30%] min-w-[110px] rounded-[26px] p-2.5">
-          <span className="mx-auto block h-1.5 w-10 rounded-full bg-current/20" />
+          <span aria-hidden="true" className="mx-auto block h-1.5 w-10 rounded-full bg-current/20" />
           {screens?.mobile ? (
             <div className="relative mt-2.5 aspect-[390/700] overflow-hidden rounded-[18px] bg-white">
               <Image
                 src={screens.mobile}
-                alt=""
+                alt={alt.mobile}
                 fill
                 sizes="(min-width: 1024px) 180px, 32vw"
                 className="object-cover object-top"
@@ -102,13 +104,13 @@ export function ProjectVisual({ project }: ProjectVisualProps) {
  * Small desktop + phone preview for the all-projects list. Projects without
  * screenshots get the same frames with a soft placeholder inside.
  */
-export function ProjectThumb({ project }: ProjectVisualProps) {
+export function ProjectThumb({ project, alt }: ProjectVisualProps) {
   const screens = project.screens;
   const showPhone = !screens || Boolean(screens.mobile);
   return (
-    <div aria-hidden="true" dir="ltr" className={`relative select-none text-brand ${showPhone ? "pe-[14%] pb-3" : ""}`}>
+    <div aria-hidden={screens ? undefined : true} dir="ltr" className={`relative select-none text-brand ${showPhone ? "pe-[14%] pb-3" : ""}`}>
       <div className="glass rounded-xl p-1.5">
-        <div className="mb-1.5 flex gap-1 ps-1">
+        <div aria-hidden="true" className="mb-1.5 flex gap-1 ps-1">
           <span className="size-1.5 rounded-full bg-current/30" />
           <span className="size-1.5 rounded-full bg-current/20" />
           <span className="size-1.5 rounded-full bg-current/12" />
@@ -118,7 +120,7 @@ export function ProjectThumb({ project }: ProjectVisualProps) {
           style={screens?.desktopAspect ? { aspectRatio: screens.desktopAspect } : undefined}
         >
           {screens && (
-            <Image src={screens.desktop} alt="" fill sizes="240px" className="object-cover object-top" />
+            <Image src={screens.desktop} alt={alt.desktop} fill sizes="240px" className="object-cover object-top" />
           )}
         </div>
       </div>
@@ -126,7 +128,7 @@ export function ProjectThumb({ project }: ProjectVisualProps) {
         <div className="phone-frame absolute end-0 bottom-0 w-[30%] rounded-[12px] p-1">
           <div className="relative aspect-[390/700] overflow-hidden rounded-[9px] bg-current/10">
             {screens?.mobile && (
-              <Image src={screens.mobile} alt="" fill sizes="80px" className="object-cover object-top" />
+              <Image src={screens.mobile} alt={alt.mobile} fill sizes="80px" className="object-cover object-top" />
             )}
           </div>
         </div>

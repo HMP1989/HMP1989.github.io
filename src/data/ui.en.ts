@@ -78,6 +78,10 @@ export const uiEn: UiText = {
       theme: "WordPress theme",
       app: "Web app",
     },
+    screenAlt: {
+      desktop: "Desktop view of the {name} website",
+      mobile: "Mobile view of the {name} website",
+    },
   },
   notFound: { title: "Page not found", home: "Back to the home page" },
 };

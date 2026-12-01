@@ -6,7 +6,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
 import { ArrowUpRightIcon } from "@/components/ui/icons";
 import type { Project } from "@/data/resume.types";
-import { projectMeta, type KindLabels } from "./meta";
+import { projectMeta, screenAlts, type KindLabels, type ScreenAltLabels } from "./meta";
 import { ProjectVisual } from "./ProjectVisual";
 
 /** Card backgrounds: one soft lilac scale, each step a little deeper. */
@@ -15,7 +15,7 @@ const BACKGROUNDS = ["#f8f6fe", "#f0ecfd", "#e8e2fc", "#e0d8fb", "#d8cefa", "#d0
 /** Must match the media query that enables sticky stacking in globals.css. */
 const STACK_QUERY = "(min-width: 1024px) and (min-height: 680px)";
 
-type Labels = { visit: string; newTab: string; kinds: KindLabels };
+type Labels = { visit: string; newTab: string; kinds: KindLabels; screenAlt: ScreenAltLabels };
 type ProjectStackProps = { projects: Project[]; labels: Labels };
 
 function useMatches(query: string) {
@@ -125,7 +125,7 @@ function StackCard({ project, index, total, meta, labels, progress, animate }: S
 
         {/* On small screens the frames only show when there are screenshots. */}
         <div className={project.screens ? "mt-2 pb-6 lg:mt-0 lg:pb-0" : "hidden lg:block"}>
-          <ProjectVisual project={project} />
+          <ProjectVisual project={project} alt={screenAlts(project, labels.screenAlt)} />
         </div>
       </motion.article>
     </li>

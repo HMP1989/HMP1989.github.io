@@ -87,6 +87,8 @@ export type UiText = {
     close: string;
     /** Labels for each ProjectKind. */
     kinds: Record<ProjectKind, string>;
+    /** Alt text for project screenshots; `{name}` is replaced by the project name. */
+    screenAlt: { desktop: string; mobile: string };
   };
   notFound: {
     title: string;

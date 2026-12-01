@@ -1,6 +1,13 @@
 import type { Project, ProjectKind } from "@/data/resume.types";
 
 export type KindLabels = Record<ProjectKind, string>;
+export type ScreenAltLabels = { desktop: string; mobile: string };
+
+/** Alt text for a project's desktop and mobile screenshots. */
+export const screenAlts = (project: Project, labels: ScreenAltLabels): ScreenAltLabels => ({
+  desktop: labels.desktop.replace("{name}", project.name),
+  mobile: labels.mobile.replace("{name}", project.name),
+});
 
 /** 0 = built with React (or Next.js), 1 = anything else, 2 = WordPress. */
 const stackRank = (project: Project) => {

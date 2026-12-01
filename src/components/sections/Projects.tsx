@@ -30,7 +30,12 @@ const MODAL_TOP = [
 
 export function Projects({ resume, ui, locale }: ProjectsProps) {
   const featured = resume.projects.filter((p) => p.featured && p.url).slice(0, MAX_FEATURED);
-  const linkLabels = { visit: ui.actions.visit, newTab: ui.a11y.opensInNewTab, kinds: ui.projects.kinds };
+  const linkLabels = {
+    visit: ui.actions.visit,
+    newTab: ui.a11y.opensInNewTab,
+    kinds: ui.projects.kinds,
+    screenAlt: ui.projects.screenAlt,
+  };
 
   return (
     <section

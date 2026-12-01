@@ -78,6 +78,10 @@ export const uiFa: UiText = {
       theme: "قالب وردپرس",
       app: "وب‌اپلیکیشن",
     },
+    screenAlt: {
+      desktop: "نمای دسکتاپ وب‌سایت {name}",
+      mobile: "نمای موبایل وب‌سایت {name}",
+    },
   },
   notFound: { title: "صفحه‌ی موردنظر یافت نشد", home: "بازگشت به صفحه‌ی اصلی" },
 };
