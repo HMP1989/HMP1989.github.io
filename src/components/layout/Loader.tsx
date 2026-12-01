@@ -19,7 +19,7 @@ import {
 } from "@/components/motion/handoff";
 
 /** Mark fades in, then the ring draws around it (see .loader-logo in CSS). */
-const SHOW_MS = 2300;
+const SHOW_MS = 1200;
 const SEEN_KEY = "hmp-loader-seen";
 
 /**

@@ -18,7 +18,7 @@ import { EASE } from "./tokens";
  */
 export const HANDOFF = {
   /** Seconds for the whole flight. */
-  duration: 1.3,
+  duration: 1.2,
   /** Clock value at which the splash is gone and the watermark takes over. */
   swapAt: 0.45,
   /** Clock value at which the logo has reached the watermark opacity. */

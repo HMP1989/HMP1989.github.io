@@ -559,17 +559,17 @@ html[data-nav-theme="dark"] .nav-shell[data-scrolled] {
   }
 }
 .loader-logo {
-  animation: loader-in 0.4s var(--ease-soft) both;
+  animation: loader-in 0.3s var(--ease-soft) both;
 }
 /* First the letters and butterfly appear, then the ring draws around them. */
 .loader-logo .logo-mark {
   transform-box: fill-box;
   transform-origin: center;
-  animation: loader-mark 0.7s var(--ease-soft) both;
+  animation: loader-mark 0.5s var(--ease-soft) both;
 }
-/* The butterfly in the loader logo beats its wings, a little quicker than the
-   small card butterflies so a full beat fits in the splash; it stops on exit
-   (see settleWings in Loader). Pivot: the body line, at (1235, 502). */
+/* The butterfly in the loader logo closes its wings once during the short
+   splash; on exit settleWings (Loader) eases them back open before the
+   watermark takes over. Pivot: the body line, at (1235, 502). */
 @keyframes logo-wings {
   0%,
   100% {
@@ -582,17 +582,17 @@ html[data-nav-theme="dark"] .nav-shell[data-scrolled] {
 .logo-wings {
   transform-box: view-box;
   transform-origin: 1235px 502px;
-  animation: logo-wings 2.2s ease-in-out 0.4s infinite;
+  animation: logo-wings 1.6s ease-in-out 0.3s infinite;
 }
 .loader-logo .logo-ring {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: loader-ring 1.3s cubic-bezier(0.65, 0, 0.35, 1) 0.6s forwards;
+  animation: loader-ring 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.3s forwards;
 }
 /* If scripts never run, the splash still fades away on its own (after the
    splash time plus the logo hand-off, so it never cuts that short). */
 .loader-failsafe {
-  animation: loader-failsafe 0.6s ease 4.6s forwards;
+  animation: loader-failsafe 0.6s ease 3.2s forwards;
 }
 
 /* ------------------------------------------------------------------ */
