@@ -47,7 +47,7 @@ export const resumeFa: Resume = {
     {
       id: "chatr-nili",
       role: "توسعه‌دهنده‌ی فرانت‌اند",
-      company: "گستره چترنیلی",
+      company: "چترنیلی",
       location: "تهران",
       period: "اردیبهشت ۱۴۰۰ – آبان ۱۴۰۵",
       highlights: [

@@ -47,7 +47,7 @@ export const resumeEn: Resume = {
     {
       id: "chatr-nili",
       role: "Front-End Developer",
-      company: "Gostareh Chatr Nili",
+      company: "Chatr Nili",
       location: "Tehran",
       period: "May 2021 – Nov 2026",
       highlights: [
