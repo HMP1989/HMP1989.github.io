@@ -454,14 +454,14 @@ export const resumeEn: Resume = {
       // TODO: url
       id: "alon-architecture",
       screens: { desktop: "/projects/alon-architecture-desktop.webp", mobile: "/projects/alon-architecture-mobile.webp" },
-      name: "Alon Architecture",
+      name: "Eleven Architecture",
       kind: "website",
       via: "Freelance",
       country: "Iran",
       year: 2023,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "A web platform where the Alon architecture firm presents its products, courses and services.",
+        "A web platform where the Eleven architecture firm presents its products, courses and services.",
     },
     {
       id: "eghtesad-azad",
