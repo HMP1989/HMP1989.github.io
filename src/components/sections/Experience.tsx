@@ -21,7 +21,7 @@ export function Experience({ resume, ui, locale }: ExperienceProps) {
     <section
       id="experience"
       aria-labelledby="experience-title"
-      className="relative isolate flex min-h-svh items-center py-28 md:py-36"
+      className="relative isolate flex min-h-svh items-center pt-28 pb-12 md:py-36"
     >
       <SectionLight variant="soft" corner="start" />
       <GlassCareer since={FIRST_YEAR} className="absolute end-[7%] top-[34%] hidden xl:block" />

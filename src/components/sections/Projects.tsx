@@ -41,7 +41,7 @@ export function Projects({ resume, ui, locale }: ProjectsProps) {
     <section
       id="projects"
       aria-labelledby="projects-title"
-      className="relative isolate py-[clamp(96px,14vh,160px)]"
+      className="relative isolate pt-12 pb-[clamp(96px,14vh,160px)] md:pt-[clamp(96px,14vh,160px)]"
     >
       <SectionLight variant="soft" corner="end" flip />
       <GlassTree
