@@ -28,7 +28,7 @@ export const uiEn: UiText = {
     contactMe: "Contact me",
     visit: "Visit site",
   },
-  hero: { scroll: "Scroll" },
+  hero: { scroll: "Scroll", available: "Open to new opportunities" },
   sections: {
     about: "About me",
     education: "Education",
@@ -37,6 +37,7 @@ export const uiEn: UiText = {
     projects: "Selected projects",
   },
   contact: {
+    availability: "Available for full-time, part-time and project-based work.",
     elsewhere: "Professional profiles",
     form: {
       title: "I would be glad to hear from you",

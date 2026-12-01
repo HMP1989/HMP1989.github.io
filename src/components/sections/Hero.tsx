@@ -31,7 +31,14 @@ export function Hero({ resume, ui, cv }: HeroProps) {
           <p className="type-body text-[clamp(15px,1.2vw,18px)]">{resume.intro}</p>
         </Reveal>
 
-        <Reveal onReady delay={0.45} className="mt-10 flex flex-wrap items-center justify-center gap-3">
+        <Reveal onReady delay={0.45} className="mt-7 flex justify-center">
+          <p className="glass inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 text-[13px] font-medium text-ink/75">
+            <span aria-hidden="true" className="availability-dot" />
+            {ui.hero.available}
+          </p>
+        </Reveal>
+
+        <Reveal onReady delay={0.55} className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <ButtonLink href="#contact">{ui.actions.contactMe}</ButtonLink>
           <CvButton cv={cv} label={ui.actions.downloadCv} />
         </Reveal>

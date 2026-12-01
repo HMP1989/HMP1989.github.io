@@ -28,6 +28,7 @@ export function Contact({ resume, ui, year }: ContactProps) {
               <h2 id="contact-title" className="text-[clamp(24px,2.4vw,32px)] font-bold">
                 {ui.contact.form.title}
               </h2>
+              <p className="mt-3 text-[14px] font-medium text-brand">{ui.contact.availability}</p>
               <p className="type-body mt-2 mb-7">{ui.contact.form.intro}</p>
               <ContactForm t={ui.contact.form} />
             </div>

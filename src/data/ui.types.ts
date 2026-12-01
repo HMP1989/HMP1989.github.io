@@ -35,6 +35,8 @@ export type UiText = {
   };
   hero: {
     scroll: string;
+    /** Small badge under the intro paragraph. */
+    available: string;
   };
   sections: {
     about: string;
@@ -44,6 +46,8 @@ export type UiText = {
     projects: string;
   };
   contact: {
+    /** Line under the contact form title about the kinds of work wanted. */
+    availability: string;
     elsewhere: string;
     form: {
       title: string;

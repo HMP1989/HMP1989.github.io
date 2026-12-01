@@ -414,6 +414,38 @@ textarea.form-field {
   animation: float-soft 2.8s ease-in-out infinite;
 }
 
+/* "Open to new opportunities": a small green dot with a slow, soft pulse
+   ring. The ring rests invisible, so reduced motion shows a still dot. */
+.availability-dot {
+  position: relative;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #2fb36d;
+  box-shadow: 0 0 0 2px rgba(47, 179, 109, 0.16);
+}
+.availability-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #2fb36d;
+  opacity: 0;
+  animation: availability-pulse 2.8s ease-in-out infinite;
+}
+@keyframes availability-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  70%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
 /* Loader is skipped when the visitor already saw it this session
    (flag set by an inline script before first paint). */
 html[data-loader="skip"] [data-loader-overlay] {
@@ -452,7 +484,8 @@ html[data-loader="skip"] [data-loader-overlay] {
     display: none;
   }
   .butterfly-flap,
-  .logo-wings {
+  .logo-wings,
+  .availability-dot::after {
     animation: none !important;
   }
 }
