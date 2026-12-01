@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/ui/Logo";
 import { DownloadIcon, MailIcon } from "@/components/ui/icons";
+import { setPageScrollLocked } from "@/components/motion/SmoothScroll";
 import { EASE } from "@/components/motion/tokens";
 import { useNavTheme } from "@/hooks/useNavTheme";
 import { useScrolled } from "@/hooks/useScrolled";
@@ -33,6 +34,13 @@ export function Nav({ items, otherLocale, cv, labels }: NavProps) {
   const scrolled = useScrolled();
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
+
+  // The page behind the open menu stays put (and is dimmed, see below).
+  useEffect(() => {
+    if (!open) return;
+    setPageScrollLocked(true);
+    return () => setPageScrollLocked(false);
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -76,6 +84,24 @@ export function Nav({ items, otherLocale, cv, labels }: NavProps) {
   );
 
   return (
+    <>
+      {/* Dims the page behind the open mobile menu; a tap on it closes the menu.
+          Sits under the header (z-50) and over the fixed badge (z-40). */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            key="menu-backdrop"
+            aria-hidden="true"
+            data-menu-backdrop=""
+            className="fixed inset-0 z-[45] bg-ink/45 backdrop-blur-[2px] lg:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4, ease: EASE }}
+            onClick={() => setOpen(false)}
+          />
+        )}
+      </AnimatePresence>
     <header
       data-scrolled={scrolled || undefined}
       className="nav-themed nav-shell fixed inset-x-0 top-0 z-50"
@@ -119,12 +145,16 @@ export function Nav({ items, otherLocale, cv, labels }: NavProps) {
           aria-label={open ? labels.closeMenu : labels.openMenu}
           onClick={() => setOpen((v) => !v)}
         >
-          <span aria-hidden="true" className="relative block h-3 w-5">
+          {/* Three lines; the outer two turn into an X, the middle one fades. */}
+          <span aria-hidden="true" className="relative block h-3.5 w-5">
             <span
-              className={`absolute inset-x-0 top-0 h-px bg-current transition-transform duration-500 ease-soft ${open ? "translate-y-1.5 rotate-45" : ""}`}
+              className={`absolute inset-x-0 top-0 h-px bg-current transition-transform duration-500 ease-soft ${open ? "translate-y-[6.5px] rotate-45" : ""}`}
             />
             <span
-              className={`absolute inset-x-0 bottom-0 h-px bg-current transition-transform duration-500 ease-soft ${open ? "-translate-y-1.5 -rotate-45" : ""}`}
+              className={`absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-current transition-opacity duration-300 ease-soft ${open ? "opacity-0" : ""}`}
+            />
+            <span
+              className={`absolute inset-x-0 bottom-0 h-px bg-current transition-transform duration-500 ease-soft ${open ? "-translate-y-[6.5px] -rotate-45" : ""}`}
             />
           </span>
         </button>
@@ -139,7 +169,12 @@ export function Nav({ items, otherLocale, cv, labels }: NavProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.5, ease: EASE }}
-            className="mx-pad mb-4 rounded-3xl border border-ink/8 bg-lilac/95 p-6 text-ink backdrop-blur-xl lg:hidden"
+            className="mx-pad mb-4 rounded-3xl border border-ink/8 bg-lilac p-6 text-ink shadow-[0_24px_60px_-24px_rgba(13,11,26,0.45)] lg:hidden"
+            // Release the scroll lock before Lenis (listening on window) handles
+            // an in-page link, otherwise the jump to the section is ignored.
+            onClickCapture={(event) => {
+              if ((event.target as HTMLElement).closest('a[href^="#"]')) setPageScrollLocked(false);
+            }}
           >
             <nav aria-label={labels.primaryNav}>
               <ul className="flex flex-col gap-1 text-lg font-medium">
@@ -170,5 +205,6 @@ export function Nav({ items, otherLocale, cv, labels }: NavProps) {
         )}
       </AnimatePresence>
     </header>
+    </>
   );
 }
