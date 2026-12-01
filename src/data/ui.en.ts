@@ -54,7 +54,6 @@ export const uiEn: UiText = {
         emailRequired: "Please enter your email address.",
         emailInvalid: "Please enter a valid email address.",
         phoneInvalid: "Please enter a valid phone number.",
-        messageShort: "Please write a message of at least 10 characters.",
       },
       submit: "Send message",
       sending: "Sending…",

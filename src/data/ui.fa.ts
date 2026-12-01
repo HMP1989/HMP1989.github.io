@@ -54,7 +54,6 @@ export const uiFa: UiText = {
         emailRequired: "لطفاً آدرس ایمیل خود را وارد کنید.",
         emailInvalid: "آدرس ایمیل واردشده معتبر نیست.",
         phoneInvalid: "شماره تلفن واردشده معتبر نیست.",
-        messageShort: "لطفاً پیام خود را با دست‌کم ۱۰ کاراکتر بنویسید.",
       },
       submit: "ارسال پیام",
       sending: "در حال ارسال…",

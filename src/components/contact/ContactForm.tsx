@@ -12,7 +12,6 @@ const ENDPOINT = "https://api.web3forms.com/submit";
 /** Public by design: Web3Forms access keys are meant to be used from the browser. */
 const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const MIN_MESSAGE = 10;
 /** Persian (۰-۹) and Arabic-Indic (٠-٩) digits → 0-9, so either can be typed. */
 const latinDigits = (value: string) =>
   value.replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0)).replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660));
@@ -34,12 +33,11 @@ function validate(values: Values, t: Labels): Errors {
   else if (!EMAIL_PATTERN.test(values.email.trim())) errors.email = t.errors.emailInvalid;
   const phone = latinDigits(values.phone.trim());
   if (phone && (!PHONE_PATTERN.test(phone) || phone.replace(/\D/g, "").length < 7)) errors.phone = t.errors.phoneInvalid;
-  if (values.message.trim().length < MIN_MESSAGE) errors.message = t.errors.messageShort;
   return errors;
 }
 
 /**
- * Contact form delivered by Web3Forms. Name, email and message are required;
+ * Contact form delivered by Web3Forms. Only name and email are required;
  * a hidden `botcheck` checkbox catches bots (filled → nothing is sent). After
  * a successful send the form is cleared and a thank-you note fades in.
  */
@@ -117,7 +115,8 @@ export function ContactForm({ t }: { t: Labels }) {
           phone: latinDigits(values.phone.trim()),
           company: values.company.trim(),
           topic: values.subject.trim(),
-          message: values.message.trim(),
+          // An empty message would arrive as a blank email; say so explicitly.
+          message: values.message.trim() || "(No message)",
           botcheck: false,
         }),
       });
@@ -267,12 +266,10 @@ export function ContactForm({ t }: { t: Labels }) {
               name="message"
               multiline
               label={t.message.label}
+              hint={t.optional}
               placeholder={t.message.placeholder}
               value={values.message}
-              error={touched.message ? errors.message : undefined}
               onChange={(v) => update("message", v)}
-              onBlur={() => blur("message")}
-              required
             />
 
             {status === "error" && (

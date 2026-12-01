@@ -63,7 +63,6 @@ export type UiText = {
         emailRequired: string;
         emailInvalid: string;
         phoneInvalid: string;
-        messageShort: string;
       };
       submit: string;
       sending: string;
