@@ -33,16 +33,6 @@ export const resumeEn: Resume = {
   ],
   experience: [
     {
-      // TODO: fill in the current position, then set `visible: true`.
-      id: "current",
-      role: "TODO",
-      company: "TODO",
-      location: "Tehran",
-      period: "TODO – Present",
-      highlights: ["TODO"],
-      visible: false,
-    },
-    {
       id: "chatr-nili",
       role: "Front-End Developer",
       company: "Chatr Nili",
@@ -53,7 +43,6 @@ export const resumeEn: Resume = {
         "Developed responsive WordPress themes and custom templates with HTML, CSS and JavaScript based on client business needs.",
         "Worked closely with the UI/UX team to improve usability and interface quality.",
       ],
-      visible: true,
     },
     {
       id: "simorgh",
@@ -66,7 +55,6 @@ export const resumeEn: Resume = {
         "Built and optimized website interfaces with HTML, CSS and JavaScript.",
         "Collaborated closely with UI/UX designers and wrote clean, well-documented, maintainable code.",
       ],
-      visible: true,
     },
   ],
   education: [

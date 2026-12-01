@@ -19,8 +19,6 @@ export type Experience = {
   /** Display string, already localized (Gregorian for EN, Solar Hijri for FA). */
   period: string;
   highlights: string[];
-  /** Hidden entries are kept in the data but not rendered. */
-  visible: boolean;
 };
 
 export type Education = {

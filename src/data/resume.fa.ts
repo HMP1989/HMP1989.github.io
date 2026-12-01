@@ -33,16 +33,6 @@ export const resumeFa: Resume = {
   ],
   experience: [
     {
-      // TODO: اطلاعات شغل فعلی را وارد کنید و سپس `visible: true` شود.
-      id: "current",
-      role: "TODO",
-      company: "TODO",
-      location: "تهران",
-      period: "TODO – اکنون",
-      highlights: ["TODO"],
-      visible: false,
-    },
-    {
       id: "chatr-nili",
       role: "توسعه‌دهنده‌ی فرانت‌اند",
       company: "چترنیلی",
@@ -53,7 +43,6 @@ export const resumeFa: Resume = {
         "توسعه‌ی قالب‌های واکنش‌گرای WordPress و تمپلیت‌های اختصاصی با HTML، CSS و JavaScript، متناسب با نیازهای کسب‌وکار هر مشتری.",
         "همکاری نزدیک با تیم UI/UX برای بهبود تجربه‌ی کاربری و کیفیت رابط.",
       ],
-      visible: true,
     },
     {
       id: "simorgh",
@@ -66,7 +55,6 @@ export const resumeFa: Resume = {
         "ساخت و بهینه‌سازی رابط وب‌سایت‌ها با HTML، CSS و JavaScript.",
         "همکاری نزدیک با طراحان UI/UX و نگارش کدی تمیز، مستند و قابل‌نگهداری.",
       ],
-      visible: true,
     },
   ],
   education: [

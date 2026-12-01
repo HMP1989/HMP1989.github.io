@@ -15,7 +15,7 @@ const FIRST_YEAR = 2020;
 type ExperienceProps = { resume: Resume; ui: UiText; locale: Locale };
 
 export function Experience({ resume, ui, locale }: ExperienceProps) {
-  const jobs = resume.experience.filter((job) => job.visible);
+  const jobs = resume.experience;
 
   return (
     <section
