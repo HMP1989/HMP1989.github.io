@@ -47,7 +47,7 @@ export const resumeEn: Resume = {
       role: "Front-End Developer",
       company: "Chatr Nili",
       location: "Tehran",
-      period: "May 2021 – Nov 2026",
+      period: "May 2021 – Present",
       highlights: [
         "Built reusable React components and implemented websites with React, Next.js and WordPress from Figma and Adobe XD designs.",
         "Developed responsive WordPress themes and custom templates with HTML, CSS and JavaScript based on client business needs.",

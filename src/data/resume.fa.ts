@@ -47,7 +47,7 @@ export const resumeFa: Resume = {
       role: "توسعه‌دهنده‌ی فرانت‌اند",
       company: "چترنیلی",
       location: "تهران",
-      period: "اردیبهشت ۱۴۰۰ – آبان ۱۴۰۵",
+      period: "اردیبهشت ۱۴۰۰ – تاکنون",
       highlights: [
         "ساخت کامپوننت‌های قابل‌استفاده‌ی مجدد در React و پیاده‌سازی وب‌سایت‌ها با React، Next.js و WordPress بر اساس طراحی‌های Figma و Adobe XD.",
         "توسعه‌ی قالب‌های واکنش‌گرای WordPress و تمپلیت‌های اختصاصی با HTML، CSS و JavaScript، متناسب با نیازهای کسب‌وکار هر مشتری.",
