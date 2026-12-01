@@ -260,16 +260,6 @@ html[data-nav-theme="dark"] {
   }
 }
 
-@keyframes float-soft {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(6px);
-  }
-}
-
 .bokeh {
   position: absolute;
   border-radius: 9999px;
@@ -408,10 +398,6 @@ textarea.form-field {
   opacity: 0.05;
   mix-blend-mode: overlay;
   background-size: 160px 160px;
-}
-
-.animate-float-soft {
-  animation: float-soft 2.8s ease-in-out infinite;
 }
 
 /* "Open to new opportunities": a small green dot with a slow, soft pulse

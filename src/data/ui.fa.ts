@@ -28,7 +28,7 @@ export const uiFa: UiText = {
     contactMe: "تماس با من",
     visit: "مشاهده‌ی سایت",
   },
-  hero: { scroll: "ادامه", available: "آماده‌ی همکاری‌های جدید" },
+  hero: { available: "آماده‌ی همکاری‌های جدید" },
   sections: {
     about: "درباره‌ی من",
     education: "تحصیلات",

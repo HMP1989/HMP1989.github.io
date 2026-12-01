@@ -23,7 +23,7 @@ export function Hero({ resume, ui, cv }: HeroProps) {
 
 
       <Container className="text-center">
-        <h1 id="hero-title" className="type-hero mx-auto max-w-[16ch]">
+        <h1 id="hero-title" className="type-hero mx-auto max-w-[16ch] rtl:max-w-none">
           <MaskLines lines={[resume.name, resume.title]} lineClassName={["", "text-brand"]} />
         </h1>
 
@@ -43,16 +43,6 @@ export function Hero({ resume, ui, cv }: HeroProps) {
           <CvButton cv={cv} label={ui.actions.downloadCv} />
         </Reveal>
       </Container>
-
-      <a
-        href="#about"
-        className="absolute bottom-8 start-1/2 hidden -translate-x-1/2 md:flex flex-col items-center gap-3 text-muted rtl:translate-x-1/2"
-      >
-        <span className="type-eyebrow">{ui.hero.scroll}</span>
-        <span aria-hidden="true" className="relative h-10 w-px overflow-hidden bg-ink/12">
-          <span className="animate-float-soft absolute inset-x-0 top-0 h-4 bg-ink/50" />
-        </span>
-      </a>
     </section>
   );
 }

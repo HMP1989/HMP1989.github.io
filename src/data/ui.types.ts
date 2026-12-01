@@ -34,7 +34,6 @@ export type UiText = {
     visit: string;
   };
   hero: {
-    scroll: string;
     /** Small badge under the intro paragraph. */
     available: string;
   };

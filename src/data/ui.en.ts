@@ -28,7 +28,7 @@ export const uiEn: UiText = {
     contactMe: "Contact me",
     visit: "Visit site",
   },
-  hero: { scroll: "Scroll", available: "Open to new opportunities" },
+  hero: { available: "Open to new opportunities" },
   sections: {
     about: "About me",
     education: "Education",
