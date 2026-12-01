@@ -80,8 +80,8 @@ export const uiEn: UiText = {
       app: "Web app",
     },
     screenAlt: {
-      desktop: "Desktop view of the {name} website",
-      mobile: "Mobile view of the {name} website",
+      desktop: "Desktop screenshot of {name}",
+      mobile: "Mobile screenshot of {name}",
     },
   },
   notFound: { title: "Page not found", home: "Back to the home page" },

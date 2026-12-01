@@ -50,9 +50,19 @@ export function ContactForm({ t }: { t: Labels }) {
   const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
   const [status, setStatus] = useState<Status>("idle");
   const botcheck = useRef<HTMLInputElement>(null);
-  const formRef = useRef<HTMLFormElement>(null);
+  const formRef = useRef<HTMLFormElement | null>(null);
   // Stable callback ref: runs once when the thank-you title mounts, not on every render.
   const focusOnMount = useCallback((el: HTMLElement | null) => el?.focus(), []);
+  // After "Send another message" the form mounts again (once the note has
+  // faded out); keyboard focus then goes to its first field.
+  const focusNameNext = useRef(false);
+  const setFormRef = useCallback((el: HTMLFormElement | null) => {
+    formRef.current = el;
+    if (el && focusNameNext.current) {
+      focusNameNext.current = false;
+      el.querySelector<HTMLElement>('[name="name"]')?.focus();
+    }
+  }, []);
 
   useEffect(() => {
     if (!ACCESS_KEY && process.env.NODE_ENV === "development") {
@@ -122,14 +132,19 @@ export function ContactForm({ t }: { t: Labels }) {
     }
   };
 
-  const reset = () => setStatus("idle");
+  const reset = () => {
+    focusNameNext.current = true;
+    setStatus("idle");
+  };
   const sending = status === "sending";
 
   return (
     <div>
-      {/* Announces success and failure to screen readers. */}
+      {/* Announces failures to screen readers. Success is announced by moving
+          focus to the thank-you title (with its text as the description), so
+          it is not read twice. */}
       <div aria-live="polite" className="sr-only">
-        {status === "success" ? `${t.successTitle} ${t.successText}` : status === "error" ? t.errorText : ""}
+        {status === "error" ? t.errorText : ""}
       </div>
 
       <AnimatePresence mode="wait" initial={false}>
@@ -143,10 +158,17 @@ export function ContactForm({ t }: { t: Labels }) {
             className="py-6 text-center"
           >
             {/* The form is gone, so keyboard focus moves to the thank-you title. */}
-            <p ref={focusOnMount} tabIndex={-1} className="text-[22px] font-semibold outline-none">
+            <p
+              ref={focusOnMount}
+              tabIndex={-1}
+              aria-describedby={`${id}-success-text`}
+              className="text-[22px] font-semibold outline-none"
+            >
               {t.successTitle}
             </p>
-            <p className="type-body mx-auto mt-3 max-w-[36ch]">{t.successText}</p>
+            <p id={`${id}-success-text`} className="type-body mx-auto mt-3 max-w-[36ch]">
+              {t.successText}
+            </p>
             <Button variant="ghost" className="mt-7" onClick={reset}>
               {t.sendAnother}
             </Button>
@@ -154,7 +176,7 @@ export function ContactForm({ t }: { t: Labels }) {
         ) : (
           <motion.form
             key="form"
-            ref={formRef}
+            ref={setFormRef}
             noValidate
             onSubmit={submit}
             initial={{ opacity: 0 }}

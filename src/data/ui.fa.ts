@@ -80,8 +80,8 @@ export const uiFa: UiText = {
       app: "وب‌اپلیکیشن",
     },
     screenAlt: {
-      desktop: "نمای دسکتاپ وب‌سایت {name}",
-      mobile: "نمای موبایل وب‌سایت {name}",
+      desktop: "تصویر دسکتاپ {name}",
+      mobile: "تصویر موبایل {name}",
     },
   },
   notFound: { title: "صفحه‌ی موردنظر یافت نشد", home: "بازگشت به صفحه‌ی اصلی" },

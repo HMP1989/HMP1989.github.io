@@ -115,7 +115,7 @@ export function Nav({ items, otherLocale, cv, labels }: NavProps) {
           type="button"
           className="relative grid size-10 place-items-center rounded-full lg:hidden"
           aria-expanded={open}
-          aria-controls="mobile-menu"
+          aria-controls={open ? "mobile-menu" : undefined}
           aria-label={open ? labels.closeMenu : labels.openMenu}
           onClick={() => setOpen((v) => !v)}
         >

@@ -8,7 +8,7 @@ import { ArrowUpRightIcon, CloseIcon, GridIcon } from "@/components/ui/icons";
 import type { Project } from "@/data/resume.types";
 import { localizeDigits } from "@/lib/digits";
 import type { Locale } from "@/lib/i18n";
-import { projectMeta, screenAlts, type KindLabels, type ScreenAltLabels } from "./meta";
+import { projectMeta, type KindLabels } from "./meta";
 import { ProjectThumb } from "./ProjectVisual";
 
 type Labels = {
@@ -18,7 +18,6 @@ type Labels = {
   visit: string;
   newTab: string;
   kinds: KindLabels;
-  screenAlt: ScreenAltLabels;
 };
 
 type AllProjectsDialogProps = { projects: Project[]; locale: Locale; labels: Labels };
@@ -105,7 +104,7 @@ export function AllProjectsDialog({ projects, locale, labels }: AllProjectsDialo
 
               {/* Below the text on phones, beside it from md up. */}
               <div className="col-start-2 col-end-4 row-start-2 mt-4 max-w-[300px] md:col-start-2 md:col-end-3 md:row-start-1 md:mt-0 md:max-w-none">
-                <ProjectThumb project={project} alt={screenAlts(project, labels.screenAlt)} />
+                <ProjectThumb project={project} />
               </div>
 
               <div className="col-start-2 row-start-1 min-w-0 md:col-start-3">

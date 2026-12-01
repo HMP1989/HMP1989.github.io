@@ -107,15 +107,17 @@ export function ProjectVisual({ project, alt }: ProjectVisualProps) {
 
 /**
  * Small desktop + phone preview for the all-projects list. Projects without
- * screenshots get the same frames with a soft placeholder inside.
+ * screenshots get the same frames with a soft placeholder inside. Decorative:
+ * the project's name sits right next to it, so screen readers skip it rather
+ * than read dozens of screenshots.
  */
-export function ProjectThumb({ project, alt }: ProjectVisualProps) {
+export function ProjectThumb({ project }: { project: Project }) {
   const screens = project.screens;
   const showPhone = !screens || Boolean(screens.mobile);
   return (
-    <div aria-hidden={screens ? undefined : true} dir="ltr" className={`relative select-none text-brand ${showPhone ? "pe-[14%] pb-3" : ""}`}>
+    <div aria-hidden="true" dir="ltr" className={`relative select-none text-brand ${showPhone ? "pe-[14%] pb-3" : ""}`}>
       <div className="glass rounded-xl p-1.5">
-        <div aria-hidden="true" className="mb-1.5 flex gap-1 ps-1">
+        <div className="mb-1.5 flex gap-1 ps-1">
           <span className="size-1.5 rounded-full bg-current/30" />
           <span className="size-1.5 rounded-full bg-current/20" />
           <span className="size-1.5 rounded-full bg-current/12" />
@@ -125,7 +127,7 @@ export function ProjectThumb({ project, alt }: ProjectVisualProps) {
           style={screens?.desktopAspect ? { aspectRatio: screens.desktopAspect } : undefined}
         >
           {screens && (
-            <Image src={screens.desktop} alt={alt.desktop} fill sizes="240px" className="object-cover object-top" />
+            <Image src={screens.desktop} alt="" fill sizes="240px" className="object-cover object-top" />
           )}
         </div>
       </div>
@@ -133,7 +135,7 @@ export function ProjectThumb({ project, alt }: ProjectVisualProps) {
         <div className="phone-frame absolute end-0 bottom-0 w-[30%] rounded-[12px] p-1">
           <div className="relative aspect-[390/700] overflow-hidden rounded-[9px] bg-current/10">
             {screens?.mobile && (
-              <Image src={screens.mobile} alt={alt.mobile} fill sizes="80px" className="object-cover object-top" />
+              <Image src={screens.mobile} alt="" fill sizes="80px" className="object-cover object-top" />
             )}
           </div>
         </div>
