@@ -109,7 +109,7 @@ export function AllProjectsDialog({ projects, locale, labels }: AllProjectsDialo
               </div>
 
               <div className="col-start-2 row-start-1 min-w-0 md:col-start-3">
-                <p className="text-[16px] font-semibold leading-snug capitalize">{project.name}</p>
+                <p className="text-[16px] font-semibold leading-snug">{project.name}</p>
                 <p className="mt-1 text-[12px] font-medium text-brand/80">
                   {projectMeta(project, labels.kinds)}
                 </p>

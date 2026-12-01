@@ -82,7 +82,7 @@ function StackCard({ project, index, total, meta, labels, progress, animate }: S
       {/* The tab and card share one outline: the tab overlaps the card's top
           border by its own width and hides it, so they read as one shape. */}
       <span aria-hidden="true" className="project-stack-tab" style={{ backgroundColor: bg }}>
-        <span className="project-stack-tab-label capitalize">{project.name}</span>
+        <span className="project-stack-tab-label">{project.name}</span>
       </span>
 
       <motion.article
@@ -91,7 +91,7 @@ function StackCard({ project, index, total, meta, labels, progress, animate }: S
       >
         <div className="flex flex-col justify-center">
           <p className="type-eyebrow">{meta}</p>
-          <h3 className="mt-4 text-[clamp(28px,3vw,46px)] leading-[1.15] font-bold capitalize">{project.name}</h3>
+          <h3 className="mt-4 text-[clamp(28px,3vw,46px)] leading-[1.15] font-bold">{project.name}</h3>
           <p className="type-body mt-4 max-w-[44ch]">{project.description}</p>
 
           {project.tech.length > 0 && (
