@@ -72,16 +72,19 @@ export function Nav({ items, otherLocale, cv, labels }: NavProps) {
   ) : null;
 
   // The contact form is always one click away, wherever the visitor is.
-  const contactLink = (
+  // `compact`: on the narrowest phones only the mail icon shows; the label
+  // stays for screen readers.
+  const renderContactLink = (compact = false) => (
     <a
       href="#contact"
       onClick={() => setOpen(false)}
-      className="inline-flex h-9 items-center gap-2 rounded-full bg-[var(--nav-fg)] px-4 text-[13px] font-medium text-[var(--nav-bg-contrast)] transition-[background-color,color,opacity] duration-600 ease-soft hover:opacity-85"
+      className={`inline-flex h-9 items-center gap-2 rounded-full bg-[var(--nav-fg)] text-[13px] font-medium whitespace-nowrap text-[var(--nav-bg-contrast)] transition-[background-color,color,opacity] duration-600 ease-soft hover:opacity-85 ${compact ? "px-4 max-[359px]:w-9 max-[359px]:justify-center max-[359px]:px-0" : "px-4"}`}
     >
-      <MailIcon className="size-4" />
-      {labels.contactMe}
+      <MailIcon className="size-4 shrink-0" />
+      <span className={compact ? "max-[359px]:sr-only" : undefined}>{labels.contactMe}</span>
     </a>
   );
+  const contactLink = renderContactLink();
 
   return (
     <>
@@ -136,28 +139,34 @@ export function Nav({ items, otherLocale, cv, labels }: NavProps) {
           {cvLink}
         </div>
 
-        <button
-          ref={menuButton}
-          type="button"
-          className="relative grid size-10 place-items-center rounded-full lg:hidden"
-          aria-expanded={open}
-          aria-controls={open ? "mobile-menu" : undefined}
-          aria-label={open ? labels.closeMenu : labels.openMenu}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {/* Three lines; the outer two turn into an X, the middle one fades. */}
-          <span aria-hidden="true" className="relative block h-3.5 w-5">
-            <span
-              className={`absolute inset-x-0 top-0 h-px bg-current transition-transform duration-500 ease-soft ${open ? "translate-y-[6.5px] rotate-45" : ""}`}
-            />
-            <span
-              className={`absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-current transition-opacity duration-300 ease-soft ${open ? "opacity-0" : ""}`}
-            />
-            <span
-              className={`absolute inset-x-0 bottom-0 h-px bg-current transition-transform duration-500 ease-soft ${open ? "-translate-y-[6.5px] -rotate-45" : ""}`}
-            />
-          </span>
-        </button>
+        {/* Phones and tablets: the language switch and the contact button stay
+            in the bar next to the menu toggle, so both are always reachable. */}
+        <div className="flex items-center gap-2 lg:hidden rtl:flex-row-reverse">
+          <LangSwitch target={otherLocale} label={labels.langLabel} ariaLabel={labels.langAria} />
+          {renderContactLink(true)}
+          <button
+            ref={menuButton}
+            type="button"
+            className="relative grid size-10 place-items-center rounded-full lg:hidden"
+            aria-expanded={open}
+            aria-controls={open ? "mobile-menu" : undefined}
+            aria-label={open ? labels.closeMenu : labels.openMenu}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {/* Three lines; the outer two turn into an X, the middle one fades. */}
+            <span aria-hidden="true" className="relative block h-3.5 w-5">
+              <span
+                className={`absolute inset-x-0 top-0 h-px bg-current transition-transform duration-500 ease-soft ${open ? "translate-y-[6.5px] rotate-45" : ""}`}
+              />
+              <span
+                className={`absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-current transition-opacity duration-300 ease-soft ${open ? "opacity-0" : ""}`}
+              />
+              <span
+                className={`absolute inset-x-0 bottom-0 h-px bg-current transition-transform duration-500 ease-soft ${open ? "-translate-y-[6.5px] -rotate-45" : ""}`}
+              />
+            </span>
+          </button>
+        </div>
       </div>
 
       <AnimatePresence>
