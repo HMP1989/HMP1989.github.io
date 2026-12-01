@@ -21,7 +21,6 @@ export function Hero({ resume, ui, cv }: HeroProps) {
       <SectionLight variant="hero" />
       <HeroLight />
 
-
       <Container className="text-center">
         <h1 id="hero-title" className="type-hero mx-auto max-w-[16ch] rtl:max-w-none">
           <MaskLines lines={[resume.name, resume.title]} lineClassName={["", "text-brand"]} />

@@ -81,7 +81,7 @@ npm run dev                  # http://localhost:3000/en/
 
 ```bash
 npm run build     # static export to out/
-npm run preview   # serve out/ locally (npx serve out)
+npm run preview   # serve out/ locally
 ```
 
 ## Deployment
