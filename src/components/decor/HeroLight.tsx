@@ -83,7 +83,7 @@ export function HeroLight() {
 
       <div
         {...{ [HERO_MARK_ATTR]: "" }}
-        className="absolute start-1/2 top-1/2 size-[min(150vw,1000px,100svh)] -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2"
+        className="absolute start-1/2 top-1/2 size-[min(110vw,100svh)] md:size-[min(150vw,1000px,100svh)] -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2"
       >
         <svg viewBox={LOGO_VIEWBOX} className="size-full overflow-visible" fill="none" strokeLinecap="round">
           {/* Glow band: many wide, very faint strokes, so no edge shows. */}
