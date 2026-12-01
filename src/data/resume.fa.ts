@@ -432,7 +432,7 @@ export const resumeFa: Resume = {
       via: "Insanustu",
       country: "ترکیه",
       year: 2023,
-      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
+      tech: ["Next.js", "React"],
       description:
         "پلتفرمی که به افراد کمک می‌کند بدون فشار و دردسر، از کلینیک‌های معتبر ترکیه قیمت واقعی کاشت مو دریافت کنند. روش‌هایی مانند FUE و DHI را معرفی می‌کند، مراحل کار را توضیح می‌دهد و بازدیدکننده را به ثبت درخواست قیمت رایگان هدایت می‌کند.",
       url: "https://limancare.com/",

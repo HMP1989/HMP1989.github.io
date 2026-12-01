@@ -432,7 +432,7 @@ export const resumeEn: Resume = {
       via: "Insanustu",
       country: "Turkey",
       year: 2023,
-      tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
+      tech: ["Next.js", "React"],
       description:
         "A platform that helps people get real, no-pressure hair transplant quotes from verified clinics in Turkey. It introduces techniques such as FUE and DHI, explains each step of the process and guides visitors toward a free quote request.",
       url: "https://limancare.com/",
