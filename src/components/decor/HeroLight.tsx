@@ -65,8 +65,20 @@ export function HeroLight() {
     t >= HANDOFF.swapAt ? logoOpacityAt(t) * intro : 0,
   );
 
+  // The orbiting light repaints every frame; pause it while the hero is off screen.
+  const rootRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      root.toggleAttribute("data-offscreen", !entry.isIntersecting);
+    });
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+    <div ref={rootRef} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
       <PointerLamp />
 
       <div
@@ -78,7 +90,7 @@ export function HeroLight() {
           <motion.g
             initial={reduce ? false : { opacity: 0 }}
             animate={ready || reduce ? { opacity: 1 } : undefined}
-            transition={{ duration: 1.6, ease: EASE }}
+            transition={{ duration: HANDOFF.fadeIn, ease: EASE }}
           >
             {GLOW.map(([width, alpha]) => (
               <path key={width} d={LOGO_RING_PATH} stroke={`rgba(255,255,255,${alpha})`} strokeWidth={width} />
@@ -134,43 +146,64 @@ function PointerLamp() {
     const lamp = ref.current;
     const area = lamp?.parentElement;
     if (!lamp || !area) return;
-    const canFollow = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!canFollow || reduce) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    let target = { x: area.clientWidth / 2, y: area.clientHeight * 0.45 };
-    const pos = { ...target };
-    let frame = 0;
-    let onScreen = true;
-
-    const tick = () => {
-      pos.x += (target.x - pos.x) * FOLLOW;
-      pos.y += (target.y - pos.y) * FOLLOW;
-      lamp.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-50%, -50%)`;
-      const settled = Math.abs(target.x - pos.x) < 0.5 && Math.abs(target.y - pos.y) < 0.5;
-      frame = settled || !onScreen ? 0 : requestAnimationFrame(tick);
-    };
     const start = () => {
-      if (!frame && onScreen) frame = requestAnimationFrame(tick);
+      let target = { x: area.clientWidth / 2, y: area.clientHeight * 0.45 };
+      const pos = { ...target };
+      let frame = 0;
+      let onScreen = true;
+
+      const tick = () => {
+        pos.x += (target.x - pos.x) * FOLLOW;
+        pos.y += (target.y - pos.y) * FOLLOW;
+        lamp.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-50%, -50%)`;
+        const settled = Math.abs(target.x - pos.x) < 0.5 && Math.abs(target.y - pos.y) < 0.5;
+        frame = settled || !onScreen ? 0 : requestAnimationFrame(tick);
+      };
+      const run = () => {
+        if (!frame && onScreen) frame = requestAnimationFrame(tick);
+      };
+
+      const onMove = (event: PointerEvent) => {
+        const rect = area.getBoundingClientRect();
+        target = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+        lamp.style.opacity = "1";
+        run();
+      };
+      const observer = new IntersectionObserver(([entry]) => {
+        onScreen = entry.isIntersecting;
+        run();
+      });
+
+      observer.observe(area);
+      window.addEventListener("pointermove", onMove, { passive: true });
+      return () => {
+        observer.disconnect();
+        window.removeEventListener("pointermove", onMove);
+        cancelAnimationFrame(frame);
+        // Back to rest: the lamp only shows again once the pointer moves.
+        lamp.style.opacity = "";
+        lamp.style.transform = "";
+      };
     };
 
-    const onMove = (event: PointerEvent) => {
-      const rect = area.getBoundingClientRect();
-      target = { x: event.clientX - rect.left, y: event.clientY - rect.top };
-      lamp.style.opacity = "1";
-      start();
+    // Follow the reduced-motion preference live, like Lenis and LightParallax.
+    let stop: (() => void) | null = null;
+    const sync = () => {
+      if (reduced.matches) {
+        stop?.();
+        stop = null;
+      } else if (!stop) {
+        stop = start();
+      }
     };
-    const observer = new IntersectionObserver(([entry]) => {
-      onScreen = entry.isIntersecting;
-      start();
-    });
-
-    observer.observe(area);
-    window.addEventListener("pointermove", onMove, { passive: true });
+    sync();
+    reduced.addEventListener("change", sync);
     return () => {
-      observer.disconnect();
-      window.removeEventListener("pointermove", onMove);
-      cancelAnimationFrame(frame);
+      reduced.removeEventListener("change", sync);
+      stop?.();
     };
   }, []);
 

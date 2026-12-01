@@ -285,6 +285,10 @@ html[data-nav-theme="dark"] {
   stroke-dasharray: 0.05 0.95;
   animation: ring-orbit 18s linear infinite;
 }
+/* Paused while the hero is off screen (set from HeroLight). */
+[data-offscreen] .hero-ring-orbit {
+  animation-play-state: paused;
+}
 
 /* Hero: soft lamp that follows the pointer (positioned from JS). It only
    fades in once the pointer moves, so touch screens never see it. */
