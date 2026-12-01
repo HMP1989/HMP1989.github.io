@@ -21,7 +21,7 @@ import { LOGO_PATH, LOGO_RING_PATH, LOGO_RING_WIDTH, LOGO_VIEWBOX } from "@/comp
  * 1. The whole logo as a huge, very faint watermark behind the headline. It
  *    takes over from the loader's logo mid-flight, at the same size, place
  *    and opacity, and finishes the flight itself behind the text (see
- *    handoff.ts). Then a point of light starts travelling along the ring.
+ *    handoff.ts). Then a point of light starts traveling along the ring.
  * 2. A lamp behind the curtain: a soft glow that lazily follows the pointer
  *    (desktop with a mouse only; it stays put for touch and reduced motion).
  *
@@ -37,7 +37,7 @@ const GLOW = [
   [26, 0.05],
 ] as const;
 
-/** Same idea for the travelling point of light. */
+/** Same idea for the traveling point of light. */
 const ORBIT = [
   [70, 0.08],
   [44, 0.14],
@@ -96,7 +96,7 @@ export function HeroLight() {
               <path key={width} d={LOGO_RING_PATH} stroke={`rgba(255,255,255,${alpha})`} strokeWidth={width} />
             ))}
           </motion.g>
-          {/* A point of light travelling along the ring, soft halo first.
+          {/* A point of light traveling along the ring, soft halo first.
               It fades in only after the logo has finished growing. */}
           <motion.g
             initial={reduce ? false : { opacity: 0 }}

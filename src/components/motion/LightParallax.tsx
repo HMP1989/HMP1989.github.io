@@ -7,8 +7,8 @@ const MAX_SHIFT = 1100;
 
 /**
  * Makes the background lights float with the scroll. For every section light
- * layer on screen it sets `--light-shift`: how far the section's centre is
- * from the viewport centre (inverted). Each shape multiplies that by its own
+ * layer on screen it sets `--light-shift`: how far the section's center is
+ * from the viewport center (inverted). Each shape multiplies that by its own
  * `--depth`, so shapes drift at different speeds and the background feels
  * layered. One rAF per frame at most; off-screen layers are skipped; nothing
  * runs for reduced-motion visitors, including when the setting changes later.

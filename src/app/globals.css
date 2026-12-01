@@ -272,7 +272,7 @@ html[data-nav-theme="dark"] {
   translate: 0 calc(var(--light-shift, 0px) * var(--depth, 0));
 }
 
-/* Hero: a point of light travelling along the big logo ring. */
+/* Hero: a point of light traveling along the big logo ring. */
 @keyframes ring-orbit {
   from {
     stroke-dashoffset: 1;
@@ -652,7 +652,7 @@ html[data-nav-theme="dark"] .nav-shell[data-scrolled] {
   border: var(--stack-line);
   border-radius: 28px;
   color: var(--ink);
-  /* Very soft lift (strong enough to separate cards, too faint to grey the
+  /* Very soft lift (strong enough to separate cards, too faint to gray the
      tabs), a hairline of light along the top edge and a faint violet glow. */
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.85),

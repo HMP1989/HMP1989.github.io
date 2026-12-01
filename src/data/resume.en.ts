@@ -102,7 +102,7 @@ export const resumeEn: Resume = {
       year: 2024,
       tech: ["Next.js", "TypeScript", "Tailwind CSS", "Python"],
       description:
-        "An automated online shop for phone cases and accessories. The catalogue refreshes itself every 12 hours, and once a customer checks out, the order goes straight to the supplier’s site. I was one of the developers on this project.",
+        "An automated online shop for phone cases and accessories. The catalog refreshes itself every 12 hours, and once a customer checks out, the order goes straight to the supplier’s site. I was one of the developers on this project.",
       url: "https://www.avitacase.com/",
     },
     {
@@ -230,7 +230,7 @@ export const resumeEn: Resume = {
       year: 2025,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "The Charisma law group specialises in contracts. Its website runs on a fully custom theme shaped by the client’s exact requirements, and the user journey leads visitors to sign up and use the client panel.",
+        "The Charisma law group specializes in contracts. Its website runs on a fully custom theme shaped by the client’s exact requirements, and the user journey leads visitors to sign up and use the client panel.",
     },
     {
       // TODO: url
@@ -243,7 +243,7 @@ export const resumeEn: Resume = {
       year: 2025,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "A complete website for the Edalat Danan law firm across property, family, criminal and civil cases. The custom theme was coded from scratch, with an organised structure, easy-to-reach information and fully optimised speed.",
+        "A complete website for the Edalat Danan law firm across property, family, criminal and civil cases. The custom theme was coded from scratch, with an organized structure, easy-to-reach information and fully optimized speed.",
     },
     {
       id: "faraz-lawyers",
@@ -268,7 +268,7 @@ export const resumeEn: Resume = {
       year: 2024,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "The Tav law group handles tax and property cases. Its custom theme is built around trust, visual clarity and well-organised information, and the site’s full SEO optimisation was also my work.",
+        "The Tav law group handles tax and property cases. Its custom theme is built around trust, visual clarity and well-organized information, and the site’s full SEO optimization was also my work.",
       url: "https://tavlawyers.com/",
     },
     {
@@ -485,7 +485,7 @@ export const resumeEn: Resume = {
       year: 2023,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP"],
       description:
-        "A news site built on a customised WordPress news theme, bringing the day’s news to a wide audience through a reader-focused design.",
+        "A news site built on a customized WordPress news theme, bringing the day’s news to a wide audience through a reader-focused design.",
       url: "https://eghtesadazad.com/",
     },
     {

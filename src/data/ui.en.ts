@@ -46,7 +46,7 @@ export const uiEn: UiText = {
       name: { label: "Name", placeholder: "Your full name" },
       email: { label: "Email", placeholder: "Your email address" },
       phone: { label: "Phone", placeholder: "Your phone number" },
-      company: { label: "Company", placeholder: "Company or organisation" },
+      company: { label: "Company", placeholder: "Company or organization" },
       subject: { label: "Subject", placeholder: "Subject of your message" },
       message: { label: "Message", placeholder: "Please share some details about the role or project…" },
       errors: {

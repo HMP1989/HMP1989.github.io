@@ -8,10 +8,10 @@ import type { CSSProperties } from "react";
  * Positions use inline-start, so every layout mirrors itself in RTL.
  */
 
-/** A large, static pool of light. `x`/`y` are its centre. */
+/** A large, static pool of light. `x`/`y` are its center. */
 type Glow = { x: string; y: string; w: string; h?: string; color: string; opacity: number };
 
-/** A bokeh shape. `size` in px, `x`/`y` its centre, `dx`/`dy` the float distance in px. */
+/** A bokeh shape. `size` in px, `x`/`y` its center, `dx`/`dy` the float distance in px. */
 type Dot = {
   x: string;
   y: string;
@@ -153,7 +153,7 @@ function config(variant: Variant, corner: Corner) {
       return {
         base: "linear-gradient(160deg,#efecfd 0%,#e7e3fb 45%,#ddd6fa 80%,#e7e3fb 100%)",
         glows: [
-          // "A lamp behind the curtain", just above centre, behind the headline.
+          // "A lamp behind the curtain", just above center, behind the headline.
           { x: "50%", y: "44%", w: "min(70vw, 1100px)", h: "min(56vw, 860px)", color: "rgba(255,255,255,0.7)", opacity: 1 },
           { x: "86%", y: "70%", w: "44vw", color: "rgba(185,168,245,0.45)", opacity: 1 },
         ] satisfies Glow[],
@@ -201,7 +201,7 @@ type SectionLightProps = {
   variant: Variant;
   /** For "soft": which top corner the main light shines from. */
   corner?: Corner;
-  /** Reverse the base gradient (keeps neighbouring sections seamless). */
+  /** Reverse the base gradient (keeps neighboring sections seamless). */
   flip?: boolean;
 };
 

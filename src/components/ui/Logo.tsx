@@ -32,7 +32,7 @@ export function Logo({ className, title, flap = false }: LogoProps) {
       <path
         className="logo-ring"
         fill="none"
-        // Normalised length lets CSS draw the ring with a 0→1 dash offset.
+        // Normalized length lets CSS draw the ring with a 0→1 dash offset.
         pathLength={1}
         stroke="var(--logo-color, #4829AA)"
         strokeWidth={LOGO_RING_WIDTH}

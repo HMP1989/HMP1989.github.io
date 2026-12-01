@@ -46,7 +46,7 @@ const ease = cubicBezier(...EASE);
 const fade = cubicBezier(0.65, 0, 0.35, 1);
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 
-/** Eased share of the way travelled (size and position) at clock `t`. */
+/** Eased share of the way traveled (size and position) at clock `t`. */
 export const travelAt = (t: number) => ease(clamp01(t));
 
 /** Logo opacity at clock `t`: 1 on the splash, easing to the watermark opacity. */
