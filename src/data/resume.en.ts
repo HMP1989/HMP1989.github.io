@@ -40,6 +40,7 @@ export const resumeEn: Resume = {
       period: "May 2021 – Present",
       highlights: [
         "Built reusable React components and implemented websites with React, Next.js and WordPress from Figma and Adobe XD designs.",
+        "Integrated AI tools such as Claude Code, Cursor and GitHub Copilot into most of my workflow, from implementation to code review and debugging, and adopt new tools as they emerge to deliver projects faster and more accurately.",
         "Developed responsive WordPress themes and custom templates with HTML, CSS and JavaScript based on client business needs.",
         "Worked closely with the UI/UX team to improve usability and interface quality.",
       ],
