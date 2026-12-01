@@ -344,6 +344,12 @@ html[data-nav-theme="dark"] {
     box-shadow 0.3s var(--ease-soft),
     background-color 0.3s var(--ease-soft);
 }
+/* 16px on phones: iOS zooms the page into any field below that size. */
+@media (max-width: 767px) {
+  .form-field {
+    font-size: 16px;
+  }
+}
 textarea.form-field {
   resize: vertical;
   min-height: 140px;

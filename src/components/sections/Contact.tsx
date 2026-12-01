@@ -44,7 +44,7 @@ export function Contact({ resume, ui, year }: ContactProps) {
                       href={s.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-[15px] font-medium"
+                      className="inline-flex items-center gap-2 py-2.5 text-[15px] font-medium"
                     >
                       {s.icon}
                       <span className="link-underline">{s.label}</span>
