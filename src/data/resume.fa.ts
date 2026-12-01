@@ -79,7 +79,7 @@ export const resumeFa: Resume = {
   projects: [
     {
       id: "derakht-danesh",
-      screens: { desktop: "/projects/derakht-danesh-desktop-v2.jpg", mobile: "/projects/derakht-danesh-mobile.jpg" },
+      screens: { desktop: "/projects/derakht-danesh-desktop-v2.webp", mobile: "/projects/derakht-danesh-mobile.webp" },
       featured: true,
       name: "درخت دانش",
       kind: "website-panel",
@@ -93,7 +93,7 @@ export const resumeFa: Resume = {
     },
     {
       id: "avitacase",
-      screens: { desktop: "/projects/avitacase-desktop.jpg", mobile: "/projects/avitacase-mobile.jpg" },
+      screens: { desktop: "/projects/avitacase-desktop.webp", mobile: "/projects/avitacase-mobile.webp" },
       featured: true,
       name: "Avitacase",
       kind: "website-panel",
@@ -108,7 +108,7 @@ export const resumeFa: Resume = {
     {
       // TODO: year, via
       id: "qinvest",
-      screens: { desktop: "/projects/qinvest-desktop.jpg", mobile: "/projects/qinvest-mobile.jpg" },
+      screens: { desktop: "/projects/qinvest-desktop.webp", mobile: "/projects/qinvest-mobile.webp" },
       featured: true,
       name: "qinvest",
       kind: "website-panel",
@@ -121,7 +121,7 @@ export const resumeFa: Resume = {
     {
       // TODO: year, via
       id: "euexpress",
-      screens: { desktop: "/projects/euexpress-desktop.jpg", mobile: "/projects/euexpress-mobile.jpg" },
+      screens: { desktop: "/projects/euexpress-desktop.webp", mobile: "/projects/euexpress-mobile.webp" },
       featured: true,
       name: "euexpress",
       kind: "website-panel",
@@ -133,7 +133,7 @@ export const resumeFa: Resume = {
     },
     {
       id: "upperly",
-      screens: { desktop: "/projects/upperly-desktop.jpg", mobile: "/projects/upperly-mobile.jpg" },
+      screens: { desktop: "/projects/upperly-desktop.webp", mobile: "/projects/upperly-mobile.webp" },
       featured: true,
       name: "Upperly",
       kind: "website-panel",
@@ -147,7 +147,7 @@ export const resumeFa: Resume = {
     },
     {
       id: "parsay-lawyers",
-      screens: { desktop: "/projects/parsay-lawyers-desktop.jpg", mobile: "/projects/parsay-lawyers-mobile.jpg" },
+      screens: { desktop: "/projects/parsay-lawyers-desktop.webp", mobile: "/projects/parsay-lawyers-mobile.webp" },
       name: "گروه وکلای پارسای",
       kind: "website",
       via: "فریلنسری",
@@ -160,7 +160,7 @@ export const resumeFa: Resume = {
     },
     {
       id: "parsay-dad",
-      screens: { desktop: "/projects/parsay-dad-desktop.jpg", mobile: "/projects/parsay-dad-mobile.jpg" },
+      screens: { desktop: "/projects/parsay-dad-desktop.webp", mobile: "/projects/parsay-dad-mobile.webp" },
       name: "گروه وکلای پارسای داد",
       kind: "website",
       via: "فریلنسری",
@@ -174,9 +174,9 @@ export const resumeFa: Resume = {
     {
       id: "dadgar",
       screens: {
-        desktop: "/projects/dadgar-desktop-v2.jpg",
+        desktop: "/projects/dadgar-desktop-v2.webp",
         desktopAspect: "2796/1492",
-        mobile: "/projects/dadgar-mobile.jpg",
+        mobile: "/projects/dadgar-mobile.webp",
       },
       featured: true,
       name: "مؤسسه حقوقی دادگر",
@@ -192,9 +192,9 @@ export const resumeFa: Resume = {
     {
       id: "champion-runners",
       screens: {
-        desktop: "/projects/champion-runners-desktop-v2.jpg",
+        desktop: "/projects/champion-runners-desktop-v2.webp",
         desktopAspect: "2804/1506",
-        mobile: "/projects/champion-runners-mobile-v2.jpg",
+        mobile: "/projects/champion-runners-mobile-v2.webp",
       },
       name: "باشگاه دوندگان قهرمان",
       kind: "website",
@@ -209,7 +209,7 @@ export const resumeFa: Resume = {
     {
       // TODO: url
       id: "tablosaz",
-      screens: { desktop: "/projects/tablosaz-desktop.jpg", mobile: "/projects/tablosaz-mobile.jpg" },
+      screens: { desktop: "/projects/tablosaz-desktop.webp", mobile: "/projects/tablosaz-mobile.webp" },
       name: "آقای تابلوساز",
       kind: "website",
       via: "فریلنسری",
@@ -222,7 +222,7 @@ export const resumeFa: Resume = {
     {
       // TODO: url
       id: "charisma",
-      screens: { desktop: "/projects/charisma-desktop.jpg", mobile: "/projects/charisma-mobile.jpg" },
+      screens: { desktop: "/projects/charisma-desktop.webp", mobile: "/projects/charisma-mobile.webp" },
       name: "گروه وکلای کاریزما",
       kind: "website",
       via: "فریلنسری",
@@ -235,7 +235,7 @@ export const resumeFa: Resume = {
     {
       // TODO: url
       id: "edalatdanan",
-      screens: { desktop: "/projects/edalatdanan-desktop.jpg", mobile: "/projects/edalatdanan-mobile.jpg" },
+      screens: { desktop: "/projects/edalatdanan-desktop.webp", mobile: "/projects/edalatdanan-mobile.webp" },
       name: "مؤسسه حقوقی عدالت‌دانان",
       kind: "website",
       via: "فریلنسری",
@@ -247,7 +247,7 @@ export const resumeFa: Resume = {
     },
     {
       id: "faraz-lawyers",
-      screens: { desktop: "/projects/faraz-lawyers-desktop.jpg", mobile: "/projects/faraz-lawyers-mobile.jpg" },
+      screens: { desktop: "/projects/faraz-lawyers-desktop.webp", mobile: "/projects/faraz-lawyers-mobile.webp" },
       name: "گروه وکلای فراز",
       kind: "website",
       via: "فریلنسری",
@@ -260,7 +260,7 @@ export const resumeFa: Resume = {
     },
     {
       id: "tav-lawyers",
-      screens: { desktop: "/projects/tav-lawyers-desktop.jpg", mobile: "/projects/tav-lawyers-mobile.jpg" },
+      screens: { desktop: "/projects/tav-lawyers-desktop.webp", mobile: "/projects/tav-lawyers-mobile.webp" },
       name: "گروه وکلای تاو",
       kind: "website",
       via: "فریلنسری",
@@ -274,7 +274,7 @@ export const resumeFa: Resume = {
     {
       // TODO: url: https://www.rgrgroupco.com/ returns 403
       id: "rgr-group",
-      screens: { desktop: "/projects/rgr-group-desktop.jpg", mobile: "/projects/rgr-group-mobile.jpg" },
+      screens: { desktop: "/projects/rgr-group-desktop.webp", mobile: "/projects/rgr-group-mobile.webp" },
       name: "رسام گستر راویس",
       kind: "website",
       via: "فریلنسری",
@@ -287,7 +287,7 @@ export const resumeFa: Resume = {
     {
       // TODO: url
       id: "japanos-dubai",
-      screens: { desktop: "/projects/japanos-dubai-desktop.jpg", mobile: "/projects/japanos-dubai-mobile.jpg" },
+      screens: { desktop: "/projects/japanos-dubai-desktop.webp", mobile: "/projects/japanos-dubai-mobile.webp" },
       name: "رستوران Japanos Dubai",
       kind: "website",
       via: "فریلنسری",
@@ -300,7 +300,7 @@ export const resumeFa: Resume = {
     {
       // TODO: url
       id: "hamrah-lawyers",
-      screens: { desktop: "/projects/hamrah-lawyers-desktop.jpg", mobile: "/projects/hamrah-lawyers-mobile.jpg" },
+      screens: { desktop: "/projects/hamrah-lawyers-desktop.webp", mobile: "/projects/hamrah-lawyers-mobile.webp" },
       name: "گروه وکلای همراه",
       kind: "website",
       via: "فریلنسری",
@@ -313,7 +313,7 @@ export const resumeFa: Resume = {
     {
       // TODO: url
       id: "rasa-lawyers",
-      screens: { desktop: "/projects/rasa-lawyers-desktop.jpg", mobile: "/projects/rasa-lawyers-mobile.jpg" },
+      screens: { desktop: "/projects/rasa-lawyers-desktop.webp", mobile: "/projects/rasa-lawyers-mobile.webp" },
       name: "گروه وکلای رسا",
       kind: "website",
       via: "فریلنسری",
@@ -326,7 +326,7 @@ export const resumeFa: Resume = {
     {
       // TODO: url
       id: "misagh-lawyers",
-      screens: { desktop: "/projects/misagh-lawyers-desktop.jpg", mobile: "/projects/misagh-lawyers-mobile.jpg" },
+      screens: { desktop: "/projects/misagh-lawyers-desktop.webp", mobile: "/projects/misagh-lawyers-mobile.webp" },
       name: "گروه وکلای میثاق",
       kind: "website",
       via: "فریلنسری",
@@ -338,7 +338,7 @@ export const resumeFa: Resume = {
     },
     {
       id: "list-of-books",
-      screens: { desktop: "/projects/list-of-books-desktop.jpg", mobile: "/projects/list-of-books-mobile.jpg" },
+      screens: { desktop: "/projects/list-of-books-desktop.webp", mobile: "/projects/list-of-books-mobile.webp" },
       name: "List of Books",
       kind: "app",
       via: "پروژه‌ی تمرینی",
@@ -360,7 +360,7 @@ export const resumeFa: Resume = {
     },
     {
       id: "todolist",
-      screens: { desktop: "/projects/todolist-desktop.jpg", mobile: "/projects/todolist-mobile.jpg" },
+      screens: { desktop: "/projects/todolist-desktop.webp", mobile: "/projects/todolist-mobile.webp" },
       name: "To-Do List",
       kind: "app",
       via: "پروژه‌ی تمرینی",
@@ -374,7 +374,7 @@ export const resumeFa: Resume = {
     {
       // TODO: country, url
       id: "rw-navigator",
-      screens: { desktop: "/projects/rw-navigator-desktop.jpg", mobile: "/projects/rw-navigator-mobile.jpg" },
+      screens: { desktop: "/projects/rw-navigator-desktop.webp", mobile: "/projects/rw-navigator-mobile.webp" },
       name: "RW Navigator",
       kind: "panel",
       via: "Twelfthdream",
@@ -386,7 +386,7 @@ export const resumeFa: Resume = {
     {
       // TODO: url
       id: "nebula-theme",
-      screens: { desktop: "/projects/nebula-theme-desktop.jpg", mobile: "/projects/nebula-theme-mobile.jpg" },
+      screens: { desktop: "/projects/nebula-theme-desktop.webp", mobile: "/projects/nebula-theme-mobile.webp" },
       name: "Nebula",
       kind: "theme",
       via: "Insanustu",
@@ -399,7 +399,7 @@ export const resumeFa: Resume = {
     {
       // TODO: via (Chatr Nili or Insanustu?), country (Turkey?)
       id: "roundium",
-      screens: { desktop: "/projects/roundium-desktop.jpg", mobile: "/projects/roundium-mobile.jpg" },
+      screens: { desktop: "/projects/roundium-desktop.webp", mobile: "/projects/roundium-mobile.webp" },
       name: "Roundium",
       kind: "website",
       via: "چترنیلی",
@@ -412,7 +412,7 @@ export const resumeFa: Resume = {
     },
     {
       id: "iran-arta-lawyers",
-      screens: { desktop: "/projects/iran-arta-lawyers-desktop.jpg", mobile: "/projects/iran-arta-lawyers-mobile.jpg" },
+      screens: { desktop: "/projects/iran-arta-lawyers-desktop.webp", mobile: "/projects/iran-arta-lawyers-mobile.webp" },
       name: "گروه وکلای ایران‌آرتا",
       kind: "website",
       via: "فریلنسری",
@@ -425,7 +425,7 @@ export const resumeFa: Resume = {
     },
     {
       id: "insanustu",
-      screens: { desktop: "/projects/insanustu-desktop.jpg", mobile: "/projects/insanustu-mobile.jpg" },
+      screens: { desktop: "/projects/insanustu-desktop.webp", mobile: "/projects/insanustu-mobile.webp" },
       name: "Insanustu",
       kind: "website",
       via: "Insanustu",
@@ -439,7 +439,7 @@ export const resumeFa: Resume = {
     {
       // limancare.com is now a later rebuild (Next.js, hair-transplant quotes) by others; screenshots are from the design archive of this version.
       id: "limancare",
-      screens: { desktop: "/projects/limancare-desktop-v2.jpg", mobile: "/projects/limancare-mobile-v2.jpg" },
+      screens: { desktop: "/projects/limancare-desktop-v2.webp", mobile: "/projects/limancare-mobile-v2.webp" },
       name: "Limancare",
       kind: "website",
       via: "Insanustu",
@@ -452,7 +452,7 @@ export const resumeFa: Resume = {
     {
       // TODO: url; via (Chatr Nili or Twelfthdream?)
       id: "mah-art",
-      screens: { desktop: "/projects/mah-art-desktop.jpg", mobile: "/projects/mah-art-mobile.jpg" },
+      screens: { desktop: "/projects/mah-art-desktop.webp", mobile: "/projects/mah-art-mobile.webp" },
       name: "MahArt",
       kind: "panel",
       via: "چترنیلی",
@@ -465,7 +465,7 @@ export const resumeFa: Resume = {
     {
       // TODO: url
       id: "alon-architecture",
-      screens: { desktop: "/projects/alon-architecture-desktop.jpg", mobile: "/projects/alon-architecture-mobile.jpg" },
+      screens: { desktop: "/projects/alon-architecture-desktop.webp", mobile: "/projects/alon-architecture-mobile.webp" },
       name: "گروه معماری الون",
       kind: "website",
       via: "فریلنسری",
@@ -477,7 +477,7 @@ export const resumeFa: Resume = {
     },
     {
       id: "eghtesad-azad",
-      screens: { desktop: "/projects/eghtesad-azad-desktop.jpg", mobile: "/projects/eghtesad-azad-mobile.jpg" },
+      screens: { desktop: "/projects/eghtesad-azad-desktop.webp", mobile: "/projects/eghtesad-azad-mobile.webp" },
       name: "اقتصاد آزاد",
       kind: "website",
       via: "فریلنسری",
@@ -490,7 +490,7 @@ export const resumeFa: Resume = {
     },
     {
       id: "tavfi",
-      screens: { desktop: "/projects/tavfi-desktop.jpg", mobile: "/projects/tavfi-mobile.jpg" },
+      screens: { desktop: "/projects/tavfi-desktop.webp", mobile: "/projects/tavfi-mobile.webp" },
       name: "شرکت تصفیه آب و فاضلاب ایران",
       kind: "website",
       via: "چترنیلی",
@@ -504,7 +504,7 @@ export const resumeFa: Resume = {
     {
       // TODO: url
       id: "good-space-plans",
-      screens: { desktop: "/projects/good-space-plans-desktop.jpg", mobile: "/projects/good-space-plans-mobile.jpg" },
+      screens: { desktop: "/projects/good-space-plans-desktop.webp", mobile: "/projects/good-space-plans-mobile.webp" },
       name: "Good Space Plans",
       kind: "website-panel",
       via: "Twelfthdream",
@@ -517,7 +517,7 @@ export const resumeFa: Resume = {
     {
       // TODO: tech; url: nouvellelounge.com no longer resolves (domain likely expired, 2026-11-29); screenshot is from the design archive
       id: "nouvelle-lounge",
-      screens: { desktop: "/projects/nouvelle-lounge-desktop.jpg", mobile: "/projects/nouvelle-lounge-mobile.jpg" },
+      screens: { desktop: "/projects/nouvelle-lounge-desktop.webp", mobile: "/projects/nouvelle-lounge-mobile.webp" },
       name: "نوول لانژ",
       kind: "website",
       via: "چترنیلی",
@@ -530,7 +530,7 @@ export const resumeFa: Resume = {
     {
       // TODO: url
       id: "rewardue",
-      screens: { desktop: "/projects/rewardue-desktop.jpg", mobile: "/projects/rewardue-mobile.jpg" },
+      screens: { desktop: "/projects/rewardue-desktop.webp", mobile: "/projects/rewardue-mobile.webp" },
       name: "Rewardue",
       kind: "website-panel",
       via: "Insanustu",
@@ -542,7 +542,7 @@ export const resumeFa: Resume = {
     },
     {
       id: "aflak-electric",
-      screens: { desktop: "/projects/aflak-electric-desktop.jpg", mobile: "/projects/aflak-electric-mobile.jpg" },
+      screens: { desktop: "/projects/aflak-electric-desktop.webp", mobile: "/projects/aflak-electric-mobile.webp" },
       name: "افلاک الکتریک خراسان",
       kind: "website",
       via: "چترنیلی",
@@ -556,7 +556,7 @@ export const resumeFa: Resume = {
     {
       // TODO: country, url
       id: "koukou",
-      screens: { desktop: "/projects/koukou-desktop.jpg", mobile: "/projects/koukou-mobile.jpg" },
+      screens: { desktop: "/projects/koukou-desktop.webp", mobile: "/projects/koukou-mobile.webp" },
       name: "Koukou",
       kind: "website",
       via: "چترنیلی",
@@ -568,7 +568,7 @@ export const resumeFa: Resume = {
     {
       // TODO: url
       id: "kamran-group",
-      screens: { desktop: "/projects/kamran-group-desktop.jpg", mobile: "/projects/kamran-group-mobile.jpg" },
+      screens: { desktop: "/projects/kamran-group-desktop.webp", mobile: "/projects/kamran-group-mobile.webp" },
       name: "گروه کامران",
       kind: "website",
       via: "چترنیلی",
@@ -581,7 +581,7 @@ export const resumeFa: Resume = {
     {
       // TODO: url
       id: "marsapply",
-      screens: { desktop: "/projects/marsapply-desktop.jpg", mobile: "/projects/marsapply-mobile.jpg" },
+      screens: { desktop: "/projects/marsapply-desktop.webp", mobile: "/projects/marsapply-mobile.webp" },
       name: "MarsApply",
       kind: "website",
       via: "Insanustu",
@@ -594,7 +594,7 @@ export const resumeFa: Resume = {
     {
       // TODO: url
       id: "nowdoctor",
-      screens: { desktop: "/projects/nowdoctor-desktop.jpg", mobile: "/projects/nowdoctor-mobile.jpg" },
+      screens: { desktop: "/projects/nowdoctor-desktop.webp", mobile: "/projects/nowdoctor-mobile.webp" },
       name: "NowDoctor",
       kind: "website",
       via: "چترنیلی",
@@ -606,7 +606,7 @@ export const resumeFa: Resume = {
     },
     {
       id: "zelmond",
-      screens: { desktop: "/projects/zelmond-desktop-v2.jpg", mobile: "/projects/zelmond-mobile.jpg" },
+      screens: { desktop: "/projects/zelmond-desktop-v2.webp", mobile: "/projects/zelmond-mobile.webp" },
       name: "زلموند",
       kind: "website",
       via: "چترنیلی",
@@ -620,7 +620,7 @@ export const resumeFa: Resume = {
     {
       // TODO: year, description, kind
       id: "rechat",
-      screens: { desktop: "/projects/rechat-desktop.jpg", mobile: "/projects/rechat-mobile.jpg" },
+      screens: { desktop: "/projects/rechat-desktop.webp", mobile: "/projects/rechat-mobile.webp" },
       name: "Rechat",
       kind: "website",
       via: "Insanustu",
