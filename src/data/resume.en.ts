@@ -5,7 +5,7 @@ export const resumeEn: Resume = {
   title: "Front-End Developer",
   location: "Tehran, Iran",
   intro:
-    "I turn Figma designs into fast, responsive, user-focused websites, using AI tools to bring them to launch faster and with greater precision.",
+    "I turn Figma designs into fast, responsive, user-focused websites, and use AI tools to ship them faster and with greater precision.",
   summary:
     "Front-End Developer with over five years of experience developing modern, responsive, user-focused websites, and a contributor to more than 25 corporate and international projects for clients in the US, Canada, Italy and Turkey. I value teamwork and continuous learning, and I use AI tools to accelerate development without compromising quality.",
   socials: {
@@ -90,7 +90,7 @@ export const resumeEn: Resume = {
       year: 2025,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "React", "Django"],
       description:
-        "A website for Derakht Danesh school that brings its preschool, girls’ primary and boys’ primary sections together. Its clean, modern custom theme introduces the school’s services and learning environment, and a smart pre-registration form lets parents follow their application’s status. I collaborated on building this project.",
+        "A website for Derakht Danesh school that brings its preschool, girls’ primary and boys’ primary sections together. Its clean, modern custom theme introduces the school’s services and learning environment, and a smart pre-registration form lets parents follow their application’s status. I helped build it as part of the team.",
       url: "https://derakhtdanesh.com/",
     },
     {
@@ -104,7 +104,7 @@ export const resumeEn: Resume = {
       year: 2024,
       tech: ["Next.js", "TypeScript", "Tailwind CSS", "Python"],
       description:
-        "An automated online shop for phone cases and accessories. The catalogue refreshes itself every 12 hours, and once a customer checks out, the order goes straight to the supplier’s site. I collaborated on building this project.",
+        "An automated online shop for phone cases and accessories. The catalogue refreshes itself every 12 hours, and once a customer checks out, the order goes straight to the supplier’s site. I was one of the developers on this project.",
       url: "https://www.avitacase.com/",
     },
     {
@@ -117,7 +117,7 @@ export const resumeEn: Resume = {
       country: "Canada",
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "React", "Redux", "Ant Design"],
       description:
-        "Qinvest is an investment platform in Canada; my part covered its landing page and the interactive sections of the web app. I collaborated on building this project.",
+        "Qinvest is an investment platform in Canada; my part covered its landing page and the interactive sections of the web app.",
       url: "https://app.qinvest.biz/",
     },
     {
@@ -130,7 +130,7 @@ export const resumeEn: Resume = {
       country: "Italy",
       tech: ["HTML", "CSS", "JavaScript", "React"],
       description:
-        "euExpress is an air-freight company in Italy; my part covered its responsive landing page and the interactive sections of the web app. I collaborated on building this project.",
+        "euExpress is an air-freight company in Italy; my part covered its responsive landing page and the interactive sections of the web app.",
       url: "https://www.euexpress.it/",
     },
     {
@@ -383,7 +383,7 @@ export const resumeEn: Resume = {
       year: 2023,
       tech: ["React", "Django"],
       description:
-        "RW Navigator, built at the international company Twelfthdream, is a platform for managing freight shipping worldwide. I collaborated on building this project and developed several of its key pages.",
+        "RW Navigator, built at the international company Twelfthdream, is a platform for managing freight shipping worldwide. I was part of the team that built it and developed several of its key pages.",
     },
     {
       // TODO: url
@@ -540,7 +540,7 @@ export const resumeEn: Resume = {
       year: 2021,
       tech: ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "React"],
       description:
-        "Rewardue is a startup whose points-and-rewards system raises employee engagement and motivation. I collaborated on building this project, working on the landing page and user panel.",
+        "Rewardue is a startup whose points-and-rewards system raises employee engagement and motivation. I worked on it as part of the team, building the landing page and user panel.",
     },
     {
       id: "aflak-electric",

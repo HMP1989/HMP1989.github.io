@@ -336,7 +336,12 @@ function Input({ id, name, label, error, hint, multiline, onChange, required, ..
     <div className="grid content-start gap-2">
       <label htmlFor={id} className="text-[14px] font-medium text-ink/80">
         {label}
-        {hint && <span className="ms-1.5 text-[12px] font-normal text-muted">({hint})</span>}
+        {hint && (
+          <>
+            {" "}
+            <span className="text-[12px] font-normal text-muted">({hint})</span>
+          </>
+        )}
       </label>
       {control}
       {error && (

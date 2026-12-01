@@ -22,7 +22,7 @@ export const uiEn: UiText = {
     projects: "Projects",
     contact: "Contact",
   },
-  langSwitch: { label: "Fa", ariaLabel: "نسخه‌ی فارسی" },
+  langSwitch: { label: "فا", ariaLabel: "نسخه‌ی فارسی" },
   actions: {
     downloadCv: "Download CV",
     contactMe: "Contact me",
